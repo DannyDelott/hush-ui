@@ -57,8 +57,9 @@ test("mobile navigation links to each example in both modes", async ({
       ).toBe(360);
     }
     await page
-      .getByRole("button", {
-        name: mode === "dark" ? "Use light theme" : "Use dark theme",
+      .getByRole("switch", {
+        name: "Dark mode",
+        checked: mode === "dark",
         exact: true,
       })
       .first()

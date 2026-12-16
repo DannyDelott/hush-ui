@@ -44,3 +44,43 @@ for (const width of [1280, 390, 320]) {
     ).toBe(true);
   });
 }
+
+test("amount field clicks respect child controls and restore the picker trigger", async ({
+  page,
+}) => {
+  await page.goto("/#AmountInput");
+  const example = page.getByRole("region", { name: "Basic example" });
+  const input = example.getByRole("textbox", { name: "Amount" });
+  const row = example.locator(".sh-amount");
+  await row.click({ position: { x: 14, y: 14 } });
+  await expect(input).toBeFocused();
+  const trigger = example.getByRole("button", { name: "ETH", exact: true });
+  await trigger.click();
+  const search = page.getByRole("searchbox", { name: "Search tokens" });
+  await expect(search).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const result = page
+    .getByRole("dialog")
+    .getByRole("button", { name: /Bitcoin/ });
+  const balance = result.getByText("0.75");
+  await result.hover();
+  await expect(result).toHaveCSS("transition-property", "none");
+  await expect(balance).toHaveCSS("color", "rgb(255, 255, 255)");
+  await search.hover();
+  await expect(result).toHaveCSS("transition-duration", "0.4s");
+  await expect(balance).toHaveCSS("transition-duration", "0.4s");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(balance).toHaveCSS("transition-duration", "0s");
+  await search.press("Escape");
+  await expect(trigger).toBeFocused();
+  await row.evaluate((element) => {
+    const slot = document.createElement("span");
+    slot.setAttribute("role", "combobox");
+    slot.tabIndex = 0;
+    slot.textContent = "Custom control";
+    element.append(slot);
+  });
+  const combo = row.getByRole("combobox");
+  await combo.click();
+  await expect(combo).toBeFocused();
+});

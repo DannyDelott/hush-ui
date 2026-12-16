@@ -26,6 +26,12 @@ export const overlayEntries = [
         "Sets the visible heading and accessible name.",
       ],
       [
+        "transitionKey",
+        "string",
+        "—",
+        "Set a key for each step to animate height changes and shift the content into place.",
+      ],
+      [
         "variant",
         '"modal" | "sheet" | "fullscreen"',
         '"modal"',

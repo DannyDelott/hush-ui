@@ -137,7 +137,7 @@ for (const name of components) {
       }
     }
     if (name === "Theme" || name === "ThemeSwitch") {
-      await basic.getByRole("button").click();
+      await basic.getByRole("switch", { name: "Dark mode" }).click();
       await capture(basic, name + "-light");
     }
   });

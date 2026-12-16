@@ -43,6 +43,16 @@
       @apply block overflow-auto;
     }
   }
+  .sh-dialog-frame > div {
+    @apply flow-root;
+  }
+  .sh-dialog-frame {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: height 240ms ease-in-out;
+    }
+  }
   .sh-dialog-header {
     @apply flex items-center justify-between;
     margin-bottom: calc(0.75 * var(--sh-unit));

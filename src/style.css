@@ -119,6 +119,9 @@
     background: rgb(254 81 78 / 8%);
     color: var(--sh-error);
   }
+  .sh-change > [data-highlight] {
+    opacity: 1;
+  }
   .sh-change > [data-direction]::before {
     content: attr(data-text);
   }

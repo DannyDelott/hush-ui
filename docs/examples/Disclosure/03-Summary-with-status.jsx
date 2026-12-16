@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge, Disclosure } from "../../../src/index.tsx";
+import { Disclosure } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -7,7 +7,8 @@ export default function Example() {
       className="max-w-sm text-sm"
       summary={
         <span className="flex flex-wrap items-center gap-2">
-          Original swap details <Badge tone="success">Confirmed</Badge>
+          Original swap details{" "}
+          <span className="text-sh-success text-xs">Confirmed</span>
         </span>
       }
     >

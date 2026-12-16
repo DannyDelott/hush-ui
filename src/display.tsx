@@ -138,7 +138,10 @@ export function CopyButton({
         type="button"
         aria-label={label}
         aria-describedby={status}
-        onClick={copy}
+        onClick={(event) => {
+          event.stopPropagation();
+          void copy();
+        }}
       >
         {result === "success" ? (
           <Check size={12} color="var(--sh-success)" aria-hidden="true" />
@@ -195,7 +198,7 @@ export function FormattedNumber({
   suffix?: string;
   loading?: boolean;
 }) {
-  if (loading)
+  if (loading && value == null)
     return (
       <span role="status" aria-label="Loading value">
         <span

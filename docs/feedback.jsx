@@ -141,12 +141,12 @@ export const feedbackEntries = [
     props: [
       [
         "steps",
-        'readonly { label: string; status: "complete" | "current" | "upcoming" | "error"; detail?: ReactNode }[]',
+        'readonly { label: string; status: "complete" | "current" | "submitted" | "upcoming" | "error"; detail?: ReactNode }[]',
         "Required",
         "Give each step a unique label. Set at most one step to current.",
       ],
     ],
-    tip: "Keep completed steps visible if a later step fails. Use detail to offer a retry action.",
+    tip: "Use submitted for a step that awaits confirmation. Keep completed steps visible if a later step fails.",
     keywords: "sequence timeline checklist stages retry progress",
   },
 ];

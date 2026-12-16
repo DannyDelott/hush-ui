@@ -55,6 +55,7 @@ test("value updates preserve precision and respect reduced motion", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.clock.install();
   await page.goto("/#ValueChange");
   const basic = page.getByRole("region", { name: "Basic example" });
   const value = basic.locator("output");
@@ -72,9 +73,15 @@ test("value updates preserve precision and respect reduced motion", async ({
   await page.getByRole("button", { name: "Add one base unit" }).click();
   await expect(page.getByText("1.000000000000000001 ETH")).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.pauseAt(new Date(Date.now() + 10000));
   await basic.getByRole("button", { name: "Decrease" }).click();
   await expect(value).toHaveText("25");
   expect(await animations()).toEqual([]);
+  const tint = value.locator('[aria-hidden="true"]');
+  await page.clock.runFor(149);
+  await expect(tint).toHaveCSS("opacity", "1");
+  await page.clock.runFor(1);
+  await expect(tint).toHaveCSS("opacity", "0");
 });
 
 test("controls use their measured transitions and stop them for reduced motion", async ({
@@ -83,7 +90,7 @@ test("controls use their measured transitions and stop them for reduced motion",
   for (const [name, selector, duration] of [
     ["Button", "button", "0.16s"],
     ["IconButton", "button", "0.15s"],
-    ["Badge", "span", "0.15s"],
+    ["Chip", ".sh-chip", "0.15s"],
     ["Input", "input", "0.15s"],
     ["AssetButton", "button", "0.15s"],
     ["AmountInput", ".sh-amount", "0.18s, 0.18s"],
@@ -102,4 +109,16 @@ test("controls use their measured transitions and stop them for reduced motion",
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(el).toHaveCSS(prop, "0s");
   }
+});
+
+test("legacy Badge keeps its motion settings", async ({ page }) => {
+  await page.goto("/gallery.html");
+  const badge = page
+    .getByRole("region", { name: "dark" })
+    .locator(".sh-badge")
+    .first();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(badge).toHaveCSS("transition-duration", "0.15s");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(badge).toHaveCSS("transition-duration", "0s");
 });

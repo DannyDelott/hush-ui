@@ -96,7 +96,7 @@ export function TokenPicker({ symbol, onSelect }) {
         {matches.map((item) => (
           <button
             key={item.symbol}
-            className="flex min-h-14 w-full cursor-pointer items-center gap-3 border-b border-sh-tint py-3.5 text-left transition-colors duration-400 last:border-b-0 hover:bg-sh-edge hover:duration-0"
+            className="group flex min-h-14 w-full cursor-pointer items-center gap-3 border-b border-sh-tint py-3.5 text-left last:border-b-0 hover:bg-sh-text/[0.04] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sh-ring motion-safe:transition-colors motion-safe:duration-400 motion-safe:ease-[ease] motion-safe:hover:transition-none"
             type="button"
             aria-pressed={item === asset}
             onClick={() => choose(item)}
@@ -108,7 +108,7 @@ export function TokenPicker({ symbol, onSelect }) {
                 {item.name}
               </small>
             </span>
-            <span className="text-right tabular-nums">
+            <span className="text-right tabular-nums text-sh-label group-hover:text-sh-text motion-safe:transition-colors motion-safe:duration-400 motion-safe:ease-[ease] motion-safe:group-hover:transition-none">
               {item.balance}
               <small className="block text-sh-muted">{item.value}</small>
             </span>

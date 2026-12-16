@@ -38,7 +38,6 @@ import {
   Input,
   AmountInput,
   RadioGroup,
-  Badge,
   Card,
   Skeleton,
   Table,
@@ -88,6 +87,7 @@ const matches = (entry, q) =>
     .includes(q.trim().toLowerCase());
 const route = () => {
   const name = location.hash.slice(1).split("/")[0];
+  if (name === "Badge") return "Chip";
   if (name === "EmptyState") return "NonIdealState";
   return name === "SegmentedControl" ? "RadioGroup" : name || "components";
 };
@@ -525,13 +525,6 @@ function Sample({ name }) {
           <div className="text-[22px] font-semibold">1,024.00</div>
         </Card>
       );
-    case "Badge":
-      return (
-        <>
-          <Badge tone="success">Active</Badge>
-          <Badge tone="warning">Pending</Badge>
-        </>
-      );
     case "Skeleton":
       return (
         <div className="grid w-[164px] gap-2.5">
@@ -627,6 +620,7 @@ function App() {
       const target = document.getElementById(
         location.hash
           .slice(1)
+          .replace(/^Badge(?:\/.*)?$/, "Chip/status-labels")
           .replace(
             /^Checkbox\/select-all-folders$/,
             "Checkbox/select-all-assets",

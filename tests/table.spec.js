@@ -145,3 +145,40 @@ test("an action in a table targets its own row and returns focus", async ({
     table.getByRole("rowheader", { name: /Daily/ }),
   ).not.toContainText("Primary");
 });
+
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  test(
+    "new trades highlight only the inserted row with " + reducedMotion,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto("/#Table/new-rows");
+      const sample = page.getByRole("region", { name: "New rows" });
+      const rows = sample.locator("tbody tr");
+      await expect(rows).toHaveCount(1);
+      const timing = (row) =>
+        row
+          .locator("td")
+          .first()
+          .evaluate((el) => {
+            const style = getComputedStyle(el, "::after");
+            return [style.animationDuration, style.animationTimingFunction];
+          });
+      expect((await timing(rows.first()))[0]).toBe("0s");
+      await sample.getByRole("button", { name: "Add trade" }).click();
+      await expect(rows.first()).toContainText("#22");
+      expect(await timing(rows.first())).toEqual(
+        reducedMotion === "reduce"
+          ? ["0.15s", "steps(1)"]
+          : ["0.6s", "cubic-bezier(0.22, 1, 0.36, 1)"],
+      );
+      expect((await timing(rows.last()))[0]).toBe("0s");
+      await expect
+        .poll(() =>
+          rows
+            .first()
+            .evaluate((el) => el.getAnimations({ subtree: true }).length),
+        )
+        .toBe(0);
+    },
+  );
+}

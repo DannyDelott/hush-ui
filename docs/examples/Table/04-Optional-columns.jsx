@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Badge, Checkbox, Table } from "../../../src/index.tsx";
+import { Checkbox, Table } from "../../../src/index.tsx";
 
 export default function Example() {
   const [showDate, setShowDate] = useState(true);
@@ -24,14 +24,14 @@ export default function Example() {
             <th scope="row">Withdraw 25 USDC</th>
             {showDate && <td>June 17</td>}
             <td>
-              <Badge tone="warning">Pending</Badge>
+              <span className="text-sh-warning text-xs">Pending</span>
             </td>
           </tr>
           <tr>
             <th scope="row">Deposit 1 ETH</th>
             {showDate && <td>June 16</td>}
             <td>
-              <Badge tone="success">Complete</Badge>
+              <span className="text-sh-success text-xs">Complete</span>
             </td>
           </tr>
         </tbody>

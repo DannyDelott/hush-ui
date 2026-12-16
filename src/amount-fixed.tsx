@@ -1,3 +1,4 @@
+import { focusField } from "./field-focus.js";
 import type { ReactElement, ReactNode } from "react";
 
 export function FixedLayout({
@@ -18,24 +19,7 @@ export function FixedLayout({
 }) {
   const { id } = input.props;
   return (
-    <div
-      className="sh-fixed"
-      onClick={(event) => {
-        if (event.defaultPrevented || !(event.target instanceof Element))
-          return;
-        if (
-          event.target.closest(
-            "input, label, button, a, select, textarea, [role=button]",
-          )
-        )
-          return;
-        event.currentTarget
-          .querySelector<HTMLInputElement>(
-            ":scope > input:enabled:not([readonly])",
-          )
-          ?.focus({ preventScroll: true });
-      }}
-    >
+    <div className="sh-fixed" onClick={focusField}>
       <div>
         <label htmlFor={id}>
           {icon != null && <span aria-hidden="true">{icon}</span>}

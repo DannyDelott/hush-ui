@@ -19,22 +19,52 @@ function DialogRoot({
   onOpenChange,
   title,
   variant = "modal",
+  transitionKey,
   children,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
+  transitionKey?: string;
   variant?: "modal" | "sheet" | "fullscreen";
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useId();
+  const content = useRef<HTMLDivElement>(null);
+  const animated = transitionKey !== undefined;
   useEffect(() => {
     const dialog = ref.current!;
     if (!open) return;
     dialog.showModal();
     return () => dialog.close();
   }, [open]);
+  useEffect(() => {
+    const body = content.current;
+    if (!open || !animated || !body) return;
+    const frame = body.parentElement!;
+    const observer = new ResizeObserver(([entry]) => {
+      frame.style.height = entry.contentRect.height + "px";
+    });
+    observer.observe(body);
+    return () => {
+      observer.disconnect();
+      frame.style.removeProperty("height");
+    };
+  }, [open, animated]);
+  useEffect(() => {
+    if (
+      !open ||
+      transitionKey === undefined ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const motion = content.current?.animate(
+      [{ transform: "translateY(2px)" }, { transform: "translateY(0)" }],
+      { duration: 180, easing: "ease-out" },
+    );
+    return () => motion?.cancel();
+  }, [open, transitionKey]);
 
   return (
     <dialog
@@ -74,7 +104,15 @@ function DialogRoot({
           <X size={18} aria-hidden="true" />
         </IconButton>
       </div>
-      <div className="sh-dialog-content">{children}</div>
+      <div className="sh-dialog-content">
+        {animated ? (
+          <div className="sh-dialog-frame">
+            <div ref={content}>{children}</div>
+          </div>
+        ) : (
+          children
+        )}
+      </div>
     </dialog>
   );
 }
@@ -102,38 +140,60 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
     function place() {
       const button = trigger.current;
       if (!button) return;
-      if (kind !== "tooltip")
-        box.toggleAttribute("data-scroll", box.scrollHeight > box.clientHeight);
       const rect = button.getBoundingClientRect();
-      const { offsetWidth: width, offsetHeight: height } = box;
+      const width = box.offsetWidth;
       const tip = kind === "tooltip";
-      const margin = tip ? 8 : 16;
+      const margin = tip ? 0 : 16;
       const gap = tip ? 9 : 8;
       const center = rect.left + rect.width / 2;
       const x = tip ? Math.round(center - width / 2) : rect.left;
-      const above = rect.top - height - gap;
       const below = rect.bottom + gap;
-      const aboveTrigger =
-        (tip || below + height > innerHeight - margin) && above >= margin;
+      const spaceAbove = rect.top - gap - margin;
+      const spaceBelow = innerHeight - below - margin;
+      const aboveTrigger = tip
+        ? spaceAbove >= box.offsetHeight
+        : spaceBelow < 180 && spaceAbove > spaceBelow;
+      if (!tip) {
+        box.style.maxHeight =
+          Math.max(0, aboveTrigger ? spaceAbove : spaceBelow) + "px";
+        box.toggleAttribute("data-scroll", box.scrollHeight > box.clientHeight);
+      }
+      const height = box.offsetHeight;
+      const above = rect.top - height - gap;
       box.dataset.side = aboveTrigger ? "top" : "bottom";
       const left = Math.max(
         margin,
         Math.min(x, document.documentElement.clientWidth - width - margin),
       );
       box.style.left = left + "px";
-      const y = aboveTrigger ? above : below;
-      box.style.top =
-        Math.max(
-          margin,
-          Math.min(tip ? Math.round(y) : y, innerHeight - height - margin),
-        ) + "px";
-      if (tip) box.style.setProperty("--sh-arrow-x", center - left + "px");
+      if (tip) {
+        const y = aboveTrigger ? above : below;
+        box.style.top =
+          Math.max(
+            margin,
+            Math.min(Math.round(y), innerHeight - height - margin),
+          ) + "px";
+        box.style.setProperty(
+          "--sh-arrow-x",
+          (x === left ? width / 2 : center - left) + "px",
+        );
+      } else {
+        box.style.top = aboveTrigger ? "auto" : below + "px";
+        box.style.bottom = aboveTrigger
+          ? innerHeight - rect.top + gap + "px"
+          : "auto";
+      }
     }
     const observer = new ResizeObserver(place);
+    function viewportChanged(event: Event) {
+      if (event.target instanceof Node && box.contains(event.target)) return;
+      if (kind === "menu") box.hidePopover();
+      else place();
+    }
     function stop() {
       observer.disconnect();
-      window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", viewportChanged);
+      window.removeEventListener("scroll", viewportChanged, true);
     }
     function prepare() {
       if (!box.matches(":popover-open")) delete box.dataset.side;
@@ -148,8 +208,8 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
       place();
       observer.observe(box);
       if (trigger.current) observer.observe(trigger.current);
-      window.addEventListener("resize", place);
-      window.addEventListener("scroll", place, true);
+      window.addEventListener("resize", viewportChanged);
+      window.addEventListener("scroll", viewportChanged, true);
     }
     box.addEventListener("beforetoggle", prepare);
     box.addEventListener("toggle", toggle);
@@ -172,7 +232,7 @@ export function Tooltip({
   const { id, trigger, panel, expanded } =
     useFloatingPanel<HTMLElement>("tooltip");
   const props = children.props;
-  const dismissOnTap = useRef(false);
+  const wasOpen = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   function show() {
     clearTimeout(timer.current);
@@ -236,14 +296,16 @@ export function Tooltip({
       hide();
     },
     onPointerDown(event) {
+      event.stopPropagation();
       props.onPointerDown?.(event);
-      dismissOnTap.current =
-        event.pointerType === "touch" &&
-        !!panel.current?.matches(":popover-open");
+      wasOpen.current = !!panel.current?.matches(":popover-open");
     },
     onClick(event) {
-      const dismiss = event.detail && dismissOnTap.current;
-      dismissOnTap.current = false;
+      event.stopPropagation();
+      const dismiss = event.detail
+        ? wasOpen.current
+        : panel.current?.matches(":popover-open");
+      wasOpen.current = false;
       trigger.current = event.currentTarget;
       props.onClick?.(event);
       if (event.defaultPrevented) return;

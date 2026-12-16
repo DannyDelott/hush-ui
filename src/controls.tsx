@@ -138,6 +138,11 @@ export const AssetButton = forwardRef<
       {...props}
       type={type}
       ref={ref}
+      onClick={(event) => {
+        if (props["aria-haspopup"] === "dialog")
+          event.currentTarget.focus({ preventScroll: true });
+        props.onClick?.(event);
+      }}
       className={`sh-asset ${className}`}
       data-chevron={showChevron}
     >

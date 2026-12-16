@@ -315,22 +315,6 @@ export const entries = [
   },
   ...cardEntries,
   {
-    name: "Badge",
-    group: "Display",
-    description: "Pair a short status label with a color.",
-    element: "span",
-    props: [
-      [
-        "tone",
-        '"neutral" | "success" | "warning" | "error"',
-        '"neutral"',
-        "Sets the color of the status label.",
-      ],
-    ],
-    tip: "Use text that conveys the status without color.",
-    keywords: "status chip pill tag success warning error",
-  },
-  {
     name: "Skeleton",
     group: "Display",
     description: "Reserve space for content while the first result loads.",

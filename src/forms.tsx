@@ -1,3 +1,4 @@
+import { focusField } from "./field-focus.js";
 import { decimalText, validatePrecision } from "./decimal.js";
 import { Moon, Sun, X, Search } from "lucide-react";
 import {
@@ -7,7 +8,6 @@ import {
   useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
-  type MouseEvent,
 } from "react";
 
 type InputProps = ComponentPropsWithoutRef<"input">;
@@ -18,13 +18,6 @@ type TextProps = Omit<
   value: string;
   onValueChange: (value: string) => void;
 };
-
-function focusRowInput(event: MouseEvent<HTMLDivElement>) {
-  if (event.target === event.currentTarget)
-    event.currentTarget
-      .querySelector<HTMLInputElement>(":scope > input")
-      ?.focus();
-}
 
 export const Field = forwardRef<
   HTMLInputElement,
@@ -52,10 +45,11 @@ export const Field = forwardRef<
   return (
     <div className="sh-field">
       <label htmlFor={inputId}>{label}</label>
-      <div className="sh-field-row" onMouseDown={focusRowInput}>
+      <div className="sh-field-row" onClick={focusField}>
         {leading}
         <input
           {...props}
+          data-sh-field=""
           className={className}
           id={inputId}
           ref={ref}
@@ -84,28 +78,30 @@ export const SearchInput = forwardRef<
   const input = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => input.current!, []);
   return (
-    <div className="sh-field-row sh-search" onMouseDown={focusRowInput}>
+    <div className="sh-field-row sh-search" onClick={focusField}>
       <Search size={12} aria-hidden="true" />
       <input
         placeholder="Search"
         {...props}
+        data-sh-field=""
         ref={input}
         type="search"
         value={value}
         onChange={(event) => onValueChange(event.currentTarget.value)}
       />
-      {value && !props.disabled && !props.readOnly && (
-        <button
-          type="button"
-          aria-label={clearLabel}
-          onClick={() => {
-            input.current?.focus();
-            onValueChange("");
-          }}
-        >
-          <X size={12} aria-hidden="true" />
-        </button>
-      )}
+      <button
+        disabled={!value || props.disabled || props.readOnly}
+        aria-hidden={!value || props.disabled || props.readOnly}
+        onMouseDown={(event) => event.preventDefault()}
+        type="button"
+        aria-label={clearLabel}
+        onClick={() => {
+          input.current?.focus();
+          onValueChange("");
+        }}
+      >
+        <X size={12} aria-hidden="true" />
+      </button>
     </div>
   );
 });
@@ -174,8 +170,8 @@ export const Switch = forwardRef<HTMLInputElement, ChoiceProps>(function Switch(
 export const Chip = forwardRef<
   HTMLButtonElement,
   Omit<ComponentPropsWithoutRef<"button">, "type" | "aria-pressed"> & {
-    pressed: boolean;
-    onPressedChange: (pressed: boolean) => void;
+    pressed?: boolean;
+    onPressedChange?: (pressed: boolean) => void;
   }
 >(function Chip(
   { pressed, onPressedChange, className = "", onClick, ...props },
@@ -190,7 +186,8 @@ export const Chip = forwardRef<
       aria-pressed={pressed}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented) onPressedChange(!pressed);
+        if (!event.defaultPrevented && pressed !== undefined)
+          onPressedChange?.(!pressed);
       }}
     />
   );
@@ -214,7 +211,10 @@ export function ThemeSwitch({
       className="sh-theme-switch"
       data-size={size}
       data-mode={mode}
-      aria-label={`Use ${next} theme`}
+      role="switch"
+      aria-label="Dark mode"
+      aria-checked={mode === "dark"}
+      title={`Switch to ${next} mode`}
       onClick={() => onModeChange(next)}
     >
       <Sun size={17} aria-hidden="true" />

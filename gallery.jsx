@@ -6,6 +6,7 @@ import {
   Button,
   IconButton,
   Badge,
+  Chip,
   AssetButton,
   Input,
   AmountInput,
@@ -18,6 +19,7 @@ import "./app.css";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 
 function Gallery({ mode }) {
+  const [selected, setSelected] = useState(["ETH"]);
   const [unit, setUnit] = useState("Units");
   const [amount, setAmount] = useState("12.50");
   const [query, setQuery] = useState("");
@@ -105,6 +107,21 @@ function Gallery({ mode }) {
               <Button disabled>Disabled</Button>
             </div>
             <div className="flex flex-wrap gap-2">
+              {["ETH", "SOL"].map((symbol) => (
+                <Chip
+                  key={symbol}
+                  pressed={selected.includes(symbol)}
+                  onPressedChange={(pressed) =>
+                    setSelected((prev) =>
+                      pressed
+                        ? [...prev, symbol]
+                        : prev.filter((item) => item !== symbol),
+                    )
+                  }
+                >
+                  {symbol}
+                </Chip>
+              ))}
               <Badge>Default</Badge>
               <Badge tone="success">Active</Badge>
               <Badge tone="warning">Pending</Badge>

@@ -116,3 +116,26 @@ test("the retry action replaces the error state", async ({ page }) => {
   await expect(sample.getByRole("alert")).toHaveCount(0);
   await expect(sample.getByRole("status")).toHaveText("View loaded");
 });
+
+test("submitted steps keep a steady dot until confirmation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#StepList/await-confirmation");
+  const sample = region(page, "Await confirmation");
+  const submitted = sample.getByRole("listitem").first();
+  await expect(submitted).toContainText("submitted");
+  const dot = submitted.locator(":scope > span");
+  expect(
+    await dot.evaluate((el) => getComputedStyle(el, "::after").width),
+  ).not.toBe("auto");
+  expect(
+    await dot.evaluate((el) => el.getAnimations({ subtree: true }).length),
+  ).toBe(0);
+  await sample.getByRole("button", { name: "Confirm transaction" }).click();
+  await expect(submitted).toContainText("complete");
+  await expect(sample.getByRole("listitem").last()).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
+});

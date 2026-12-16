@@ -24,6 +24,7 @@ export default function Example() {
       <Dialog
         title={pending ? "Awaiting wallet approval" : "Review transfer"}
         variant="sheet"
+        transitionKey={pending ? "approval" : "review"}
         open={open}
         onOpenChange={setOpen}
       >

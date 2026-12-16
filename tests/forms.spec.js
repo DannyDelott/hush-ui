@@ -22,7 +22,11 @@ test("clear search restores results and focus", async ({ page }) => {
   const input = region.getByRole("searchbox");
   const clear = region.getByRole("button", { name: "Clear search" });
   await expect(clear).toHaveCount(0);
+  await region.locator(".sh-search > svg").click();
+  await expect(input).toBeFocused();
+  const width = (await input.boundingBox()).width;
   await input.fill("eth");
+  expect((await input.boundingBox()).width).toBe(width);
   await expect(region.getByRole("listitem")).toHaveText(["ETHEthereum"]);
   await expect(clear).toHaveCSS("width", "44px");
   await expect(clear).toHaveCSS("height", "44px");
@@ -89,9 +93,10 @@ for (const [component, role, initial] of [
 }
 
 test("chips support independent keyboard selection", async ({ page }) => {
-  await page.goto("/#Chip");
-  const eth = page.getByRole("button", { name: "ETH", exact: true });
-  const sol = page.getByRole("button", { name: "SOL", exact: true });
+  await page.goto("/gallery.html");
+  const controls = page.getByRole("region", { name: "dark" });
+  const eth = controls.getByRole("button", { name: "ETH", exact: true });
+  const sol = controls.getByRole("button", { name: "SOL", exact: true });
   await sol.press("Space");
   await expect(sol).toHaveAttribute("aria-pressed", "true");
   await expect(eth).toHaveAttribute("aria-pressed", "true");
@@ -107,8 +112,9 @@ test("theme switch toggles the preview with one focusable button", async ({
     .getByRole("main")
     .getByRole("region", { name: "Basic example" })
     .locator(".stage");
-  const button = preview.getByRole("button");
-  await expect(button).toHaveAccessibleName("Use light theme");
+  const button = preview.getByRole("switch", { name: "Dark mode" });
+  await expect(button).toBeChecked();
+  await expect(button).toHaveAttribute("title", "Switch to light mode");
   await expect(button).toHaveCSS("width", "80px");
   await expect(button).toHaveCSS("height", "44px");
   await expect(button).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
@@ -118,11 +124,13 @@ test("theme switch toggles the preview with one focusable button", async ({
     "rgba(255, 255, 255, 0.12)",
   );
   await button.press("Space");
-  await expect(button).toHaveAccessibleName("Use dark theme");
+  await expect(button).not.toBeChecked();
+  await expect(button).toHaveAttribute("title", "Switch to dark mode");
   await expect(button).toHaveCSS("background-color", "rgb(245, 245, 245)");
   await expect(button).toBeFocused();
   await button.press("Enter");
-  await expect(button).toHaveAccessibleName("Use light theme");
+  await expect(button).toBeChecked();
+  await expect(button).toHaveAttribute("title", "Switch to light mode");
   await expect(button).toHaveCSS("background-color", "rgb(29, 27, 27)");
 });
 
@@ -132,6 +140,7 @@ test("form controls respect reduced motion", async ({ page }) => {
     ["Switch", "input + span", "::before", "0.18s"],
     ["Chip", ".sh-chip", null, "0.15s"],
     ["SearchInput", ".sh-search", null, "0.15s"],
+    ["SearchInput", ".sh-search button", null, "0.2s"],
   ]) {
     await page.goto("/#" + name);
     const controls = page
@@ -160,11 +169,13 @@ test("the compact theme control moves its thumb in the Appearance row", async ({
   const toggle = page
     .getByRole("region", { name: "Appearance preference" })
     .locator(".stage")
-    .getByRole("button");
+    .getByRole("switch", { name: "Dark mode" });
+  await expect(toggle).not.toBeChecked();
   await expect(toggle).toHaveCSS("width", "64px");
   await expect(toggle).toHaveCSS("height", "32px");
   await toggle.click();
-  await expect(toggle).toHaveAccessibleName("Use light theme");
+  await expect(toggle).toBeChecked();
+  await expect(toggle).toHaveAttribute("title", "Switch to light mode");
   expect(
     await toggle.evaluate((el) => getComputedStyle(el, "::before").transform),
   ).toBe("matrix(1, 0, 0, 1, 28, 0)");
@@ -200,4 +211,34 @@ test("each switch thumb follows clicks in both directions", async ({
     }
     await alerts.click();
   }
+});
+
+test("chips distinguish actions, selections and static statuses", async ({
+  page,
+}) => {
+  await page.goto("/#Chip");
+  const shortcuts = page.getByRole("group", { name: "Token shortcuts" });
+  const sol = shortcuts.getByRole("button", { name: "SOL", exact: true });
+  await expect(sol).not.toHaveAttribute("aria-pressed", /.+/);
+  await sol.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("Selected token: SOL");
+  const network = page.getByRole("group", { name: "Filter by chain" });
+  await network.getByRole("button", { name: "Ethereum" }).click();
+  await expect(network.getByRole("button", { pressed: true })).toHaveText(
+    "Ethereum",
+  );
+  const fees = page.getByRole("group", { name: "Fee tier" });
+  await fees.getByRole("button", { name: "1%", exact: true }).click();
+  await expect(fees.getByRole("button", { pressed: true })).toHaveText("1%");
+  await page.goto("/#Badge");
+  const labels = page
+    .getByRole("region", { name: "Status labels" })
+    .locator(".stage");
+  await expect(labels).toBeInViewport();
+  await expect(labels.getByRole("button")).toHaveCount(0);
+  await expect(labels.locator(".sh-chip")).toHaveText([
+    "Active",
+    "Revoked",
+    "Expired",
+  ]);
 });

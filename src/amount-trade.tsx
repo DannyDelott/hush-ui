@@ -1,3 +1,4 @@
+import { focusField } from "./field-focus.js";
 import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from "react";
 
 export function AmountPresets({
@@ -55,19 +56,7 @@ export function TradeLayout({
       className="sh-amount-trade"
       data-variant={variant}
       data-tone={tone}
-      onClick={(event) => {
-        if (
-          event.defaultPrevented ||
-          !(event.target instanceof Element) ||
-          event.target.closest(
-            "a,button,input,label,select,textarea,[role=button],.sh-amount-note",
-          )
-        )
-          return;
-        event.currentTarget
-          .querySelector<HTMLInputElement>("input:enabled:not([readonly])")
-          ?.focus({ preventScroll: true });
-      }}
+      onClick={focusField}
     >
       {hint != null && (
         <div className="sh-amount-note" id={input.props.id + "-hint"}>

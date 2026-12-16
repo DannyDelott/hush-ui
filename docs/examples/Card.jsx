@@ -1,12 +1,12 @@
 import React from "react";
-import { Badge, Card } from "../../src/index.tsx";
+import { Card } from "../../src/index.tsx";
 
 export default function Example() {
   return (
     <Card className="w-full max-w-sm">
       <Card.Header>
         <Card.Title>Balance</Card.Title>
-        <Badge tone="success">Available</Badge>
+        <span className="text-sh-success text-xs">Available</span>
         <Card.Description>Personal account</Card.Description>
       </Card.Header>
       <Card.Body className="text-2xl tabular-nums">1.25 ETH</Card.Body>

@@ -12,9 +12,9 @@ export default function Example() {
       <dd>
         <FormattedNumber value={null} prefix="$" />
       </dd>
-      <dt>Zero</dt>
+      <dt>Zero during refresh</dt>
       <dd>
-        <FormattedNumber value={0n} prefix="$" />
+        <FormattedNumber value={0n} prefix="$" loading />
       </dd>
     </dl>
   );

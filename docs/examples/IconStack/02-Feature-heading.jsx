@@ -2,7 +2,7 @@ import React from "react";
 import { ShieldCheck } from "lucide-react";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
-import { Badge, Heading, IconStack } from "../../../src/index.tsx";
+import { Heading, IconStack } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -13,11 +13,11 @@ export default function Example() {
       </IconStack>
       <Heading level={2}>ETH / USDCx</Heading>
       <div className="col-span-full flex flex-wrap items-center gap-2 min-[700px]:col-start-2">
-        <Badge>0.05%</Badge>
-        <Badge tone="success">
+        <span className="sh-chip">0.05%</span>
+        <span className="sh-chip">
           <ShieldCheck size={12} aria-hidden="true" />
           Confidential
-        </Badge>
+        </span>
       </div>
     </div>
   );

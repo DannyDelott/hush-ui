@@ -207,3 +207,90 @@ test("a tooltip keeps its child's action, focus and accessible description", asy
   await page.keyboard.press("Escape");
   await expect(sample.getByRole("tooltip")).toBeHidden();
 });
+
+test("help toggles on each click and keyboard activation", async ({ page }) => {
+  await page.goto("/#Tooltip/help-icon");
+  const help = page.getByRole("button", { name: "About network fees" });
+  const tip = page.getByRole("tooltip");
+  await help.click();
+  await expect(tip).toBeVisible();
+  await help.click();
+  await expect(tip).toBeHidden();
+  await help.press("Enter");
+  await expect(tip).toBeVisible();
+  await help.press("Space");
+  await expect(tip).toBeHidden();
+});
+
+test("short menus keep a gap and close only for external scroll or resize", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 740, height: 320 });
+  await page.goto("/#Dropdown");
+  const trigger = page
+    .getByRole("region", { name: "Basic example" })
+    .locator(".stage")
+    .getByRole("button");
+  await page.evaluate(() => document.fonts.ready);
+  await trigger.evaluate((el) =>
+    window.scrollBy(0, el.getBoundingClientRect().top - 138),
+  );
+  await trigger.click();
+  const menu = page.getByRole("menu");
+  await expect(menu).toBeVisible();
+  const button = await trigger.boundingBox();
+  const box = await menu.boundingBox();
+  expect(
+    Math.max(box.y - button.y - button.height, button.y - box.y - box.height),
+  ).toBeCloseTo(8, 0);
+  await expect(menu.getByRole("menuitem").first()).toBeFocused();
+  await menu.evaluate((el) => (el.scrollTop = 30));
+  await expect
+    .poll(() => menu.evaluate((el) => el.scrollTop))
+    .toBeGreaterThan(0);
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await expect(menu).toBeHidden();
+  await trigger.click();
+  await expect(menu).toBeVisible();
+  await page.setViewportSize({ width: 730, height: 330 });
+  await expect(menu).toBeHidden();
+});
+
+for (const reducedMotion of ["reduce", "no-preference"]) {
+  test("dialog step motion with " + reducedMotion, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/#Dialog/transfer-review");
+    await page.getByRole("button", { name: "Review transfer" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const original = await dialog.boundingBox();
+    await dialog.evaluate(async (el) => {
+      await Promise.all(
+        el.getAnimations({ subtree: true }).map((a) => a.finished),
+      );
+      window.motion = [];
+      const collect = () => {
+        for (const a of el.getAnimations({ subtree: true })) {
+          if (a.effect.getTiming().iterations === 1)
+            window.motion.push(a.effect.getTiming().duration);
+        }
+        if (el.open) requestAnimationFrame(collect);
+      };
+      collect();
+    });
+    await dialog
+      .getByRole("button", { name: "Simulate wallet request" })
+      .click();
+    await expect(dialog).toHaveAccessibleName("Awaiting wallet approval");
+    await expect
+      .poll(async () => (await dialog.boundingBox()).height)
+      .toBeLessThan(original.height - 30);
+    if (reducedMotion === "reduce")
+      expect(await page.evaluate(() => window.motion)).toEqual([]);
+    else
+      await expect
+        .poll(() => page.evaluate(() => window.motion))
+        .toEqual(expect.arrayContaining([180, 240]));
+  });
+}

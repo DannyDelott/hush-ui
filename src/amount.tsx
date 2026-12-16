@@ -1,3 +1,4 @@
+import { focusField } from "./field-focus.js";
 import {
   forwardRef,
   useId,
@@ -109,17 +110,20 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountProps>(
         box.style.setProperty("--sh-amount-size", adjusted + "px");
       }
       fit();
+      let frame = 0;
       let lastWidth = box.clientWidth;
       const observer = new ResizeObserver(() => {
         if (lastWidth !== box.clientWidth) {
           lastWidth = box.clientWidth;
-          fit();
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(fit);
         }
       });
       observer.observe(box);
       desktop.addEventListener("change", fit);
       document.fonts.addEventListener("loadingdone", fit);
       return () => {
+        cancelAnimationFrame(frame);
         observer.disconnect();
         desktop.removeEventListener("change", fit);
         document.fonts.removeEventListener("loadingdone", fit);
@@ -142,6 +146,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountProps>(
         aria-label={trade || variant === "fixed" ? label : undefined}
         {...props}
         name={groupDigits ? undefined : name}
+        data-sh-field=""
         ref={field}
         type="text"
         inputMode={precision === 0 ? "numeric" : "decimal"}
@@ -218,16 +223,7 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountProps>(
           <div
             className="sh-amount"
             data-variant={variant}
-            onClick={(e) => {
-              if (
-                !props.readOnly &&
-                !e.defaultPrevented &&
-                !(e.target as Element).closest(
-                  "a,button,input,label,select,textarea,[role=button],.sh-amount-balance-value",
-                )
-              )
-                field.current?.focus();
-            }}
+            onClick={focusField}
           >
             <label htmlFor={fieldId}>{label}</label>
             <div className="sh-amount-row">

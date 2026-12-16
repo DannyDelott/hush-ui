@@ -144,7 +144,7 @@ export const displayEntries = [
         "loading",
         "boolean",
         "false",
-        "Shows a placeholder until the value is ready.",
+        "Shows a placeholder only if the value is missing. Known values stay visible during refresh.",
       ],
     ],
     tip: "Pass a bigint to preserve every digit. Include spaces in the prefix or suffix where needed.",

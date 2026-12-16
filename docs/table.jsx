@@ -20,7 +20,7 @@ export const tableEntries = [
         "Below 800 px, grid pairs values with their data-label attributes. Sort buttons stay above the rows.",
       ],
     ],
-    tip: "Use scope on header cells. Set a minimum table width to keep a wide row intact.",
+    tip: "Use scope on header cells. Set data-new-row to true only on new arrivals. Keep row keys stable across sorts.",
     keywords:
       "grid data rows horizontal overflow compact responsive scroll dropdown actions mobile",
   },

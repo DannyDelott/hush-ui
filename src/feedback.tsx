@@ -156,7 +156,7 @@ export function StatusDot({
 
 type Step = {
   label: string;
-  status: "complete" | "current" | "upcoming" | "error";
+  status: "complete" | "current" | "submitted" | "upcoming" | "error";
   detail?: ReactNode;
 };
 export function StepList({ steps }: { steps: readonly Step[] }) {

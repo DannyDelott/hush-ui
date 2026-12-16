@@ -7,7 +7,13 @@ test("the address copy action preserves the entire identifier", async ({
   await page.goto("/#Address");
   const basic = page.getByRole("region", { name: "Basic example" });
   await expect(basic.locator("bdi")).toHaveText("0x1234…5678");
+  await basic.evaluate((node) => {
+    document.addEventListener("click", () =>
+      node.setAttribute("data-activated", "true"),
+    );
+  });
   await basic.getByRole("button", { name: "Copy address" }).click();
+  await expect(basic).not.toHaveAttribute("data-activated", "true");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "0x1234567890abcdef1234567890abcdef12345678",
   );
@@ -33,6 +39,7 @@ test("amounts preserve precision and distinguish missing values, pending values 
   await expect(
     states.getByRole("status", { name: "Loading value" }),
   ).toBeVisible();
+  await expect(states.getByText("Zero during refresh")).toBeVisible();
   await expect(states.locator("dd")).toHaveText(["", "—", "$0"]);
 });
 test("a timer accepts a new deadline after expiry", async ({ page }) => {

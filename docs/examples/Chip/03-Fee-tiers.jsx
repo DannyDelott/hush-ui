@@ -11,7 +11,6 @@ export default function Example() {
           <Chip
             key={rate}
             className="h-11 flex-1"
-            disabled={rate === "1%"}
             pressed={rate === fee}
             onPressedChange={() => setFee(rate)}
           >
