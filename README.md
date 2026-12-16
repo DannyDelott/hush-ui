@@ -103,6 +103,8 @@ For example, set `--sh-font` on `.sh-theme` to use your own font.
 
 Run `npm ci`, then `npm run dev` to open the docs. Press Command+K or Control+K to search.
 Run `npm run docs:build` to build the static site in `site/`.
+Each push to `main` publishes the docs to GitHub Pages. The site install command uses the exact commit that built the examples.
+Open tabs check for updates every five minutes and when you return to the tab. Select **Refresh** to load the update.
 Run `npm pack` to build the package.
 
 ## Verify

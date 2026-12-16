@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
+import { version } from "../package.json";
+import DocsUpdate, { revision } from "./DocsUpdate.jsx";
 import { createRoot } from "react-dom/client";
 import {
   Info,
@@ -148,7 +150,7 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.5.0"
+        text={`npm install tailwindcss@^4 github:DannyDelott/hush-ui#${revision ?? "v" + version}`}
       />
       <h2>Set the theme</h2>
       <p>
@@ -709,6 +711,7 @@ function App() {
   );
   return (
     <Theme mode={mode} className="docs">
+      <DocsUpdate />
       <header className="bar">
         <button
           ref={menu}
@@ -723,7 +726,9 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.5.0</small>
+        <small className="version" title={revision}>
+          v{version}
+        </small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />
