@@ -503,7 +503,7 @@ function Sample({ name }) {
     case "Stats":
       return (
         <div className="w-full px-4">
-          <Stats>
+          <Stats variant="compact">
             <Stats.Item label="Balance" value="$8.67" tone="success" />
             <Stats.Item label="Accounts" value="1" />
           </Stats>
