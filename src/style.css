@@ -171,7 +171,7 @@
     }
   }
   .sh-button:not(.sh-icon)[data-size="sm"] {
-    padding: 4px 10px;
+    padding: 4px 11px;
     gap: 4px;
     font-size: 11px;
   }
