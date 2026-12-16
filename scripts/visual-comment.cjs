@@ -166,7 +166,7 @@ module.exports = async ({ github, context, core, number, sha }) => {
         "** [Download the full visual-report artifact from this run](" +
         run +
         ").",
-      "Each image shows the baseline, the current result and the difference from left to right.",
+      "From left to right, each image shows the baseline, the proposal and the proposal with changed pixels highlighted in pink. Removed areas use the baseline for context.",
       "To accept these changes, open [the workflow run](" +
         run +
         "), choose **Review deployments** and approve **visual-approval**. Merging this pull request sets the new baseline.",

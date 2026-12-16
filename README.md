@@ -88,7 +88,7 @@ Playwright captures the docs in Chromium at 390 × 844 with touch and at 1280 ×
 Each size covers both themes. The comparison checks image dimensions and every color and alpha channel with zero tolerance.
 
 For a change, open **Visual review** on the pull request. The comment shows up to eight comparisons for branches in this repository.
-Each image shows the base, proposal and highlighted differences from left to right.
+From left to right, each image shows the baseline, the proposal and the proposal with changed pixels highlighted in pink. Removed areas use the baseline for context.
 Download `visual-report` from the review run for all images and the list of pixel counts.
 The review run keeps the artifact for 30 days. The `visual-diffs` branch stores the inline images.
 
