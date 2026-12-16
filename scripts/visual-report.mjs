@@ -11,6 +11,8 @@ import { PNG } from "pngjs";
 
 const output = "visual-report";
 const gap = 12;
+const highlight = [255, 37, 139];
+const opacity = 0.6;
 const maxPixels = 16_000_000;
 
 function directory(path) {
@@ -86,6 +88,9 @@ function compare(before, after, image) {
   if (after)
     PNG.bitblt(after, sheet, 0, 0, after.width, after.height, stride, 0);
 
+  if (after)
+    PNG.bitblt(after, sheet, 0, 0, after.width, after.height, stride * 2, 0);
+
   let count = 0;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -97,7 +102,18 @@ function compare(before, after, image) {
         sheet.data.readUInt32BE(offset) !==
           sheet.data.readUInt32BE(offset + stride * 4)
       ) {
-        sheet.data.writeUInt32BE(0xff258bff, offset + stride * 8);
+        const source = right ? offset + stride * 4 : offset;
+        const overlay = offset + stride * 8;
+        const visible = ((1 - opacity) * sheet.data[source + 3]) / 255;
+        const alpha = opacity + visible;
+        for (let channel = 0; channel < 3; channel++) {
+          sheet.data[overlay + channel] = Math.round(
+            (highlight[channel] * opacity +
+              sheet.data[source + channel] * visible) /
+              alpha,
+          );
+        }
+        sheet.data[overlay + 3] = Math.round(alpha * 255);
         count++;
       }
     }
