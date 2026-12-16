@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -59,18 +60,18 @@ function DialogRoot({
       }}
     >
       <div className="sh-dialog-header">
-        <Heading size="title" id={heading}>
+        <Heading size="sm" id={heading}>
           {title}
         </Heading>
         <IconButton
-          variant="ghost"
+          variant="secondary"
           aria-label="Close"
           onClick={() => onOpenChange(false)}
         >
-          ✕
+          <X size={18} aria-hidden="true" />
         </IconButton>
       </div>
-      {children}
+      <div className="sh-dialog-content">{children}</div>
     </dialog>
   );
 }
@@ -94,25 +95,32 @@ function useFloatingPanel(kind: "tooltip" | "popover" | "menu") {
       box = panel.current!;
     if (kind !== "tooltip") button.popoverTargetElement = box;
     function place() {
+      if (kind !== "tooltip")
+        box.toggleAttribute("data-scroll", box.scrollHeight > box.clientHeight);
       const rect = button.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = box;
-      const x = rect.left + (rect.width - width) / 2;
-      const above = rect.top - height - (kind === "tooltip" ? 4 : 8);
-      const below = rect.bottom + 8;
-      const preferAbove =
-        kind === "tooltip" || below + height > innerHeight - 8;
-      const aboveTrigger = preferAbove && above >= 8;
+      const tip = kind === "tooltip";
+      const margin = tip ? 8 : 16;
+      const gap = tip ? 9 : 8;
+      const center = rect.left + rect.width / 2;
+      const x = tip ? Math.round(center - width / 2) : rect.left;
+      const above = rect.top - height - gap;
+      const below = rect.bottom + gap;
+      const aboveTrigger =
+        (tip || below + height > innerHeight - margin) && above >= margin;
       box.dataset.side = aboveTrigger ? "top" : "bottom";
-      box.style.left =
-        Math.max(
-          8,
-          Math.min(x, document.documentElement.clientWidth - width - 8),
-        ) + "px";
+      const left = Math.max(
+        margin,
+        Math.min(x, document.documentElement.clientWidth - width - margin),
+      );
+      box.style.left = left + "px";
+      const y = aboveTrigger ? above : below;
       box.style.top =
         Math.max(
-          8,
-          Math.min(aboveTrigger ? above : below, innerHeight - height - 8),
+          margin,
+          Math.min(tip ? Math.round(y) : y, innerHeight - height - margin),
         ) + "px";
+      if (tip) box.style.setProperty("--sh-arrow-x", center - left + "px");
     }
     const observer = new ResizeObserver(place);
     function stop() {
@@ -206,14 +214,15 @@ export function Tooltip({
           <svg
             width="11"
             height="11"
-            viewBox="0 0 12 12"
+            viewBox="0 0 24 24"
+            strokeWidth="2"
             fill="none"
             stroke="currentColor"
             strokeLinecap="round"
             aria-hidden="true"
           >
-            <circle cx="6" cy="6" r="4.8" />
-            <path d="M6 5.5v3M6 3.7v.1" />
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 12v4 M12 8h.01" />
           </svg>
         </button>
       ) : (
@@ -223,6 +232,7 @@ export function Tooltip({
       )}
       <div
         className="sh-floating sh-tooltip"
+        data-variant={variant}
         id={id}
         role="tooltip"
         ref={panel}
@@ -231,6 +241,14 @@ export function Tooltip({
         onPointerLeave={hide}
       >
         {variant === "info" ? children : label}
+        <svg
+          className="sh-tooltip-arrow"
+          width="10"
+          height="5"
+          aria-hidden="true"
+        >
+          <path d="M0 0h10L5 5Z" fill="var(--sh-track)" />
+        </svg>
       </div>
     </>
   );

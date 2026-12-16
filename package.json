@@ -1,13 +1,15 @@
 {
   "name": "hush-ui",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Themeable React controls and exact token formatting",
   "scripts": {
     "dev": "vite",
     "build": "tsc && cp src/*.css dist/",
     "test": "npm run build && node --test tests/*.test.js && playwright test",
     "docs:build": "vite build --base ./ --outDir site",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "visual:capture": "node -e \"require('fs').rmSync('tests/visual-current',{recursive:true,force:true})\" && npm run docs:build && playwright test -c playwright.visual.config.js --update-snapshots=all",
+    "visual:compare": "node scripts/visual-report.mjs"
   },
   "repository": {
     "type": "git",
@@ -28,7 +30,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "cryptocurrency-icons": "^0.18.1",
-    "lucide-react": "^1.93.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
     "prismjs": "^1.30.0",
@@ -55,5 +56,8 @@
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
     "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0"
   }
 }

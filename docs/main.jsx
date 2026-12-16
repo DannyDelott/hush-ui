@@ -145,7 +145,7 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.0"
+        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.1"
       />
       <h2>Set the theme</h2>
       <p>
@@ -710,7 +710,7 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.4.0</small>
+        <small className="version">v0.4.1</small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />

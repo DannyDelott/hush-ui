@@ -90,7 +90,7 @@
     --sh-primary-hover: #242222;
     --sh-success: #0b7a52;
     --sh-warning: #8a5a00;
-    --sh-danger-text: #af1915;
+    --sh-danger-text: #f98885;
     --sh-error: #c4291f;
   }
   .sh-card,
@@ -99,6 +99,25 @@
   .sh-button,
   .sh-group {
     @apply box-border;
+  }
+  .sh-change {
+    display: inline-block;
+    position: relative;
+  }
+  .sh-change > [data-direction] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    color: var(--sh-success);
+    background: rgb(19 188 128 / 8%);
+  }
+  .sh-change > [data-direction="down"] {
+    background: rgb(254 81 78 / 8%);
+    color: var(--sh-error);
+  }
+  .sh-change > [data-direction]::before {
+    content: attr(data-text);
   }
   .sh-card {
     padding: 24px;
@@ -146,8 +165,14 @@
       --sh-height: 38px;
     }
   }
+  @media (max-width: 799px), (pointer: coarse) {
+    .sh-button:not(.sh-icon) {
+      min-width: 44px;
+    }
+  }
   .sh-button:not(.sh-icon)[data-size="sm"] {
-    padding-inline: 10px;
+    padding: 4px 10px;
+    gap: 4px;
     font-size: 11px;
   }
   .sh-button:not(.sh-icon)[data-size="md"] {
@@ -178,8 +203,8 @@
   }
   .sh-button[data-variant="danger"] {
     color: var(--sh-danger-text);
-    background: color-mix(in srgb, var(--sh-error) 10%, transparent);
-    border-color: color-mix(in srgb, var(--sh-error) 24%, transparent);
+    background: rgb(254 81 78 / 10%);
+    border-color: rgb(254 81 78 / 24%);
   }
   .sh-button[data-variant="ghost"] {
     background: transparent;

@@ -67,7 +67,17 @@ export function Tabs({
                 id + "-tab-" + items.indexOf(next),
               );
               button?.focus({ preventScroll: true });
-              button?.scrollIntoView({ block: "nearest", inline: "nearest" });
+              const reveal = () => {
+                if (button?.matches(":focus")) {
+                  button.scrollIntoView({
+                    block: "nearest",
+                    inline: "nearest",
+                  });
+                }
+              };
+              reveal();
+              const fonts = currentTarget.ownerDocument.fonts;
+              if (fonts?.status === "loading") void fonts.ready.then(reveal);
               onChange(next.value);
             }}
           >
@@ -137,13 +147,11 @@ export function ExternalLink({
         width="16"
         height="16"
         viewBox="0 0 16 16"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-        strokeWidth="1.5"
+        fill="currentColor"
       >
-        <path d="M4 12 12 4M4.5 4H12v7.5" />
+        <rect width="15.6923" height="15.6923" rx="4.708" opacity=".12" />
+        <path d="M3.725 4.315h3.94v.912h-3.03v5.827h5.829V7.86h.911v4.105h-7.65Z" />
+        <path d="M8.692 3.14 12.317 3.247 12.425 6.883 11.59 6.86 11.527 4.666 8.47 7.714 7.846 7.093 10.899 4.038 8.71 3.978Z" />
       </svg>
       <span className="sh-new-tab"> (opens in a new tab)</span>
     </a>

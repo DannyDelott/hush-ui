@@ -79,3 +79,25 @@ test("asset and compact statistics preserve units and wrap within the available 
       );
   }
 });
+
+test("summary cells preserve desktop and phone spacing", async ({ page }) => {
+  await page.goto("/#Stats");
+  const summary = page.locator('dl[aria-label="Account summary"]');
+  for (const [width, height, padding, gap] of [
+    [1440, 102, "20px 24px", "8px"],
+    [390, 213, "16px", "6px"],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await summary.evaluate(
+      (el, w) => {
+        el.style.width = w + "px";
+        el.style.flexShrink = "0";
+      },
+      width === 390 ? 358 : 1040,
+    );
+    await expect(summary).toHaveCSS("height", height + "px");
+    const cell = summary.locator("div").first();
+    await expect(cell).toHaveCSS("padding", padding);
+    await expect(cell).toHaveCSS("gap", gap);
+  }
+});

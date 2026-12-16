@@ -137,8 +137,8 @@ export function Colors() {
         <code>var(--sh-panel)</code>.
       </p>
       <p>
-        Use <code>text-sh-danger-text</code> for destructive actions. The light
-        theme uses a darker red so the label stays legible on pale surfaces.
+        The danger button and error alert have low contrast in the light theme.
+        Use <code>text-sh-error</code> for error messages.
       </p>
       {Object.entries(palette).map(([group, tokens]) => (
         <section key={group}>

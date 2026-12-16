@@ -4,15 +4,18 @@
     @apply box-border wrap-anywhere;
     background: var(--sh-track);
     color: var(--sh-text);
-    border: 1px solid color-mix(in srgb, var(--sh-text) 6%, transparent);
-    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    border: 0;
+    box-shadow:
+      0 16px 40px rgb(0 0 0 / 48%),
+      0 0 0 1px color-mix(in srgb, var(--sh-text) 6%, transparent);
     font: inherit;
   }
   .sh-dialog {
-    @apply fixed inset-0 m-auto overflow-auto overscroll-contain rounded-3xl p-6;
+    @apply fixed inset-0 m-auto overflow-auto overscroll-contain rounded-3xl;
+    padding: calc(1.25 * var(--sh-unit));
     width: min(440px, calc(100% - 2rem));
     border: 0;
-    box-shadow: 0 24px 80px rgb(0 0 0 / 24%);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 64%);
     max-width: 100%;
     max-height: calc(100dvh - 2rem);
   }
@@ -20,15 +23,30 @@
     backdrop-filter: blur(8px);
     background: color-mix(in srgb, var(--sh-canvas) 80%, transparent);
   }
-  .sh-dialog[data-variant="sheet"] {
-    @apply mt-auto mb-0 w-full max-w-xl rounded-b-none;
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  @media (max-width: 799px) {
+    .sh-dialog[data-variant="sheet"] {
+      @apply mt-auto mb-0 w-full rounded-b-none;
+      max-height: calc(100dvh - 12px);
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+    .sh-dialog[data-variant="fullscreen"][open] {
+      @apply flex flex-col overflow-hidden;
+      @apply h-dvh max-h-dvh w-full rounded-none;
+      padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+    }
   }
-  .sh-dialog[data-variant="fullscreen"] {
-    @apply h-dvh max-h-dvh w-full rounded-none;
+  .sh-dialog-content {
+    display: contents;
+  }
+  @media (max-width: 799px) {
+    .sh-dialog[data-variant="fullscreen"] > .sh-dialog-content {
+      @apply block overflow-auto;
+    }
   }
   .sh-dialog-header {
-    @apply mb-4 flex items-center justify-between gap-3;
+    @apply flex items-center justify-between;
+    margin-bottom: calc(0.75 * var(--sh-unit));
+    gap: var(--sh-unit);
   }
   .sh-dialog-body {
     @apply grid min-w-0 gap-3;
@@ -40,28 +58,41 @@
     @apply shrink-0;
   }
   .sh-floating {
-    @apply fixed inset-auto m-0 overflow-auto overscroll-contain rounded-2xl;
-    max-width: calc(100vw - 16px);
+    @apply fixed inset-auto m-0 overflow-visible rounded-3xl;
+    transform: translateZ(0);
+    max-width: calc(100vw - 32px);
     max-height: calc(100dvh - 16px);
   }
+  .sh-floating[data-scroll] {
+    @apply overflow-auto overscroll-contain;
+  }
   .sh-popover {
-    @apply w-72 p-4;
+    @apply w-72;
+    padding: var(--sh-unit);
   }
   .sh-info {
-    @apply inline-grid shrink-0 cursor-help place-items-center rounded-full align-middle;
-    width: 24px;
-    height: 24px;
-    margin: -6.5px;
+    @apply inline-grid shrink-0 cursor-pointer place-items-center align-middle;
+    width: calc(1.5 * var(--sh-unit));
+    height: calc(1.5 * var(--sh-unit));
+    border-radius: calc(0.25 * var(--sh-unit));
     color: var(--sh-muted);
+  }
+  @media (max-width: 799px) {
+    .sh-info {
+      width: 44px;
+      height: 44px;
+    }
   }
   .sh-info:focus-visible {
     outline: 2px solid var(--sh-ring);
   }
   .sh-info:hover {
-    color: var(--sh-strong);
+    color: var(--sh-action);
   }
   .sh-tooltip {
-    @apply rounded-xl;
+    @apply rounded-xl overflow-visible;
+    border: 1px solid;
+    box-shadow: none;
     max-width: min(280px, calc(100vw - 16px));
     border-color: color-mix(in srgb, var(--sh-text) 10%, transparent);
     color: var(--sh-action);
@@ -69,18 +100,37 @@
     font-size: calc(0.875 * var(--sh-unit));
     line-height: 1.5;
   }
+  .sh-tooltip[data-variant="info"] {
+    max-width: min(260px, calc(100vw - 16px));
+  }
+  .sh-tooltip-arrow {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: calc(var(--sh-arrow-x) - 6px);
+  }
+  .sh-tooltip[data-side="bottom"] .sh-tooltip-arrow {
+    top: -6px;
+    transform: rotate(180deg);
+  }
   .sh-menu {
-    @apply w-48 p-1;
+    @apply w-48;
+    padding: calc(0.5 * var(--sh-unit));
   }
   .sh-menu > button {
-    @apply block min-h-11 w-full cursor-pointer rounded-xl px-3 text-start;
+    @apply flex w-full cursor-pointer items-center text-start;
+    min-height: calc(2.75 * var(--sh-unit));
+    border-radius: 20px;
+    padding-inline: calc(0.75 * var(--sh-unit));
     border: 0;
-    color: inherit;
+    color: var(--sh-action);
     background: none;
     font: inherit;
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.2;
   }
-  .sh-menu > button:enabled:is(:focus, :hover) {
-    background: var(--sh-hover);
+  .sh-menu > button:enabled:hover {
+    background: color-mix(in srgb, var(--sh-text) 4%, transparent);
+    color: var(--sh-text);
   }
   .sh-menu > button:focus-visible {
     outline: 2px solid var(--sh-ring);
@@ -118,7 +168,7 @@
     :is(.sh-popover, .sh-menu):popover-open[data-side] {
       pointer-events: auto;
       opacity: 1;
-      transform: none;
+      transform: translateZ(0);
     }
     @starting-style {
       :is(.sh-popover, .sh-menu):popover-open[data-side] {

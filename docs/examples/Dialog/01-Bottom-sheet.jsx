@@ -5,8 +5,11 @@ export default function Example() {
   const [open, setOpen] = useState(false);
   const [unit, setUnit] = useState("USD");
   return (
-    <>
+    <div className="grid justify-items-center gap-2">
       <Button onClick={() => setOpen(true)}>Currency · {unit}</Button>
+      <span className="text-center text-sm text-[var(--sh-muted)]">
+        Below 800px, this opens as a bottom sheet.
+      </span>
       <Dialog
         title="Display currency"
         variant="sheet"
@@ -29,6 +32,6 @@ export default function Example() {
           ))}
         </div>
       </Dialog>
-    </>
+    </div>
   );
 }

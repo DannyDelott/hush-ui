@@ -19,7 +19,7 @@ export default function Example() {
         onPageChange={(page) =>
           setHistory(
             page < history.length
-              ? history.slice(0, -1)
+              ? history.slice(0, page)
               : [...history, batch.next],
           )
         }

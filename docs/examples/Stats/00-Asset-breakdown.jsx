@@ -10,13 +10,25 @@ export default function Example() {
         icon={<AssetIcon symbol="SOL" src={sol} />}
         label="SOL"
         value="4,772.469430815"
-        description="$256,129.95 · 65.45%"
+        description={
+          <>
+            <span>$256,129.95 </span>
+            <span>·</span>
+            <span> 65.45%</span>
+          </>
+        }
       />
       <Stats.Item
         icon={<AssetIcon symbol="USDC" src={usdc} />}
         label="USDC"
         value="135,191.936739"
-        description="$135,178.21 · 34.55%"
+        description={
+          <>
+            <span>$135,178.21 </span>
+            <span>·</span>
+            <span> 34.55%</span>
+          </>
+        }
       />
     </Stats>
   );

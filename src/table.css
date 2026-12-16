@@ -3,7 +3,7 @@
     @apply w-full min-w-0 max-w-full overflow-x-auto;
     background: var(--sh-panel);
     border: 1px solid var(--sh-edge);
-    border-radius: 20px;
+    border-radius: 24px;
   }
   .sh-table-scroll:focus-visible,
   .sh-sort:focus-visible {
@@ -11,8 +11,8 @@
     outline-offset: -2px;
   }
   .sh-table {
-    @apply w-full border-collapse text-start tabular-nums;
-    color: var(--sh-strong);
+    @apply w-full border-collapse text-start;
+    color: var(--sh-text);
     font-size: var(--sh-unit);
   }
   .sh-table :is(th, td) {
@@ -21,14 +21,24 @@
   }
   .sh-table th {
     text-align: inherit;
-    font-weight: 500;
+    font-weight: 400;
   }
   .sh-table thead {
+    line-height: 1.35;
     color: var(--sh-muted);
     font-size: calc(var(--sh-unit) * 0.75);
+  }
+  .sh-table thead tr {
     background: color-mix(in srgb, var(--sh-text) 2%, transparent);
   }
-  .sh-table tbody tr,
+  .sh-table thead th,
+  .sh-table tbody tr {
+    position: relative;
+  }
+  .sh-table thead tr,
+  .sh-table tbody tr:not(:last-child) {
+    border-bottom: 1px solid var(--sh-edge);
+  }
   .sh-table tfoot tr {
     border-top: 1px solid var(--sh-edge);
   }
@@ -51,25 +61,33 @@
     color: inherit;
     font: inherit;
   }
+  .sh-table th:not([aria-sort]) .sh-sort svg {
+    color: color-mix(in oklab, var(--sh-muted) 40%, transparent);
+  }
   .sh-sort:disabled {
     @apply cursor-not-allowed opacity-50;
   }
-  .sh-table th[aria-sort] .sh-sort,
+  .sh-table th[aria-sort] .sh-sort svg,
   .sh-sort:enabled:hover {
     color: var(--sh-strong);
   }
   .sh-pagination {
-    @apply flex w-full max-w-full items-center gap-0.5 text-center tabular-nums;
-    border-top: 1px solid var(--sh-edge);
-    padding-block: 8px;
-    font-size: 13px;
-    color: var(--sh-label);
+    @apply flex w-full max-w-full items-center text-center tabular-nums;
+    border-top: 1px solid color-mix(in oklab, var(--sh-text) 8%, transparent);
+    padding: calc(0.375 * var(--sh-unit)) calc(0.75 * var(--sh-unit));
+    gap: calc(0.25 * var(--sh-unit));
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    color: var(--sh-muted);
+  }
+  .sh-pagination[data-cursor] {
+    border-color: var(--sh-edge);
   }
   .sh-page-label {
     @apply sr-only;
   }
   .sh-pagination [role="status"] {
-    padding-inline: 4px;
+    padding-inline: calc(0.5 * var(--sh-unit));
     overflow-wrap: anywhere;
   }
   .sh-pagination .sh-icon {
@@ -124,17 +142,35 @@
     }
     .sh-table[data-mobile="grid"] > thead > tr {
       @apply flex overflow-x-auto;
+      gap: 4px;
+      padding: 4px 12px;
+      background: transparent;
+      border-bottom: 1px solid var(--sh-edge);
+    }
+    .sh-table[data-mobile="grid"] > thead th {
+      height: 44px;
+    }
+
+    .sh-table[data-mobile="grid"] > tbody > tr > td:first-child {
+      grid-column: 1 / -1;
+      padding-bottom: 8px;
+    }
+    .sh-table[data-mobile="grid"]
+      > tbody
+      > tr:has(> td:first-child)
+      > td:last-child:nth-child(even) {
+      grid-column: 1 / -1;
     }
     .sh-table[data-mobile="grid"] > thead th:not(:has(button)) {
       @apply sr-only;
     }
     .sh-table[data-mobile="grid"] .sh-sort {
       min-height: 44px;
-      padding-inline: 12px;
+      padding-inline: 8px;
     }
     .sh-table[data-mobile="grid"] > :is(tbody, tfoot) > tr {
       @apply grid grid-cols-2;
-      gap: 12px;
+      gap: 4px 16px;
       padding: 16px;
     }
     .sh-table[data-mobile="grid"] > :is(tbody, tfoot) > tr > :is(th, td) {
@@ -147,6 +183,7 @@
       content: attr(data-label) / "";
       display: block;
       margin-bottom: 4px;
+      line-height: 1.35;
       font-size: 12px;
       color: var(--sh-muted);
     }

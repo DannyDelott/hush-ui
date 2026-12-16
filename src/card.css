@@ -1,4 +1,7 @@
 @layer components {
+  .sh-card {
+    --sh-card-padding: calc(1.5 * var(--sh-unit));
+  }
   .sh-card:has(> :is(.sh-card-header, .sh-card-body, .sh-card-footer)) {
     padding: 0;
   }
@@ -6,12 +9,13 @@
   .sh-card-body,
   .sh-card-footer {
     min-width: 0;
-    padding: 16px 20px;
+    padding: var(--sh-card-padding);
     overflow-wrap: anywhere;
   }
   .sh-card-header {
     @apply flex flex-wrap items-center justify-between;
-    gap: 4px 12px;
+    gap: calc(0.75 * var(--sh-unit));
+    padding-bottom: calc(1.25 * var(--sh-unit));
   }
   .sh-card-title.sh-heading[data-size="title"] {
     color: var(--sh-strong);
@@ -37,6 +41,7 @@
     @apply flex flex-wrap items-center gap-2;
   }
   .sh-card-actions {
+    gap: calc(0.25 * var(--sh-unit));
     max-width: 100%;
     margin-inline-start: auto;
   }
@@ -45,11 +50,9 @@
     font-size: 14px;
     color: var(--sh-label);
   }
-  @media (max-width: 799px) {
-    .sh-card-header,
-    .sh-card-body,
-    .sh-card-footer {
-      padding-inline: 16px;
+  @media (max-width: 639px) {
+    .sh-card {
+      --sh-card-padding: calc(1.25 * var(--sh-unit));
     }
   }
 }

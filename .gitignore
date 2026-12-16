@@ -5,3 +5,7 @@ playwright-report/
 *.tgz
 .private/
 site/
+
+tests/visual-current/
+tests/visual-baseline/
+visual-report/

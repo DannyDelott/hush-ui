@@ -1,9 +1,12 @@
 @layer components {
   .sh-field {
-    @apply grid w-full min-w-0 gap-1.5;
+    @apply grid w-full min-w-0;
     grid-template-columns: minmax(0, 1fr);
-    color: var(--sh-label);
-    font-size: 13px;
+    gap: calc(0.5 * var(--sh-unit));
+    color: var(--sh-text);
+    font-size: var(--sh-unit);
+    font-weight: 300;
+    line-height: 1.55;
   }
   .sh-field > span {
     color: var(--sh-muted);
@@ -22,12 +25,11 @@
     border-radius: 20px;
     color: var(--sh-label);
     font: inherit;
-    font-size: 14px;
   }
   .sh-field-row {
     @apply flex items-center w-full min-w-0;
     gap: 10px;
-    padding-inline: 14px;
+    padding-inline: calc(0.75 * var(--sh-unit));
     border: 1px solid transparent;
   }
   .sh-field-row > input,
@@ -38,33 +40,38 @@
     margin: 0;
     color: var(--sh-strong);
     min-width: 0;
-    height: 44px;
   }
   .sh-field-row > input {
     flex: 1;
-    height: 42px;
+
     outline: none;
     background: transparent;
     padding: 0;
   }
-  .sh-field-row > input::placeholder {
+  .sh-search > input::placeholder {
     color: var(--sh-muted);
     opacity: 1;
   }
   .sh-search {
     border-radius: 999px;
-    padding-inline-end: 0;
-    height: 44px;
+    height: max(44px, calc(2px + 2.75 * var(--sh-unit)));
+    gap: calc(0.5 * var(--sh-unit));
+    font-size: calc(0.875 * var(--sh-unit));
     color: var(--sh-muted);
   }
   .sh-search input::-webkit-search-cancel-button {
     appearance: none;
   }
-  .sh-search input:last-child {
-    margin-inline-end: 14px;
+  .sh-search input {
+    color: var(--sh-text);
+  }
+
+  .sh-numeric.sh-input {
+    padding: calc(0.75 * var(--sh-unit));
   }
   .sh-search button {
     @apply grid shrink-0 place-items-center;
+    margin-inline-end: calc(1.375 * var(--sh-unit) - 22px);
     background: transparent;
     padding: 0;
     color: inherit;
@@ -75,18 +82,32 @@
     cursor: pointer;
   }
   .sh-select {
-    @apply relative inline-flex w-full min-w-0 items-center;
+    @apply inline-flex w-full min-w-0 items-center;
   }
   .sh-select select {
-    appearance: none;
-    padding-inline: 14px 38px;
-    font-size: 14px;
+    color-scheme: normal;
+    padding-inline: calc(0.75 * var(--sh-unit));
+    font-size: var(--sh-unit);
+    font-weight: 300;
+    line-height: normal;
+    border: 1px solid transparent;
     cursor: pointer;
   }
-  .sh-select svg {
-    position: absolute;
-    inset-inline-end: 14px;
-    pointer-events: none;
+  .sh-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(0.5 * var(--sh-unit));
+    color: var(--sh-action);
+    font-weight: 300;
+    line-height: 1.5;
+    font-size: var(--sh-unit);
+    cursor: pointer;
+  }
+  .sh-checkbox input {
+    color-scheme: normal;
+    flex: none;
+    margin: 0;
+    cursor: inherit;
   }
   .sh-choice,
   .sh-chip {
@@ -112,18 +133,6 @@
   .sh-choice > input + span {
     @apply box-border flex items-center shrink-0;
     background: var(--sh-fill);
-  }
-  .sh-choice [role="checkbox"] + span {
-    width: 20px;
-    height: 20px;
-    justify-content: center;
-    border: 1px solid var(--sh-line);
-    border-radius: 6px;
-  }
-  .sh-choice input:not(:checked) + span svg {
-    visibility: hidden;
-  }
-  .sh-choice [role="switch"] + span {
     width: 80px;
     height: 44px;
     border-radius: 999px;
@@ -144,12 +153,22 @@
     transform: translateX(-36px);
   }
   .sh-chip {
-    padding: 0 16px;
-    border-radius: 999px;
+    padding: 0 calc(0.75 * var(--sh-unit));
+    border-radius: 12px;
+    font-size: 12px;
+    gap: calc(0.375 * var(--sh-unit));
+    font-weight: 400;
+    line-height: 1.5;
+    vertical-align: middle;
+    min-height: 36px;
     border: 1px solid transparent;
   }
-  .sh-choice input:checked + span,
   .sh-chip[aria-pressed="true"] {
+    background: var(--sh-edge);
+    border-color: var(--sh-field-line);
+    color: var(--sh-text);
+  }
+  .sh-choice input:checked + span {
     background: var(--sh-primary);
     color: var(--sh-on-primary);
     border-color: var(--sh-primary);
@@ -172,6 +191,7 @@
       color: var(--sh-strong);
     }
   }
+  .sh-checkbox:has(input:disabled),
   .sh-choice:has(input:disabled),
   .sh-chip:disabled,
   .sh-field-row:has(> input:disabled),
@@ -194,13 +214,14 @@
   .sh-field-row:has(> input:focus) {
     border-color: var(--sh-field-line);
   }
-  .sh-field-row:has(> input[aria-invalid="true"]) {
-    box-shadow: inset 0 0 0 1px var(--sh-error);
-  }
+  .sh-field-row:has(> input[aria-invalid="true"]),
   .sh-select select[aria-invalid="true"] {
     box-shadow: inset 0 0 0 1px var(--sh-error);
   }
   @media (max-width: 799px) {
+    .sh-chip {
+      min-height: 44px;
+    }
     .sh-field-row > input {
       font-size: 16px;
     }
@@ -224,7 +245,7 @@
 
 @layer components {
   .sh-theme-switch {
-    @apply relative inline-flex shrink-0 items-center box-border;
+    @apply relative inline-flex shrink-0 items-center box-border align-middle;
     width: 80px;
     height: 44px;
     padding: 3px;
@@ -252,15 +273,7 @@
   }
   .sh-theme-switch svg {
     position: relative;
-    box-sizing: border-box;
-    width: 36px;
-    height: 36px;
-    padding: 9.5px;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
+    margin-inline: 9.5px;
   }
   .sh-theme-switch[data-mode="light"] svg:first-child,
   .sh-theme-switch[data-mode="dark"] svg:last-child {

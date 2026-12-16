@@ -1,40 +1,17 @@
+import { Check, CircleAlert, CircleX, LoaderCircle, X } from "lucide-react";
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
-import { Spinner } from "./feedback.js";
 
 type Tone = "neutral" | "progress" | "success" | "warning" | "error";
 
 function Indicator({ tone }: { tone: Tone }) {
   if (tone === "neutral") return null;
-  if (tone === "progress")
-    return (
-      <span aria-hidden="true">
-        <Spinner size="sm" />
-      </span>
-    );
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {tone === "success" ? (
-        <path d="m2.5 8 3.5 3.5 7.5-7.5" />
-      ) : tone === "error" ? (
-        <>
-          <circle cx="8" cy="8" r="6.5" />
-          <path d="m6 6 4 4m0-4-4 4" />
-        </>
-      ) : (
-        <path d="M8 1.5 15 14H1L8 1.5Zm0 4.5v3m0 2.5v.1" />
-      )}
-    </svg>
-  );
+  const Icon = {
+    progress: LoaderCircle,
+    success: Check,
+    warning: CircleAlert,
+    error: CircleX,
+  }[tone];
+  return <Icon size={18} aria-hidden="true" />;
 }
 
 function Dismiss({
@@ -90,16 +67,7 @@ function Dismiss({
           </circle>
         </svg>
       )}
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        stroke="currentColor"
-        strokeLinecap="round"
-        aria-hidden="true"
-      >
-        <path d="m3 3 6 6m0-6-6 6" />
-      </svg>
+      <X size={13} aria-hidden="true" />
     </button>
   );
 }

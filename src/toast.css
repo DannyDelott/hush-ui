@@ -1,5 +1,8 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
+    .sh-toast[data-tone="progress"] > svg {
+      @apply animate-spin;
+    }
     .sh-toast {
       animation: sh-toast-in 340ms
         linear(0, 0.18 10%, 0.48 20%, 0.72 30%, 0.87 40%, 0.95 50%, 0.99 65%, 1);
@@ -38,10 +41,39 @@
   .sh-toast[data-tone="neutral"] {
     padding-inline-start: 18px;
   }
-  .sh-toast > svg,
-  .sh-toast > span {
+  .sh-toast > svg {
     flex: none;
-    color: var(--sh-muted);
+  }
+  .sh-toast[data-tone="warning"] > svg {
+    color: var(--sh-warning);
+  }
+  .sh-toast:not([data-tone="neutral"]) .sh-toast-body {
+    font-size: calc(0.875 * var(--sh-unit));
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+    color: var(--sh-strong);
+    gap: calc(0.75 * var(--sh-unit));
+    min-height: 32px;
+  }
+  .sh-toast:not([data-tone="neutral"]) .sh-toast-actions {
+    gap: calc(0.5 * var(--sh-unit));
+  }
+  .sh-toast:not([data-tone="neutral"]) .sh-toast-actions :is(button, a) {
+    min-height: 32px;
+    font-size: 11px;
+    padding: 4px 10px;
+    color: var(--sh-label);
+  }
+  .sh-toast:not([data-tone="neutral"]) .sh-toast-actions > span :is(button, a) {
+    color: var(--sh-strong);
+    background: var(--sh-tint);
+    border-color: transparent;
+  }
+  @media (max-width: 599px) {
+    .sh-toast:not([data-tone="neutral"]) .sh-toast-body {
+      font-size: 12px;
+      gap: 6px;
+    }
   }
   .sh-toast[data-tone="success"] > svg {
     color: var(--sh-success);
@@ -71,11 +103,12 @@
     @apply inline-flex items-center justify-center box-border;
     margin: 0;
     background: transparent;
-    padding: 0 14px;
+    padding: 0 var(--sh-unit);
     min-height: 44px;
     font: inherit;
     font-weight: 500;
     font-size: 13px;
+    line-height: 1.2;
     cursor: pointer;
     border: 1px solid transparent;
     border-radius: 999px;
@@ -95,7 +128,10 @@
     top: -8px;
     inset-inline-end: -8px;
     padding: 0;
-    background: var(--sh-track);
+    --sh-toast-tint: color-mix(in srgb, var(--sh-text) 6%, transparent);
+    background: linear-gradient(var(--sh-toast-tint), var(--sh-toast-tint))
+      var(--sh-track);
+    border-radius: 50%;
     z-index: 2;
   }
   .sh-toast-dismiss svg:first-child:not(:last-child) {

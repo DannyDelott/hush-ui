@@ -9,10 +9,10 @@ export function ValueChange({
   value: Value;
   children?: ReactNode;
 }) {
-  const previous = useRef(value);
   const ref = useRef<HTMLSpanElement>(null);
   const known =
     value != null && (typeof value === "bigint" || Number.isFinite(value));
+  const previous = useRef(known ? value : null);
   useLayoutEffect(() => {
     const old = previous.current;
     previous.current = known ? value : null;
@@ -25,25 +25,19 @@ export function ValueChange({
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
-    const color = value > old ? "var(--sh-success)" : "var(--sh-error)";
-    const animation = ref.current.animate(
-      [
-        {
-          color,
-          backgroundColor: `color-mix(in srgb, ${color} 8%, transparent)`,
-        },
-        {
-          color: getComputedStyle(ref.current).color,
-          backgroundColor: "transparent",
-        },
-      ],
-      { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" },
-    );
+    const layer = ref.current;
+    layer.dataset.text = layer.parentElement?.textContent ?? "";
+    layer.dataset.direction = value > old ? "up" : "down";
+    const animation = layer.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 500,
+      easing: "cubic-bezier(.22,1,.36,1)",
+    });
     return () => animation.cancel();
   }, [value, known]);
   return (
-    <span ref={ref} className="sh-number">
+    <span className="sh-change">
       {known ? (children ?? String(value)) : "—"}
+      <span ref={ref} aria-hidden="true" />
     </span>
   );
 }

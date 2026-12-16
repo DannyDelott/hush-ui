@@ -16,9 +16,17 @@
     --sh-indicator: var(--sh-error);
   }
   .sh-alert {
-    @apply flex w-full flex-wrap items-center gap-3 rounded-2xl p-4 text-sm;
-    background: color-mix(in srgb, var(--sh-indicator) 9%, transparent);
+    @apply flex w-full flex-wrap items-center gap-3;
+    padding: calc(0.75 * var(--sh-unit)) var(--sh-unit);
+    border-radius: 20px;
+    font-size: min(calc(0.875 * var(--sh-unit)), 13px);
+    line-height: 1.5;
+    background: color-mix(in srgb, var(--sh-indicator) 6%, transparent);
     border: 1px solid color-mix(in srgb, var(--sh-indicator) 24%, transparent);
+  }
+  .sh-alert[data-tone="error"] {
+    --sh-indicator: #fe514e;
+    color: #f5b2af;
   }
   .sh-alert > div:first-child {
     @apply min-w-0 flex-[1_1_10rem] wrap-anywhere;
@@ -30,16 +38,18 @@
     @apply flex w-full min-w-0 flex-col items-center justify-center text-center wrap-anywhere;
     padding: clamp(var(--sh-unit), 3vw, calc(3 * var(--sh-unit)));
     color: var(--sh-label);
+    font-kerning: normal;
   }
   .sh-non-ideal > div {
     max-width: 100%;
   }
   .sh-non-ideal-icon {
     @apply grid aspect-square place-items-center;
+    opacity: 0.5;
     width: clamp(calc(6 * var(--sh-unit)), 8vw, calc(7 * var(--sh-unit)));
     border-radius: calc(1.5 * var(--sh-unit));
-    background: color-mix(in srgb, var(--sh-text) 2%, var(--sh-panel));
-    color: color-mix(in srgb, var(--sh-muted), var(--sh-panel));
+    background: color-mix(in srgb, var(--sh-text) 4%, transparent);
+    color: var(--sh-muted);
     margin-bottom: calc(1.5 * var(--sh-unit));
   }
   .sh-non-ideal-icon > svg {
@@ -48,14 +58,25 @@
   }
   .sh-non-ideal .sh-heading {
     color: var(--sh-strong);
-    font-size: clamp(calc(2 * var(--sh-unit)), 3.5vw, calc(3 * var(--sh-unit)));
+    font-size: clamp(2em, 3.5vw, 3em);
     line-height: 1.08;
     letter-spacing: -0.04em;
   }
   .sh-non-ideal .sh-text + .sh-heading {
     margin-top: var(--sh-unit);
   }
+  .sh-non-ideal > [role] {
+    @apply flex w-full min-w-0 flex-col;
+    align-items: inherit;
+  }
+  .sh-non-ideal[data-variant="default"] .sh-heading {
+    text-wrap: wrap;
+  }
+  .sh-non-ideal .sh-heading:last-child {
+    margin-bottom: var(--sh-unit);
+  }
   .sh-non-ideal-description {
+    text-wrap: pretty;
     max-width: 62ch;
     margin: var(--sh-unit) auto 0;
     font-size: 18px;
@@ -67,37 +88,54 @@
     @apply flex flex-wrap justify-center gap-2;
     margin-top: calc(1.75 * var(--sh-unit));
   }
-  .sh-non-ideal[data-variant="card"] {
+  .sh-non-ideal:not([data-variant="default"]) {
     @apply items-start rounded-3xl text-left;
     border: 1px solid var(--sh-edge);
     background: var(--sh-panel);
-    min-height: calc(33.75 * var(--sh-unit));
-    padding: clamp(1.5rem, 7vw, 5.5rem);
   }
-  .sh-non-ideal[data-variant="card"]:has(> [role="alert"]) {
+  .sh-non-ideal:has(> [role="alert"]) {
     border-top-color: var(--sh-error);
+  }
+  .sh-non-ideal > [role="alert"] .sh-text {
+    color: var(--sh-error);
+  }
+  .sh-non-ideal[data-variant="card"] {
+    min-height: calc(33.75 * var(--sh-unit));
+    padding: clamp(calc(2 * var(--sh-unit)), 7vw, calc(5.5 * var(--sh-unit)));
+  }
+  .sh-non-ideal:not([data-variant="default"]) .sh-heading {
+    line-height: 0.98;
   }
   .sh-non-ideal[data-variant="card"] .sh-heading {
     max-width: 18ch;
-    font-size: clamp(30px, 6vw, 48px);
+    font-size: 40px;
   }
-  .sh-non-ideal[data-variant="card"] .sh-non-ideal-description {
+  @media (min-width: 700px) {
+    .sh-non-ideal[data-variant="card"] .sh-heading {
+      font-size: 48px;
+    }
+  }
+  .sh-non-ideal:not([data-variant="default"]) .sh-non-ideal-description {
     margin-inline: 0;
   }
   .sh-non-ideal[data-variant="compact"] {
-    @apply px-4 py-6;
+    padding: var(--sh-unit);
   }
   .sh-non-ideal[data-variant="compact"] .sh-non-ideal-icon {
     @apply mb-2 size-10 rounded-xl;
   }
   .sh-non-ideal[data-variant="compact"] .sh-heading {
-    @apply text-lg tracking-tight;
+    font-size: 18px;
+  }
+  .sh-non-ideal[data-variant="compact"] .sh-text + .sh-heading,
+  .sh-non-ideal[data-variant="compact"] .sh-non-ideal-description {
+    margin-top: calc(0.5 * var(--sh-unit));
   }
   .sh-non-ideal[data-variant="compact"] .sh-non-ideal-description {
-    @apply mt-2 text-sm;
+    font-size: 14px;
   }
   .sh-non-ideal[data-variant="compact"] .sh-non-ideal-actions {
-    @apply mt-3;
+    margin-top: calc(0.75 * var(--sh-unit));
   }
   @media (max-height: 600px) {
     .sh-non-ideal[data-variant="default"] .sh-non-ideal-icon {
@@ -109,15 +147,13 @@
     }
   }
   .sh-spinner {
-    @apply relative inline-block size-5 shrink-0 rounded-full align-middle;
-    border: 2px solid currentColor;
-    border-inline-end-color: transparent;
+    @apply relative inline-block size-[18px] shrink-0 align-middle;
   }
   .sh-spinner[data-size="sm"] {
     @apply size-4;
   }
   .sh-spinner[data-size="lg"] {
-    @apply size-8 border-[3px];
+    @apply size-6;
   }
   .sh-progress {
     @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0;
@@ -143,7 +179,14 @@
     );
   }
   .sh-ring {
-    @apply block size-12 shrink-0;
+    @apply relative inline-grid shrink-0 place-items-center;
+    width: calc(4 * var(--sh-unit));
+    aspect-ratio: 1;
+    font: 500 14px/1.5 var(--sh-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-ring > svg {
+    @apply absolute inset-0 size-full -rotate-90;
   }
   @media (prefers-reduced-motion: no-preference) {
     .sh-spinner,
@@ -152,49 +195,79 @@
     }
   }
   .sh-status {
-    @apply inline-flex items-center gap-2 text-sm;
+    @apply inline-flex items-center;
+    --sh-dot: calc(0.375 * var(--sh-unit));
+    gap: var(--sh-dot);
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    color: var(--sh-muted);
   }
   .sh-status::before {
-    @apply size-2 shrink-0 rounded-full;
+    @apply shrink-0 rounded-full;
     content: "";
+    width: var(--sh-dot);
+    aspect-ratio: 1;
     background: var(--sh-indicator);
   }
   .sh-steps {
-    @apply m-0 grid list-none gap-4 p-0 text-sm;
+    @apply m-0 grid list-none p-0;
+    gap: calc(0.75 * var(--sh-unit));
+    font-size: 14px;
+    line-height: 1.5;
   }
   .sh-steps > li {
-    @apply flex items-start gap-3;
-  }
-  .sh-steps > li > span {
-    @apply inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold;
-    background: var(--sh-fill);
-  }
-  .sh-steps > li > div {
-    @apply min-w-0 wrap-anywhere leading-6;
-  }
-  .sh-steps > li > div > div {
-    @apply text-sm;
+    @apply flex items-center;
+    gap: inherit;
     color: var(--sh-muted);
   }
+  .sh-steps > li > span {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full;
+    width: calc(1.25 * var(--sh-unit));
+    aspect-ratio: 1;
+    border: 1px solid var(--sh-edge);
+    background: color-mix(in srgb, var(--sh-text) 6%, transparent);
+  }
+  .sh-steps > li > div {
+    @apply min-w-0 wrap-anywhere;
+  }
+  .sh-steps > li > div > div {
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    color: var(--sh-muted);
+  }
+  .sh-steps > li[data-status="complete"] {
+    color: var(--sh-label);
+  }
   .sh-steps > li[data-status="complete"] > span {
-    color: var(--sh-success);
+    border: 0;
+    background: var(--sh-success);
+    color: var(--sh-canvas);
   }
   .sh-steps > li[data-status="error"] > span {
     color: var(--sh-error);
   }
-  .sh-steps > li[data-status="upcoming"] {
-    color: var(--sh-muted);
+  .sh-steps > li[aria-current="step"] {
+    color: var(--sh-text);
+  }
+  .sh-steps > li[aria-current="step"] > div {
+    font-weight: 500;
   }
   .sh-steps > li[aria-current="step"] > span {
-    color: var(--sh-on-primary);
+    border-color: var(--sh-field-line);
+    background: color-mix(in srgb, var(--sh-text) 16%, transparent);
+  }
+  .sh-steps > li[aria-current="step"] > span::after {
+    content: "";
+    width: calc(0.5 * var(--sh-unit));
+    aspect-ratio: 1;
+    border-radius: 50%;
     background: var(--sh-primary);
   }
-
   @media (prefers-reduced-motion: no-preference) {
     .sh-alert {
       animation: sh-alert-in 160ms ease;
     }
-    .sh-ring[aria-valuenow] > circle:last-child {
+    .sh-ring[aria-valuenow] circle:last-child {
       transition: stroke-dashoffset 200ms ease-out;
     }
     .sh-steps > li,

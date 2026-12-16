@@ -1,0 +1,137 @@
+name: Visual review
+on:
+  workflow_run:
+    workflows: [Visual captures]
+    types: [completed]
+permissions: {}
+jobs:
+  identify:
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+      statuses: write
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      sha: ${{ steps.pr.outputs.sha }}
+    steps:
+      - id: pr
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (run.path !== ".github/workflows/visual.yml") throw Error("Unexpected workflow");
+            if (run.event === "workflow_dispatch" && run.head_branch === "main") return;
+            if (run.event !== "pull_request") throw Error("Unexpected event");
+            const {data: pulls} = await github.rest.pulls.list({
+              ...context.repo, state: "open", base: "main",
+              head: run.head_repository.owner.login + ":" + run.head_branch
+            });
+            const pr = pulls.find(p => p.head.sha === run.head_sha && p.head.repo?.id === run.head_repository.id);
+            if (!pr) throw Error("No current pull request for this commit");
+            core.setOutput("number", pr.number);
+            core.setOutput("sha", pr.head.sha);
+            await github.rest.repos.createCommitStatus({
+              ...context.repo, sha: pr.head.sha, context: "Visual review", state: "pending",
+              description: "Compare component screenshots",
+              target_url: context.serverUrl + "/" + process.env.GITHUB_REPOSITORY + "/actions/runs/" + context.runId
+            });
+  compare:
+    needs: identify
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v5
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          name: baseline
+          path: tests/visual-baseline
+      - uses: actions/download-artifact@v5
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          name: current
+          path: tests/visual-current
+      - id: diff
+        run: |
+          result=0
+          node scripts/visual-report.mjs || result=$?
+          case "$result" in
+            0) echo "changed=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "changed=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$result" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-report
+          path: visual-report/
+          if-no-files-found: error
+          retention-days: 30
+      - if: github.event.workflow_run.event == 'workflow_dispatch' && steps.diff.outputs.changed == 'true'
+        run: exit 1
+  publish:
+    needs: [identify, compare]
+    if: needs.identify.outputs.number != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: visual-report
+          path: visual-report
+      - uses: actions/github-script@v8
+        env:
+          PR: ${{ needs.identify.outputs.number }}
+          HEAD_SHA: ${{ needs.identify.outputs.sha }}
+        with:
+          script: |
+            await require("./scripts/visual-comment.cjs")({
+              github, context, core, number: Number(process.env.PR), sha: process.env.HEAD_SHA
+            })
+  approve:
+    needs: [publish, compare]
+    if: needs.compare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    environment: visual-approval
+    steps:
+      - run: echo "The reviewer accepted the visual changes."
+  result:
+    needs: [identify, compare, publish, approve]
+    if: always() && needs.identify.outputs.sha != ''
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          HEAD_SHA: ${{ needs.identify.outputs.sha }}
+          ACCEPTED: ${{ needs.compare.result == 'success' && needs.publish.result == 'success' && (needs.compare.outputs.changed == 'false' || needs.approve.result == 'success') }}
+        with:
+          script: |
+            const ok = process.env.ACCEPTED === "true";
+            await github.rest.repos.createCommitStatus({
+              ...context.repo, sha: process.env.HEAD_SHA, context: "Visual review",
+              state: ok ? "success" : "failure",
+              description: ok ? "Visual review passed" : "Visual checks failed or changes were rejected",
+              target_url: context.serverUrl + "/" + process.env.GITHUB_REPOSITORY + "/actions/runs/" + context.runId
+            });
+            if (!ok) core.setFailed("Visual review did not pass");

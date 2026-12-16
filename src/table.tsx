@@ -1,4 +1,14 @@
 import {
+  ChevronDown,
+  ChevronUp,
+  ChevronsUpDown,
+  ChevronsLeft,
+  ChevronsRight,
+  ChevronLeft,
+  ChevronRight,
+  type LucideIcon,
+} from "lucide-react";
+import {
   forwardRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
@@ -56,6 +66,11 @@ export function SortHeader({
   children: ReactNode;
   disabled?: boolean;
 }) {
+  const Icon = !direction
+    ? ChevronsUpDown
+    : direction === "descending"
+      ? ChevronDown
+      : ChevronUp;
   const next = direction === "ascending" ? "descending" : "ascending";
   return (
     <th {...props} scope="col" aria-sort={direction}>
@@ -66,28 +81,7 @@ export function SortHeader({
         onClick={() => onSort(next)}
       >
         {children}
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {direction ? (
-            <path
-              transform={
-                direction === "descending" ? "rotate(180 8 8)" : undefined
-              }
-              d="m3 10 5-5 5 5"
-            />
-          ) : (
-            <path opacity=".4" d="m5 6 3-3 3 3m-6 4 3 3 3-3" />
-          )}
-        </svg>
+        <Icon aria-hidden="true" size={12} />
       </button>
     </th>
   );
@@ -121,10 +115,10 @@ export function Pagination({
   }
   if (pageCount === 1) return null;
 
-  function action(label: string, target: number, path: string) {
+  function action(label: string, target: number, Icon: LucideIcon) {
     return (
       <IconButton
-        variant="ghost"
+        variant="secondary"
         size="sm"
         aria-label={label}
         disabled={
@@ -137,37 +131,36 @@ export function Pagination({
         }
         onClick={() => onPageChange(target)}
       >
-        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16">
-          <path
-            d={path}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Icon aria-hidden="true" size={12} />
       </IconButton>
     );
   }
 
   return (
-    <nav className="sh-pagination" aria-label={label}>
-      {pageCount !== undefined &&
-        action("First page", 1, "M8 3 3 8l5 5m5-10-5 5 5 5")}
-      {action("Previous page", page - 1, "M10 3 5 8l5 5")}
+    <nav
+      className="sh-pagination"
+      data-cursor={pageCount === undefined || undefined}
+      aria-label={label}
+    >
+      {action("First page", 1, ChevronsLeft)}
+      {action("Previous page", page - 1, ChevronLeft)}
       <span role="status" aria-atomic="true">
         <span className="sh-page-label">
           Page {page}
           {pageCount !== undefined && " of " + pageCount}
         </span>
         <span aria-hidden="true">
-          {pageCount === undefined ? "Page " + page : page + " / " + pageCount}
+          {pageCount === undefined ? (
+            <>Page {page}</>
+          ) : (
+            <>
+              {page} / {pageCount}
+            </>
+          )}
         </span>
       </span>
-      {action("Next page", page + 1, "m6 3 5 5-5 5")}
-      {pageCount !== undefined &&
-        action("Last page", pageCount, "m3 3 5 5-5 5m5-10 5 5-5 5")}
+      {action("Next page", page + 1, ChevronRight)}
+      {pageCount !== undefined && action("Last page", pageCount, ChevronsRight)}
     </nav>
   );
 }

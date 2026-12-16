@@ -112,7 +112,11 @@
     @apply pb-3;
   }
   .sh-external {
-    @apply inline-flex max-w-full items-center gap-1 underline-offset-4;
+    @apply inline-flex max-w-full items-center underline-offset-4;
+    gap: calc(0.5 * var(--sh-unit));
+    font-size: var(--sh-unit);
+    font-weight: 300;
+    line-height: 1.55;
     color: var(--sh-strong);
     overflow-wrap: anywhere;
   }

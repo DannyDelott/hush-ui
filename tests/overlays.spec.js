@@ -160,3 +160,26 @@ test("the menu opens with motion only when requested by the system", async ({
   await expect(button).toBeFocused();
   await expect(menu).toBeHidden();
 });
+
+for (const [button, title] of [
+  ["Currency · USD", "Display currency"],
+  ["Edit Main account", "Edit account"],
+]) {
+  test(
+    title + " changes from a centered dialog to a mobile panel",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 800, height: 844 });
+      await page.goto("/#Dialog");
+      await page.getByRole("button", { name: button, exact: true }).click();
+      const panel = page.getByRole("dialog", { name: title });
+      await expect(panel).toBeVisible();
+      expect(await panel.boundingBox()).toMatchObject({ width: 440, x: 180 });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(panel).toHaveCSS("width", "390px");
+      const { height, y } = await panel.boundingBox();
+      expect(y + height).toBeCloseTo(844);
+      if (title === "Edit account") expect(y).toBe(0);
+      else expect(y).toBeGreaterThan(0);
+    },
+  );
+}

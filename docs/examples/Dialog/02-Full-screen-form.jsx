@@ -5,8 +5,11 @@ export default function Example() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("Main account");
   return (
-    <>
+    <div className="grid justify-items-center gap-2">
       <Button onClick={() => setOpen(true)}>Edit {name}</Button>
+      <span className="text-center text-sm text-[var(--sh-muted)]">
+        Below 800px, this opens as a full-screen dialog.
+      </span>
       <Dialog
         title="Edit account"
         variant="fullscreen"
@@ -30,6 +33,6 @@ export default function Example() {
           </form>
         )}
       </Dialog>
-    </>
+    </div>
   );
 }

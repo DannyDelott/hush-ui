@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { Heading } from "./typography.js";
-import { IconButton } from "./controls.js";
+import { Check, Copy } from "lucide-react";
 import { formatUnits, shortenAddress } from "./format.js";
 
 type Asset = { symbol: string; src?: string };
@@ -134,32 +134,18 @@ export function CopyButton({
   }
   return (
     <span className="sh-copy">
-      <IconButton
-        variant="ghost"
+      <button
+        type="button"
         aria-label={label}
         aria-describedby={status}
         onClick={copy}
       >
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          {result === "success" ? (
-            <path stroke="var(--sh-success)" d="M2 8l4 4 8-9" />
-          ) : (
-            <>
-              <rect x="5" y="5" width="10" height="10" rx="2" />
-              <path d="M2 11q-1 0-1-2V3q0-2 2-2h6q2 0 2 1" />
-            </>
-          )}
-        </svg>
-      </IconButton>
+        {result === "success" ? (
+          <Check size={12} color="var(--sh-success)" aria-hidden="true" />
+        ) : (
+          <Copy size={12} aria-hidden="true" />
+        )}
+      </button>
       <span
         id={status}
         role="status"

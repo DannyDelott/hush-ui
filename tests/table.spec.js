@@ -96,6 +96,9 @@ test("cursor navigation restores the prior batch without assuming a total", asyn
   await expect(next).toBeDisabled();
   await cursor.getByRole("button", { name: "Previous page" }).click();
   await expect(cursor).toContainText("February");
+  await next.click();
+  await cursor.getByRole("button", { name: "First page" }).click();
+  await expect(cursor).toContainText("January");
 });
 
 test("a phone shows labelled cells in pairs with an accessible sort control", async ({

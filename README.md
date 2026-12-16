@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.0
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.1
 ```
 
 Add these imports to the stylesheet that Tailwind processes.
@@ -44,7 +44,7 @@ Import `formatUnits` and `shortenAddress` from `hush-ui/format` to use the helpe
 Use the [color palette](https://dannydelott.github.io/hush-ui/#Colors) to compare 23 roles across both themes.
 Tailwind classes such as `bg-sh-panel`, `text-sh-strong` and `border-sh-edge` follow the nearest theme.
 The equivalent CSS variables are `--sh-panel`, `--sh-strong` and `--sh-edge`.
-The light theme uses darker red text for destructive actions.
+The danger button and error alert have low contrast in light mode. Use a primary button and text-sh-error for higher contrast.
 
 [RadioGroup](https://dannydelott.github.io/hush-ui/#RadioGroup/chart-time-range) and [Tabs](https://dannydelott.github.io/hush-ui/#Tabs/underline-tabs) share an animated selection indicator.
 The indicator moves immediately when the operating system requests reduced motion.
@@ -80,3 +80,36 @@ Run `npm pack` to build the package.
 Use Node 24 and macOS for the reference screenshots. Install Chromium with `PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium --only-shell`.
 Run `npm test` with the development server stopped. The tests cover precision, keyboard input, responsive controls and docs navigation.
 Four Chromium screenshots check both themes at 390 and 960 pixels with Arial. The tests allow zero pixel differences.
+
+### Review visual changes
+
+Each pull request to `main` builds the base commit and the proposed merge in separate GitHub Actions jobs.
+Playwright captures the docs in Chromium at 390 × 844 with touch and at 1280 × 900 with a mouse.
+Each size covers both themes. The comparison checks image dimensions and every color and alpha channel with zero tolerance.
+
+For a change, open **Visual review** on the pull request. The comment shows up to eight comparisons for branches in this repository.
+Each image shows the base, proposal and highlighted differences from left to right.
+Download `visual-report` from the review run for all images and the list of pixel counts.
+The review run keeps the artifact for 30 days. The `visual-diffs` branch stores the inline images.
+
+If the changes are correct, select **Review deployments** and approve **visual-approval**.
+This approval only records the visual review. It does not deploy the site.
+Merge the pull request to set the baseline for future comparisons. A new commit needs a new comparison.
+If a change is incorrect, reject the review and push a correction.
+
+Run **Visual captures** manually on `main` to compare two independent builds of the same commit.
+For a local comparison, start with a clean base checkout and run the following commands.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run visual:capture
+mv tests/visual-current tests/visual-baseline
+```
+
+Apply the change. Run `npm run visual:capture` again, then `npm run visual:compare`.
+Inspect `visual-report/summary.json` and the numbered PNG files. The comparison exits with 1 for differences and 2 for errors.
+Remove the previous local baseline before you create another one. Git ignores all three directories.
+
+Add the basic example to each new docs page. Add important variants to `tests/catalog.visual.js`.
+Keep examples deterministic. The tests fix the clock and disable motion. Separate behavior tests cover interactions and transitions.

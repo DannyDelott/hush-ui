@@ -1,0 +1,123 @@
+import { readdirSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+
+const components = readdirSync(new URL("../docs/examples/", import.meta.url))
+  .filter((file) => /^[A-Za-z][A-Za-z0-9]*\.jsx$/.test(file))
+  .map((file) => file.slice(0, -4))
+  .sort();
+
+const variants = {
+  Alert: ["alert-tones"],
+  AmountInput: ["balance-presets", "disabled-amount"],
+  AssetButton: ["with-a-picker", "empty-selection"],
+  AssetIcon: ["icon-sizes", "network-badge"],
+  Badge: ["price-changes"],
+  Button: [
+    "button-sizes",
+    "button-variants",
+    "buttons-with-icons",
+    "full-width-button",
+  ],
+  Card: ["header-actions", "plain-surface"],
+  Field: ["address-prefix", "validate-a-code"],
+  Heading: ["visual-scale"],
+  IconButton: ["icon-button-sizes", "icon-button-variants"],
+  Input: ["read-only-and-disabled"],
+  Pagination: ["cursor-navigation"],
+  Progress: ["progress-ring"],
+  RadioGroup: ["chart-time-range", "disabled-option"],
+  Stats: [
+    "asset-breakdown",
+    "compact-details",
+    "changes-over-time",
+    "partial-results",
+    "narrow-panel",
+  ],
+  Table: ["compact-table-with-totals", "mobile-grid", "row-actions"],
+  Tabs: ["underline-tabs", "plain-tabs", "disabled-tab", "scrollable-tabs"],
+  Toast: [
+    "message-tones",
+    "stack-of-messages",
+    "progress-and-success",
+    "review-a-claim",
+  ],
+};
+
+async function capture(region, name) {
+  await region.evaluate(async (element) => {
+    element.scrollIntoView({ block: "center", behavior: "instant" });
+    await document.fonts.ready;
+    await Promise.all(
+      [...element.querySelectorAll("img")].map((image) => image.decode()),
+    );
+  });
+  await expect.soft(region).toHaveScreenshot(name + ".png", {
+    animations: "disabled",
+    caret: "hide",
+    threshold: 0,
+    maxDiffPixels: 0,
+  });
+}
+
+test.beforeEach(async ({ page }, testInfo) => {
+  await page.clock.setFixedTime(new Date("2026-01-15T12:00:00Z"));
+  await page.addInitScript(
+    (mode) => localStorage.setItem("mode", mode),
+    testInfo.project.use.colorScheme,
+  );
+});
+
+test("every catalog link has a visual test", async ({ page }) => {
+  await page.goto("./");
+  const links = page.locator(".catalog-grid .tile > a");
+  await expect(links).toHaveCount(components.length);
+  const routes = await links.evaluateAll((nodes) =>
+    nodes.map((node) => node.hash.slice(1)).sort(),
+  );
+  expect(routes).toEqual(components);
+});
+
+for (const name of components) {
+  test(name, async ({ page }, testInfo) => {
+    await page.goto("./#" + name);
+    await expect(page.locator(".docs")).toHaveAttribute(
+      "data-mode",
+      testInfo.project.use.colorScheme,
+    );
+    const basic = page
+      .getByRole("region", { name: "Basic example" })
+      .locator(".stage");
+    const example = (id) => page.locator(`section[id="${name}/${id}"] .stage`);
+    await capture(basic, name);
+    for (const id of variants[name] ?? [])
+      await capture(example(id), name + "-" + id);
+
+    if (name === "Dialog" || name === "AssetButton") {
+      const trigger = name === "Dialog" ? basic : example("with-a-picker");
+      await trigger.getByRole("button").click();
+      await capture(page.getByRole("dialog"), name + "-open");
+      if (name === "Dialog") {
+        await page.keyboard.press("Escape");
+        await example("bottom-sheet").getByRole("button").click();
+        await capture(
+          page.getByRole("dialog", { name: "Display currency" }),
+          "Dialog-bottom-sheet",
+        );
+      }
+    }
+    if (["Dropdown", "Popover", "Tooltip"].includes(name)) {
+      const button = basic.getByRole("button");
+      if (name === "Tooltip") await button.focus();
+      else await button.click();
+      await capture(basic.locator(":popover-open"), name + "-open");
+    }
+    if (name === "Disclosure") {
+      await basic.locator("summary").click();
+      await capture(basic, "Disclosure-open");
+    }
+    if (name === "Theme" || name === "ThemeSwitch") {
+      await basic.getByRole("button").click();
+      await capture(basic, name + "-light");
+    }
+  });
+}

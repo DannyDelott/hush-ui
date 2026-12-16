@@ -1,3 +1,4 @@
+import { Moon, Sun, X, Search } from "lucide-react";
 import {
   forwardRef,
   useId,
@@ -5,6 +6,7 @@ import {
   useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
+  type MouseEvent,
 } from "react";
 
 type InputProps = ComponentPropsWithoutRef<"input">;
@@ -15,6 +17,13 @@ type TextProps = Omit<
   value: string;
   onValueChange: (value: string) => void;
 };
+
+function focusRowInput(event: MouseEvent<HTMLDivElement>) {
+  if (event.target === event.currentTarget)
+    event.currentTarget
+      .querySelector<HTMLInputElement>(":scope > input")
+      ?.focus();
+}
 
 export const Field = forwardRef<
   HTMLInputElement,
@@ -42,7 +51,7 @@ export const Field = forwardRef<
   return (
     <div className="sh-field">
       <label htmlFor={inputId}>{label}</label>
-      <div className="sh-field-row">
+      <div className="sh-field-row" onMouseDown={focusRowInput}>
         {leading}
         <input
           {...props}
@@ -74,19 +83,8 @@ export const SearchInput = forwardRef<
   const input = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => input.current!, []);
   return (
-    <div className="sh-field-row sh-search">
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        aria-hidden="true"
-      >
-        <circle cx="5" cy="5" r="3.9" />
-        <path d="m8 8 3 3" strokeLinecap="round" />
-      </svg>
+    <div className="sh-field-row sh-search" onMouseDown={focusRowInput}>
+      <Search size={12} aria-hidden="true" />
       <input
         placeholder="Search"
         {...props}
@@ -104,17 +102,7 @@ export const SearchInput = forwardRef<
             onValueChange("");
           }}
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <path d="m3 3 8 8m0-8-8 8" strokeLinecap="round" />
-          </svg>
+          <X size={12} aria-hidden="true" />
         </button>
       )}
     </div>
@@ -128,17 +116,6 @@ export const Select = forwardRef<
   return (
     <span className="sh-select">
       <select {...props} className={className} ref={ref} />
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 14 14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        aria-hidden="true"
-      >
-        <path d="m3 5 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
     </span>
   );
 });
@@ -160,7 +137,7 @@ export const NumericInput = forwardRef<
     <input
       {...props}
       ref={ref}
-      className={`sh-input ${className}`}
+      className={`sh-input sh-numeric ${className}`}
       type="text"
       inputMode={precision === 0 ? "numeric" : "decimal"}
       value={value}
@@ -182,47 +159,29 @@ export const NumericInput = forwardRef<
 
 type ChoiceProps = Omit<InputProps, "type" | "role"> & { children: ReactNode };
 
-const Choice = forwardRef<
-  HTMLInputElement,
-  ChoiceProps & { kind: "checkbox" | "switch" }
->(function Choice({ children, kind, ...props }, ref) {
+export const Checkbox = forwardRef<HTMLInputElement, ChoiceProps>(
+  function Checkbox({ children, ...props }, ref) {
+    return (
+      <label className="sh-checkbox">
+        <input {...props} ref={ref} type="checkbox" />
+        {children}
+      </label>
+    );
+  },
+);
+
+export const Switch = forwardRef<HTMLInputElement, ChoiceProps>(function Switch(
+  { children, ...props },
+  ref,
+) {
   return (
     <label className="sh-choice">
-      <input {...props} ref={ref} type="checkbox" role={kind} />
-      <span aria-hidden="true">
-        {kind === "checkbox" && (
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path
-              d="m2 7 3.5 3.5 6.5-7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
-      </span>
+      <input {...props} ref={ref} type="checkbox" role="switch" />
+      <span aria-hidden="true" />
       {children}
     </label>
   );
 });
-
-export const Checkbox = forwardRef<HTMLInputElement, ChoiceProps>(
-  function Checkbox(props, ref) {
-    return <Choice {...props} kind="checkbox" ref={ref} />;
-  },
-);
-
-export const Switch = forwardRef<HTMLInputElement, ChoiceProps>(
-  function Switch(props, ref) {
-    return <Choice {...props} kind="switch" ref={ref} />;
-  },
-);
 
 export const Chip = forwardRef<
   HTMLButtonElement,
@@ -267,13 +226,8 @@ export function ThemeSwitch({
       aria-label={`Use ${next} theme`}
       onClick={() => onModeChange(next)}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 12A9 9 0 1 1 12 3a6.5 6.5 0 0 0 9 9Z" />
-      </svg>
+      <Sun size={17} aria-hidden="true" />
+      <Moon size={17} aria-hidden="true" />
     </button>
   );
 }

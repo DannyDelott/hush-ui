@@ -1,3 +1,4 @@
+import { Check, LoaderCircle } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { Heading, Text } from "./typography.js";
 
@@ -55,7 +56,11 @@ export function NonIdealState({
         </span>
       )}
       <div role={role}>
-        {label && <Text variant="caption">{label}</Text>}
+        {label && (
+          <Text variant="caption" as="p" muted>
+            {label}
+          </Text>
+        )}
         <Heading id={id}>{title}</Heading>
         {description != null && (
           <div className="sh-non-ideal-description">{description}</div>
@@ -75,6 +80,7 @@ export function Spinner({
 }) {
   return (
     <span role="status" className="sh-spinner" data-size={size}>
+      <LoaderCircle size="100%" aria-hidden="true" />
       <span className="sh-visually-hidden">{label}</span>
     </span>
   );
@@ -104,30 +110,33 @@ export function Progress({
       />
     );
   }
+  const circumference = 36 * Math.PI;
+  const percent = current == null ? undefined : (current / max) * 100;
   return (
-    <svg
+    <span
       className="sh-ring"
       role="progressbar"
       aria-label={label}
       aria-valuenow={current}
       aria-valuemin={0}
       aria-valuemax={valid ? max : undefined}
-      viewBox="0 0 40 40"
-      fill="none"
-      strokeWidth="3"
     >
-      <circle cx="20" cy="20" r="17" stroke="var(--sh-edge)" />
-      <circle
-        cx="20"
-        cy="20"
-        r="17"
-        stroke="currentColor"
-        transform="rotate(-90 20 20)"
-        pathLength="100"
-        strokeDasharray="100"
-        strokeDashoffset={current == null ? 75 : 100 - (current / max) * 100}
-      />
-    </svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" strokeWidth="1.5">
+        <circle cx="20" cy="20" r="18" stroke="var(--sh-edge)" />
+        <circle
+          cx="20"
+          cy="20"
+          r="18"
+          stroke="var(--sh-primary)"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - (percent ?? 25) / 100)}
+        />
+      </svg>
+      {percent != null && (
+        <span aria-hidden="true">{Math.round(percent)}%</span>
+      )}
+    </span>
   );
 }
 
@@ -153,14 +162,15 @@ type Step = {
 export function StepList({ steps }: { steps: readonly Step[] }) {
   return (
     <ol className="sh-steps" role="list">
-      {steps.map(({ label, status, detail }, i) => (
+      {steps.map(({ label, status, detail }) => (
         <li
           key={label}
           data-status={status}
           aria-current={status === "current" ? "step" : undefined}
         >
           <span aria-hidden="true">
-            {status === "complete" ? "✓" : status === "error" ? "!" : i + 1}
+            {status === "complete" && <Check size={10} />}
+            {status === "error" && "!"}
           </span>
           <div>
             {label}

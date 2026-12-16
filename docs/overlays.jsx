@@ -10,7 +10,7 @@ export const overlayEntries = [
     group: "Overlays",
     element: "dialog",
     description:
-      "Ask for a decision in a modal, a bottom sheet, or a full screen.",
+      "Ask for a decision in a centered dialog. On small screens, you can use a sheet or the full screen.",
     props: [
       ["open", "boolean", "Required", "Set this to true to show the dialog."],
       [
@@ -29,7 +29,7 @@ export const overlayEntries = [
         "variant",
         '"modal" | "sheet" | "fullscreen"',
         '"modal"',
-        "Selects the position and dimensions of the dialog.",
+        "Below 800px, sheet opens at the bottom and fullscreen fills the viewport. At 800px and above, all variants open in the center.",
       ],
       [
         "children",
