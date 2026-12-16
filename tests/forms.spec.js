@@ -1,0 +1,151 @@
+import { test, expect } from "@playwright/test";
+
+test("field links its label, hint and current error to the input", async ({
+  page,
+}) => {
+  await page.goto("/#Field");
+  const input = page.getByRole("textbox", { name: "Team code" });
+  await expect(input).toHaveAccessibleDescription(
+    "Use three capital letters. Enter a code such as ABC.",
+  );
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await input.fill("ABC");
+  await expect(input).toHaveAccessibleDescription("Use three capital letters.");
+  await expect(input).not.toHaveAttribute("aria-invalid", "true");
+  await page.getByRole("button", { name: "Use Archive" }).click();
+  await expect(page.getByLabel("Folder name")).toHaveValue("Archive");
+});
+
+test("clear search restores results and focus", async ({ page }) => {
+  await page.goto("/#SearchInput");
+  const region = page.getByRole("region", { name: "Filter a list" });
+  const input = region.getByRole("searchbox");
+  const clear = region.getByRole("button", { name: "Clear search" });
+  await expect(clear).toHaveCount(0);
+  await input.fill("ath");
+  await expect(region.getByRole("listitem")).toHaveText(["Athens"]);
+  await expect(clear).toHaveCSS("width", "44px");
+  await expect(clear).toHaveCSS("height", "44px");
+  await input.press("Tab");
+  await expect(clear).toBeFocused();
+  await clear.press("Enter");
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
+  await expect(region.getByRole("listitem")).toHaveCount(3);
+});
+
+test("select updates the order through a native choice", async ({ page }) => {
+  await page.goto("/#Select");
+  const region = page.getByRole("region", { name: "Sort a list" });
+  const select = region.getByRole("combobox");
+  await expect(select).toHaveCSS("height", "44px");
+  await expect(select).toHaveCSS("border-radius", "20px");
+  await select.selectOption("z");
+  await expect(region.getByRole("listitem")).toHaveText([
+    "Notes",
+    "Budget",
+    "Agenda",
+  ]);
+});
+
+test("numeric edits preserve zeros and reject invalid precision without rounding", async ({
+  page,
+}) => {
+  await page.goto("/#NumericInput");
+  const input = page.getByRole("textbox", { name: "Price" });
+  await input.fill("12345678901234567890,00");
+  await expect(input).toHaveValue("12345678901234567890.00");
+  await input.fill("8.123");
+  await expect(input).toHaveValue("12345678901234567890.00");
+  await input.fill("");
+  await input.pressSequentially("2.0e");
+  await expect(input).toHaveValue("2.0");
+  const count = page.getByRole("textbox", { name: "Guest count" });
+  await count.fill("4.1");
+  await expect(count).toHaveValue("3");
+});
+
+for (const [component, role, initial] of [
+  ["Checkbox", "checkbox", false],
+  ["Switch", "switch", true],
+]) {
+  test(
+    component + " responds to Space and respects disabled state",
+    async ({ page }) => {
+      await page.goto("/#" + component);
+      const control = page
+        .getByRole("region", { name: "Basic example" })
+        .getByRole(role);
+      await expect(control).toBeChecked({ checked: initial });
+      await control.press("Space");
+      await expect(control).toBeChecked({ checked: !initial });
+      await expect(
+        page.getByRole(role, {
+          name: component === "Checkbox" ? "Phone call" : "Play sound",
+        }),
+      ).toBeDisabled();
+    },
+  );
+}
+
+test("chips support independent keyboard selection", async ({ page }) => {
+  await page.goto("/#Chip");
+  const photos = page.getByRole("button", { name: "Photos" });
+  const videos = page.getByRole("button", { name: "Videos" });
+  await videos.press("Space");
+  await expect(videos).toHaveAttribute("aria-pressed", "true");
+  await expect(photos).toHaveAttribute("aria-pressed", "true");
+  await photos.press("Enter");
+  await expect(photos).toHaveAttribute("aria-pressed", "false");
+});
+
+test("theme switch toggles the preview with one focusable button", async ({
+  page,
+}) => {
+  await page.goto("/#ThemeSwitch");
+  const preview = page
+    .getByRole("main")
+    .getByRole("region", { name: "Basic example" })
+    .locator(".stage");
+  const button = preview.getByRole("button");
+  await expect(button).toHaveAccessibleName("Use light theme");
+  await expect(button).toHaveCSS("width", "80px");
+  await expect(button).toHaveCSS("height", "44px");
+  await expect(button).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
+  await button.hover();
+  await expect(button).toHaveCSS(
+    "border-top-color",
+    "rgba(255, 255, 255, 0.12)",
+  );
+  await button.press("Space");
+  await expect(button).toHaveAccessibleName("Use dark theme");
+  await expect(button).toHaveCSS("background-color", "rgb(245, 245, 245)");
+  await expect(button).toBeFocused();
+  await button.press("Enter");
+  await expect(button).toHaveAccessibleName("Use light theme");
+  await expect(button).toHaveCSS("background-color", "rgb(29, 27, 27)");
+});
+
+test("form controls respect reduced motion", async ({ page }) => {
+  for (const [name, selector, pseudo, delay] of [
+    ["ThemeSwitch", ".sh-theme-switch", "::before", "0.18s"],
+    ["Switch", "input + span", "::before", "0.18s"],
+    ["Chip", ".sh-chip", null, "0.15s"],
+    ["SearchInput", ".sh-search", null, "0.15s"],
+  ]) {
+    await page.goto("/#" + name);
+    const control = page
+      .getByRole("main")
+      .getByRole("region", { name: "Basic example" })
+      .locator(selector);
+    const duration = () =>
+      control.evaluate(
+        (node, pseudo) => getComputedStyle(node, pseudo).transitionDuration,
+        pseudo,
+      );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    expect(await duration()).toBe(delay);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await duration()).toBe("0s");
+  }
+});

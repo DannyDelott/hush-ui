@@ -1,3 +1,7 @@
+import { readdirSync } from "node:fs";
+const total = readdirSync("docs/examples").filter((name) =>
+  name.endsWith(".jsx"),
+).length;
 import { test, expect } from "@playwright/test";
 
 test("search opens a live example with code and a reset action", async ({
@@ -25,27 +29,28 @@ test("search opens a live example with code and a reset action", async ({
     await page.evaluate(() => navigator.clipboard.readText()),
   );
   await page.goBack();
-  await expect(page.locator("h1")).toHaveText("Components");
+  await expect(page.locator("main > h1")).toHaveText("Components");
 });
 
 test("mobile navigation links to each example in both modes", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
-  await expect(page.locator(".catalog-grid a")).toHaveCount(12);
+  await expect(page.locator(".catalog-grid .tile > a")).toHaveCount(total);
   const links = await page
-    .locator(".catalog-grid a")
+    .locator(".catalog-grid .tile > a")
     .evaluateAll((nodes) => nodes.map((n) => n.hash));
   for (const mode of ["dark", "light"]) {
     for (const hash of links) {
       await page.getByRole("button", { name: "Toggle navigation" }).click();
-      await page.locator('nav a[href="' + hash + '"]').click();
+      await page.locator('.sidebar a[href="' + hash + '"]').click();
       await expect(page.locator(".stage").first()).toBeVisible();
-      if (["#Card", "#Skeleton", "#Input"].includes(hash)) {
+      if (["#Card", "#Skeleton", "#Input", "#Select"].includes(hash)) {
         await expect(page.getByText(/no custom props/)).toBeVisible();
       } else {
-        await expect(page.locator("tbody tr").first()).toBeVisible();
+        await expect(page.locator(".scroll tbody tr").first()).toBeVisible();
       }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -67,10 +72,10 @@ test("button references list the API and defaults on each page", async ({
   for (const [name, props] of Object.entries({
     Button: ["variant", "size", "type"],
     IconButton: ["aria-label", "variant", "size", "type"],
-    AssetButton: ["icon", "type"],
+    AssetButton: ["icon", "showChevron", "type"],
   })) {
     await page.goto("/#" + name);
-    await expect(page.locator("h1")).toHaveText(
+    await expect(page.locator("main > h1")).toHaveText(
       name.replace(/(.)(Button)/, "$1 $2"),
     );
     await expect(page.locator("th")).toHaveText(["Prop", "Type", "Default"]);
@@ -86,7 +91,13 @@ test("asset selection uses a searchable dialog and updates the icon", async ({
   page,
 }) => {
   await page.goto("/#AssetButton");
-  const basic = page.getByRole("region", { name: "Basic example" });
+  const quick = page.getByRole("group", { name: "Quick selection" });
+  const btc = quick.getByRole("button", { name: "BTC" });
+  await btc.click();
+  await expect(btc).toHaveAttribute("aria-pressed", "true");
+  await expect(btc.locator("svg")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const basic = page.getByRole("region", { name: "With a picker" });
   const trigger = basic.getByRole("button", { name: "ETH", exact: true });
   const image = await trigger.locator("img").getAttribute("src");
   await trigger.click();
@@ -108,10 +119,11 @@ test("asset selection uses a searchable dialog and updates the icon", async ({
 test("each component has local API details and copyable variations", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   await page.goto("/");
-  await expect(page.locator(".tile a")).toHaveCount(12);
+  await expect(page.locator(".tile > a")).toHaveCount(total);
   const links = await page
-    .locator(".tile a")
+    .locator(".tile > a")
     .evaluateAll((nodes) =>
       nodes.map((n) => n.hash).filter((h) => /^#[A-Z]/.test(h)),
     );
@@ -169,5 +181,22 @@ test("form actions stay below the field and submit and reset its value", async (
     await reset.click();
     await expect(field).toHaveValue("");
     await expect(form.locator("output")).toBeEmpty();
+  }
+});
+
+test("search finds component parts and prioritizes exact names over keywords", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "Search docs" });
+  for (const [query, name] of [
+    ["Dropdown", "Dropdown"],
+    ["Card.Header", "Card"],
+    ["Tabs", "Tabs"],
+    ["Text", "Text"],
+  ]) {
+    await search.fill(query);
+    await search.press("Enter");
+    await expect(page).toHaveURL(new RegExp("#" + name + "$"));
   }
 });

@@ -1,3 +1,12 @@
+import { statsEntries } from "./stats.jsx";
+import { cardEntries } from "./card.jsx";
+import { displayEntries } from "./display.jsx";
+import { typographyEntries } from "./typography.jsx";
+import { tableEntries } from "./table.jsx";
+import { overlayEntries } from "./overlays.jsx";
+import { formEntries } from "./forms.jsx";
+import { navigationEntries } from "./navigation.jsx";
+import { feedbackEntries } from "./feedback.jsx";
 const buttonType = [
   "type",
   '"button" | "submit" | "reset"',
@@ -7,7 +16,7 @@ const buttonType = [
 const buttonProps = [
   [
     "variant",
-    '"primary" | "secondary" | "ghost"',
+    '"primary" | "secondary" | "ghost" | "accent" | "danger"',
     '"primary"',
     "Sets the visual emphasis of the action.",
   ],
@@ -76,7 +85,7 @@ export const entries = [
     name: "AssetButton",
     group: "Actions",
     description:
-      "Show the selected asset. Activate the button to try a searchable picker.",
+      "Choose an asset directly or open a picker to search a longer list.",
     element: "button",
     props: [
       [
@@ -85,9 +94,15 @@ export const entries = [
         "—",
         "Displays artwork before the symbol and applies the selected style. Omit it for the empty state.",
       ],
+      [
+        "showChevron",
+        "boolean",
+        "true",
+        "Show the arrow when this button opens a picker. Hide it for direct actions.",
+      ],
       buttonType,
     ],
-    tip: "Pass the full symbol as children. Your application opens the picker and supplies the assets. This example uses cryptocurrency-icons for artwork.",
+    tip: "Pass the full symbol as children. Use aria-pressed for a direct choice and aria-haspopup for a dialog.",
     keywords: "token picker select trigger currency symbol",
   },
   {
@@ -142,9 +157,10 @@ export const entries = [
     keywords: "token balance currency quantity number numeric decimal field",
   },
   {
-    name: "SegmentedControl",
+    name: "RadioGroup",
     group: "Inputs",
-    description: "Choose one option from a small set of related values.",
+    description:
+      "Select one form value. Use Tabs when each option opens a separate panel.",
     element: "div",
     props: [
       [
@@ -175,17 +191,9 @@ export const entries = [
       ],
     ],
     tip: "Use the arrow keys to change the selection after the group receives focus.",
-    keywords: "radio group toggle choice switch range",
+    keywords: "radio group toggle choice switch range segmented control",
   },
-  {
-    name: "Card",
-    group: "Display",
-    description: "Group related content in a single surface.",
-    element: "div",
-    props: [],
-    tip: "Use a heading inside the card when it starts a new section.",
-    keywords: "panel surface container balance",
-  },
+  ...cardEntries,
   {
     name: "Badge",
     group: "Display",
@@ -244,13 +252,45 @@ export const entries = [
     tip: "Use the original address for copy actions and identity checks.",
     keywords: "wallet hash ellipsis truncate identifier",
   },
+  ...typographyEntries,
+  ...displayEntries,
+  ...statsEntries,
+  {
+    name: "ValueChange",
+    group: "Data display",
+    element: "span",
+    description:
+      "Highlight increases and decreases without delaying the new value.",
+    props: [
+      [
+        "value",
+        "number | bigint | null | undefined",
+        "Required",
+        "The number to compare. Missing values show an em dash and reset the comparison.",
+      ],
+      [
+        "children",
+        "ReactNode",
+        "String(value)",
+        "Display a formatted version of the value.",
+      ],
+    ],
+    keywords:
+      "price update change flash movement highlight animation increase decrease",
+    tip: "Set a React key when the identity of the item changes. Include a sign or a label when the direction matters.",
+  },
+  ...tableEntries,
+  ...overlayEntries,
+  ...formEntries,
+  ...navigationEntries,
+  ...feedbackEntries,
 ].map((entry) => {
   function sample(file) {
     return {
       Example: examples[file],
       code: sources[file].replace(
-        /(?:\.\.\/)+src\/index\.tsx/g,
-        entry.group === "Utilities" ? "hush-ui/format" : "hush-ui",
+        /(?:\.\.\/)+src\/(index\.tsx|format\.ts)/g,
+        (_, module) => (module === "format.ts" ? "hush-ui/format" : "hush-ui"),
       ),
     };
   }

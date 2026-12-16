@@ -1,0 +1,175 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-toast {
+      animation: sh-toast-in 340ms
+        linear(0, 0.18 10%, 0.48 20%, 0.72 30%, 0.87 40%, 0.95 50%, 0.99 65%, 1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sh-toast-dismiss svg:first-child:not(:last-child) {
+      display: none;
+    }
+  }
+  @keyframes sh-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .sh-toast,
+  .sh-toast-stack {
+    @apply relative box-border min-w-0 w-full;
+    max-width: 600px;
+  }
+  .sh-toast {
+    @apply flex items-center;
+    background: var(--sh-track);
+    border: 1px solid var(--sh-edge);
+    border-radius: 24px;
+    color: var(--sh-text);
+    padding: 12px 14px;
+    gap: 12px;
+    min-height: 58px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .sh-toast[data-tone="neutral"] {
+    padding-inline-start: 18px;
+  }
+  .sh-toast > svg,
+  .sh-toast > span {
+    flex: none;
+    color: var(--sh-muted);
+  }
+  .sh-toast[data-tone="success"] > svg {
+    color: var(--sh-success);
+  }
+  .sh-toast[data-tone="error"] > svg {
+    color: var(--sh-error);
+  }
+  .sh-toast-body,
+  .sh-toast-actions {
+    @apply flex min-w-0 items-center flex-wrap;
+    gap: 12px;
+  }
+  .sh-toast-body {
+    flex: 1;
+  }
+  .sh-toast-body > [role] {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .sh-toast-actions {
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+  .sh-toast-actions :is(button, a),
+  .sh-toast-stack > button,
+  .sh-toast-dismiss {
+    @apply inline-flex items-center justify-center box-border;
+    margin: 0;
+    background: transparent;
+    padding: 0 14px;
+    min-height: 44px;
+    font: inherit;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--sh-action);
+    text-decoration: none;
+  }
+  .sh-toast-actions > span :is(button, a) {
+    color: var(--sh-text);
+    background: var(--sh-edge);
+    border-color: var(--sh-field-line);
+  }
+  .sh-toast-dismiss {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    top: -8px;
+    inset-inline-end: -8px;
+    padding: 0;
+    background: var(--sh-track);
+    z-index: 2;
+  }
+  .sh-toast-dismiss svg:first-child:not(:last-child) {
+    position: absolute;
+    opacity: 0.7;
+  }
+  .sh-toast-stack,
+  .sh-toast-list {
+    @apply grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .sh-toast-stack > button {
+    justify-self: end;
+    min-height: 32px;
+    background: var(--sh-track);
+    border-color: var(--sh-edge);
+  }
+  .sh-toast-stack[data-collapsed="true"] {
+    margin-top: 16px;
+    isolation: isolate;
+  }
+  .sh-toast-stack[data-collapsed="true"] .sh-toast:not(:last-child) {
+    display: none;
+  }
+  .sh-toast-stack[data-collapsed="true"] .sh-toast-list::before,
+  .sh-toast-stack[data-collapsed="true"][data-layers="3"]
+    .sh-toast-list::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -8px 2.5% 12px;
+    background: var(--sh-track);
+    border: 1px solid var(--sh-edge);
+    border-radius: 24px;
+    opacity: 0.75;
+  }
+  .sh-toast-stack[data-collapsed="true"][data-layers="3"]
+    .sh-toast-list::after {
+    inset: -16px 5% 16px;
+    opacity: 0.45;
+    z-index: -2;
+  }
+  .sh-toast-stack[data-collapsed="true"] > button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: transparent;
+    color: transparent;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    font-size: 0;
+  }
+  .sh-toast-stack[data-collapsed="true"] .sh-toast-actions {
+    position: relative;
+    z-index: 1;
+  }
+  .sh-toast-stack > button:focus-visible,
+  .sh-toast :is(a, button):focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .sh-toast :is(a, button):not(:disabled):hover,
+    .sh-toast-stack[data-collapsed="false"] > button:hover {
+      background: var(--sh-hover);
+      color: var(--sh-strong);
+    }
+    .sh-toast-stack[data-collapsed="true"] > button:hover {
+      border-color: var(--sh-field-line);
+    }
+  }
+  .sh-toast-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,55 @@
+@layer components {
+  .sh-card:has(> :is(.sh-card-header, .sh-card-body, .sh-card-footer)) {
+    padding: 0;
+  }
+  .sh-card-header,
+  .sh-card-body,
+  .sh-card-footer {
+    min-width: 0;
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
+  }
+  .sh-card-header {
+    @apply flex flex-wrap items-center justify-between;
+    gap: 4px 12px;
+  }
+  .sh-card-title.sh-heading[data-size="title"] {
+    color: var(--sh-strong);
+    font-weight: 500;
+  }
+  .sh-card-header > .sh-card-description {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .sh-card-header + .sh-card-body {
+    padding-top: 0;
+  }
+  .sh-card-body + .sh-card-body,
+  .sh-card-footer {
+    border-top: 1px solid var(--sh-edge);
+  }
+  .sh-card-body {
+    @apply grid gap-3;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sh-card-actions,
+  .sh-card-footer {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .sh-card-actions {
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  .sh-card-footer {
+    padding-block: 12px;
+    font-size: 14px;
+    color: var(--sh-label);
+  }
+  @media (max-width: 799px) {
+    .sh-card-header,
+    .sh-card-body,
+    .sh-card-footer {
+      padding-inline: 16px;
+    }
+  }
+}

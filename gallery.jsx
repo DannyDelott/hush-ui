@@ -8,7 +8,7 @@ import {
   Badge,
   Input,
   AmountInput,
-  SegmentedControl,
+  RadioGroup,
   Skeleton,
   formatUnits,
   shortenAddress,
@@ -30,7 +30,7 @@ function Gallery({ mode }) {
           <Card className="grid grid-cols-1 content-start gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <h2 className="text-[15px] font-medium">Amount</h2>
-              <SegmentedControl
+              <RadioGroup
                 label="Display"
                 options={["Units", "Base units"].map((value) => ({
                   value,

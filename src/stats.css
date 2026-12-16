@@ -1,0 +1,97 @@
+@layer components {
+  .sh-stats {
+    @apply m-0 flex w-full flex-wrap gap-px overflow-hidden rounded-3xl;
+    container-type: inline-size;
+    border: 1px solid var(--sh-edge);
+    background: var(--sh-edge);
+  }
+  .sh-stats > div {
+    @apply flex min-w-0 flex-col justify-center;
+    flex: 1 1 100%;
+    background: var(--sh-panel);
+    gap: 10px;
+    padding: 20px 23px;
+  }
+  .sh-stats dt {
+    @apply flex items-center gap-1.5;
+  }
+  .sh-stats dt > .sh-text {
+    font-size: 12.4px;
+    line-height: 17px;
+  }
+  .sh-stats dd {
+    @apply m-0;
+  }
+  .sh-stats dd > .sh-data-text {
+    display: block;
+    font-size: 23px;
+    line-height: 28px;
+  }
+  .sh-stats > [data-tone="success"] dd {
+    color: var(--sh-success);
+  }
+  .sh-stats > [data-tone="error"] dd {
+    color: var(--sh-error);
+  }
+  @container (min-width: 320px) {
+    .sh-stats > div {
+      flex-basis: calc(50% - 0.5px);
+    }
+  }
+  @container (min-width: 740px) {
+    .sh-stats > div {
+      flex-basis: 180px;
+    }
+  }
+  @container (max-width: 739px) {
+    .sh-stats > div {
+      padding: 14px 16px;
+      gap: 4px;
+    }
+    .sh-stats dd > .sh-data-text {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .sh-stats dd > .sh-text {
+    display: block;
+    margin-top: 4px;
+    font-size: calc(0.875 * var(--sh-unit));
+  }
+  .sh-stats[data-variant="asset"] > div {
+    flex: 1 1 264px;
+    padding: 14px 20px;
+    gap: 8px;
+  }
+  .sh-stats[data-variant="asset"] dt {
+    gap: calc(0.5 * var(--sh-unit));
+  }
+  .sh-stats[data-variant="asset"] dt > .sh-text {
+    font-size: var(--sh-unit);
+    font-weight: 300;
+  }
+  .sh-stats[data-variant="compact"] {
+    border: 0;
+    border-radius: 0;
+    gap: 16px;
+    background: transparent;
+  }
+  .sh-stats[data-variant="compact"] > div {
+    flex: 1 1 128px;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 4px;
+    background: transparent;
+  }
+  .sh-stats[data-variant="compact"] dd > .sh-data-text {
+    font-size: calc(0.875 * var(--sh-unit));
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .sh-stats[data-variant="compact"] :is(dt, dd) > .sh-text {
+    font-size: calc(0.75 * var(--sh-unit));
+    margin: 0;
+    line-height: 1.35;
+  }
+}

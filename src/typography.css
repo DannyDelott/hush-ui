@@ -1,0 +1,82 @@
+@layer components {
+  .sh-heading,
+  .sh-text,
+  .sh-data-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--sh-font, "Innovator Grotesk VF", Arial, sans-serif);
+  }
+  .sh-heading {
+    font-size: calc(1.75 * var(--sh-unit));
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  :is(h1, h2).sh-heading {
+    font-weight: 500;
+  }
+  .sh-heading[data-size="sm"] {
+    font-size: calc(1.25 * var(--sh-unit));
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .sh-heading[data-size="lg"] {
+    font-size: calc(2.5 * var(--sh-unit));
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .sh-heading[data-size="title"] {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--sh-strong);
+    font-weight: 500;
+  }
+  .sh-text {
+    font-size: var(--sh-unit);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+  .sh-text[data-muted] {
+    color: var(--sh-muted);
+  }
+  .sh-text[data-variant="note"] {
+    line-height: 1.5;
+  }
+  .sh-text[data-variant="label"] {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .sh-data-text {
+    font-size: calc(0.875 * var(--sh-unit));
+    font-weight: 400;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-text[data-variant="caption"],
+  .sh-text[data-variant="control"],
+  .sh-data-text[data-variant="compact"] {
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    font-weight: 400;
+  }
+  .sh-text[data-variant="control"] {
+    line-height: 1.2;
+  }
+  .sh-data-text[data-variant="strong"] {
+    font-weight: 500;
+  }
+  .sh-data-text[data-variant="metric"],
+  .sh-data-text[data-variant="amount"] {
+    font-family: var(--sh-mono, ui-monospace, monospace);
+    font-size: calc(1.125 * var(--sh-unit));
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sh-data-text[data-variant="amount"] {
+    font-size: calc(1.625 * var(--sh-unit));
+    font-weight: 500;
+    line-height: 1.15;
+  }
+}

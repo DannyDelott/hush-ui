@@ -1,0 +1,45 @@
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
+import { Heading, Text } from "./typography.js";
+
+function container(name: string) {
+  return forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+    function CardPart({ className = "", ...props }, ref) {
+      return (
+        <div {...props} className={`sh-card${name} ${className}`} ref={ref} />
+      );
+    },
+  );
+}
+
+function Title({
+  className = "",
+  ...props
+}: Omit<ComponentPropsWithoutRef<typeof Heading>, "size">) {
+  return (
+    <Heading {...props} size="title" className={`sh-card-title ${className}`} />
+  );
+}
+
+function Description({
+  className = "",
+  ...props
+}: ComponentPropsWithoutRef<"p">) {
+  return (
+    <Text
+      {...props}
+      as="p"
+      variant="note"
+      muted
+      className={`sh-card-description ${className}`}
+    />
+  );
+}
+
+export const Card = Object.assign(container(""), {
+  Header: container("-header"),
+  Title,
+  Description,
+  Body: container("-body"),
+  Actions: container("-actions"),
+  Footer: container("-footer"),
+});

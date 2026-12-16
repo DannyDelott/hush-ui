@@ -1,0 +1,111 @@
+import { expect, test } from "@playwright/test";
+test("the address copy action preserves the entire identifier", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/#Address");
+  const basic = page.getByRole("region", { name: "Basic example" });
+  await expect(basic.locator("bdi")).toHaveText("0x1234…5678");
+  await basic.getByRole("button", { name: "Copy address" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "0x1234567890abcdef1234567890abcdef12345678",
+  );
+  await expect(basic.getByRole("status")).toHaveText("Copied");
+});
+test("the copy action announces denial", async ({ page, context }) => {
+  await context.grantPermissions([]);
+  await page.goto("/#CopyButton");
+  const basic = page.getByRole("region", { name: "Basic example" });
+  await basic.getByRole("button", { name: "Copy invitation code" }).click();
+  await expect(basic.getByRole("status")).toHaveText("Copy failed");
+});
+test("amounts preserve precision and distinguish missing values, pending values and zero", async ({
+  page,
+}) => {
+  await page.goto("/#FormattedNumber");
+  await expect(
+    page.getByText("1.000000000000000001 ETH", { exact: true }),
+  ).toBeVisible();
+  const states = page.getByRole("region", {
+    name: "Missing and pending values",
+  });
+  await expect(
+    states.getByRole("status", { name: "Loading value" }),
+  ).toBeVisible();
+  await expect(states.locator("dd")).toHaveText(["", "—", "$0"]);
+});
+test("a timer accepts a new deadline after expiry", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/#Countdown");
+  const example = page.getByRole("region", { name: "Action after expiry" });
+  const renew = example.getByRole("button", { name: "Request a new code" });
+  await renew.click();
+  await expect(example.getByRole("timer")).toHaveText("0:10");
+  await page.clock.fastForward(11000);
+  await expect(renew).toBeVisible();
+});
+test("asset artwork has a text fallback and an accessible network name", async ({
+  page,
+}) => {
+  await page.goto("/#AssetIcon");
+  await expect(
+    page.getByRole("img", { name: "USDC on Ethereum" }),
+  ).toBeVisible();
+  const icon = page.getByRole("img", { name: "LINK" });
+  await expect(icon).toHaveText("LI");
+  await page.getByLabel("Include artwork").check();
+  await expect(icon.locator("img")).toBeVisible();
+});
+
+test("market icons keep the first icon in front and match the row at each width", async ({
+  page,
+}) => {
+  await page.goto("/#IconStack");
+  const market = page.getByRole("table", { name: "Markets" });
+  await expect(market.getByRole("cell")).toContainText("ETH / USDCx");
+  await expect(market.getByRole("cell")).toContainText("0.05%");
+  for (const [width, offset, gap] of [
+    [1280, 19, 12],
+    [390, 18, 8],
+  ]) {
+    await page.setViewportSize({ width, height: 800 });
+    await market.scrollIntoViewIfNeeded();
+    const icons = market.locator("img");
+    await expect(icons).toHaveCount(2);
+    const [a, b] = await icons.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect()),
+    );
+    expect([a.width, a.height, b.width, b.height]).toEqual([24, 24, 24, 24]);
+    expect(b.x - a.x).toBe(offset);
+    const ticker = await market.getByText("ETH / USDCx").boundingBox();
+    expect(ticker.x - b.right - 2).toBe(gap);
+    const firstInFront = await icons.first().evaluate((icon) => {
+      const box = icon.getBoundingClientRect();
+      return (
+        document.elementFromPoint(box.right - 2, box.y + box.height / 2) ===
+        icon
+      );
+    });
+    expect(firstInFront).toBe(true);
+  }
+});
+
+test("a stack retains accessible names and AssetPair preserves its icon order", async ({
+  page,
+}) => {
+  await page.goto("/#IconStack/inline-icons");
+  const inline = page.getByRole("region", { name: "Inline icons" });
+  await expect(inline.getByRole("img")).toHaveCount(3);
+  await expect(inline.getByRole("img", { name: "DAI" })).toHaveText("DA");
+  await page.goto("/#AssetPair/reverse-order");
+  const sample = page.getByRole("region", { name: "Reverse order" });
+  const icons = sample.getByRole("img");
+  await expect(icons.first()).toHaveAccessibleName("BTC");
+  await sample.getByRole("button", { name: "Reverse order" }).click();
+  await expect(icons.first()).toHaveAccessibleName("ETH");
+  const [left, right] = await icons.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect()),
+  );
+  expect(left.right).toBeGreaterThan(right.left);
+});

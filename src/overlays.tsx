@@ -1,0 +1,368 @@
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
+import { Button, IconButton } from "./controls.js";
+
+import { Heading } from "./typography.js";
+
+function DialogRoot({
+  open,
+  onOpenChange,
+  title,
+  variant = "modal",
+  children,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  variant?: "modal" | "sheet" | "fullscreen";
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const heading = useId();
+  useEffect(() => {
+    const dialog = ref.current!;
+    if (!open) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [open]);
+
+  return (
+    <dialog
+      className="sh-dialog"
+      ref={ref}
+      data-variant={variant}
+      aria-labelledby={heading}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const { left, right, top, bottom } =
+          event.currentTarget.getBoundingClientRect();
+        if (
+          event.clientX < left ||
+          event.clientX > right ||
+          event.clientY < top ||
+          event.clientY > bottom
+        )
+          onOpenChange(false);
+      }}
+      onCancel={(event) => {
+        event.preventDefault();
+        onOpenChange(false);
+      }}
+      onClose={(event) => {
+        if (open && !event.currentTarget.open) onOpenChange(false);
+      }}
+    >
+      <div className="sh-dialog-header">
+        <Heading size="title" id={heading}>
+          {title}
+        </Heading>
+        <IconButton
+          variant="ghost"
+          aria-label="Close"
+          onClick={() => onOpenChange(false)}
+        >
+          ✕
+        </IconButton>
+      </div>
+      {children}
+    </dialog>
+  );
+}
+
+export const Dialog = Object.assign(DialogRoot, {
+  Body({ className = "", ...props }: ComponentPropsWithoutRef<"div">) {
+    return <div {...props} className={`sh-dialog-body ${className}`} />;
+  },
+  Footer({ className = "", ...props }: ComponentPropsWithoutRef<"div">) {
+    return <div {...props} className={`sh-dialog-footer ${className}`} />;
+  },
+});
+
+function useFloatingPanel(kind: "tooltip" | "popover" | "menu") {
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const button = trigger.current!,
+      box = panel.current!;
+    if (kind !== "tooltip") button.popoverTargetElement = box;
+    function place() {
+      const rect = button.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = box;
+      const x = rect.left + (rect.width - width) / 2;
+      const above = rect.top - height - (kind === "tooltip" ? 4 : 8);
+      const below = rect.bottom + 8;
+      const preferAbove =
+        kind === "tooltip" || below + height > innerHeight - 8;
+      const aboveTrigger = preferAbove && above >= 8;
+      box.dataset.side = aboveTrigger ? "top" : "bottom";
+      box.style.left =
+        Math.max(
+          8,
+          Math.min(x, document.documentElement.clientWidth - width - 8),
+        ) + "px";
+      box.style.top =
+        Math.max(
+          8,
+          Math.min(aboveTrigger ? above : below, innerHeight - height - 8),
+        ) + "px";
+    }
+    const observer = new ResizeObserver(place);
+    function stop() {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    }
+    function prepare() {
+      if (!box.matches(":popover-open")) delete box.dataset.side;
+    }
+    function toggle() {
+      const visible = box.matches(":popover-open");
+      setExpanded(visible);
+      if (!visible) {
+        stop();
+        return;
+      }
+      place();
+      observer.observe(box);
+      observer.observe(button);
+      window.addEventListener("resize", place);
+      window.addEventListener("scroll", place, true);
+    }
+    box.addEventListener("beforetoggle", prepare);
+    box.addEventListener("toggle", toggle);
+    return () => {
+      stop();
+      box.removeEventListener("beforetoggle", prepare);
+      box.removeEventListener("toggle", toggle);
+    };
+  }, [kind]);
+  return { id, trigger, panel, expanded };
+}
+
+export function Tooltip({
+  variant = "button",
+  label,
+  children,
+}: {
+  variant?: "button" | "info";
+  label: string;
+  children: ReactNode;
+}) {
+  const { id, trigger, panel } = useFloatingPanel("tooltip");
+  const timer = useRef<number | undefined>(undefined);
+  function show() {
+    clearTimeout(timer.current);
+    panel.current?.showPopover();
+  }
+  function hover() {
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(show, 200);
+  }
+  function hide() {
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      if (!trigger.current?.matches(":focus-visible"))
+        panel.current?.hidePopover();
+    }, 120);
+  }
+  useEffect(() => {
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      clearTimeout(timer.current);
+      panel.current?.hidePopover();
+    }
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      clearTimeout(timer.current);
+    };
+  }, [panel]);
+  const events = {
+    ref: trigger,
+    "aria-describedby": id,
+    onPointerEnter: hover,
+    onPointerLeave: hide,
+    onFocus: show,
+    onBlur: hide,
+    onClick: show,
+  };
+  return (
+    <>
+      {variant === "info" ? (
+        <button
+          type="button"
+          className="sh-info"
+          aria-label={label}
+          {...events}
+        >
+          <svg
+            width="11"
+            height="11"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="6" cy="6" r="4.8" />
+            <path d="M6 5.5v3M6 3.7v.1" />
+          </svg>
+        </button>
+      ) : (
+        <Button {...events} variant="secondary">
+          {children}
+        </Button>
+      )}
+      <div
+        className="sh-floating sh-tooltip"
+        id={id}
+        role="tooltip"
+        ref={panel}
+        popover="manual"
+        onPointerEnter={show}
+        onPointerLeave={hide}
+      >
+        {variant === "info" ? children : label}
+      </div>
+    </>
+  );
+}
+
+export function Popover({
+  trigger: content,
+  children,
+}: {
+  trigger: ReactNode;
+  children: ReactNode;
+}) {
+  const { id, trigger, panel, expanded } = useFloatingPanel("popover");
+  return (
+    <>
+      <Button
+        ref={trigger}
+        variant="secondary"
+        aria-controls={id}
+        aria-expanded={expanded}
+      >
+        {content}
+      </Button>
+      <div
+        className="sh-floating sh-popover"
+        id={id}
+        ref={panel}
+        popover="auto"
+      >
+        {children}
+      </div>
+    </>
+  );
+}
+
+type MenuAction = { label: string; onSelect: () => void; disabled?: boolean };
+export function Dropdown({
+  trigger: content,
+  items,
+}: {
+  trigger: ReactNode;
+  items: readonly MenuAction[];
+}) {
+  const { id, trigger, panel, expanded } = useFloatingPanel("menu");
+  const first = useRef(0);
+  function focus(index: number) {
+    const box = panel.current!;
+    const enabled = box.querySelectorAll<HTMLButtonElement>("button:enabled");
+    if (!enabled.length) {
+      box.focus();
+      return;
+    }
+    const item = enabled[(index + enabled.length) % enabled.length];
+    item.focus({ preventScroll: true });
+    item.scrollIntoView({ block: "nearest" });
+  }
+  useEffect(() => {
+    if (expanded) focus(first.current);
+    first.current = 0;
+  }, [expanded]);
+  return (
+    <>
+      <Button
+        id={id + "-trigger"}
+        ref={trigger}
+        variant="secondary"
+        aria-haspopup="menu"
+        aria-controls={id}
+        aria-expanded={expanded}
+        onKeyDown={(event) => {
+          if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+          event.preventDefault();
+          first.current = event.key === "ArrowUp" ? -1 : 0;
+          panel.current?.showPopover();
+        }}
+      >
+        {content}
+      </Button>
+      <div
+        id={id}
+        className="sh-floating sh-menu"
+        popover="auto"
+        ref={panel}
+        role="menu"
+        tabIndex={-1}
+        aria-labelledby={id + "-trigger"}
+        onBlur={(event) => {
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget) &&
+            event.relatedTarget !== trigger.current
+          )
+            panel.current?.hidePopover();
+        }}
+        onKeyDown={(event) => {
+          const enabled = Array.from(
+            event.currentTarget.querySelectorAll("button:enabled"),
+          );
+          const active = enabled.indexOf(document.activeElement!);
+          const keys: Record<string, number> = {
+            Home: 0,
+            End: -1,
+            ArrowDown: active + 1,
+            ArrowUp: active - 1,
+          };
+          if (event.key === "Escape" || event.key === "Tab") {
+            if (event.key === "Escape") event.preventDefault();
+            panel.current?.hidePopover();
+            trigger.current?.focus();
+          } else if (Object.hasOwn(keys, event.key)) {
+            event.preventDefault();
+            focus(keys[event.key]);
+          }
+        }}
+      >
+        {items.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            role="menuitem"
+            tabIndex={-1}
+            disabled={item.disabled}
+            onClick={() => {
+              panel.current?.hidePopover();
+              trigger.current?.focus();
+              item.onSelect();
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}

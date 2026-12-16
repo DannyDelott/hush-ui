@@ -1,0 +1,127 @@
+@layer components {
+  .sh-token {
+    @apply relative inline-grid shrink-0 place-items-center rounded-full align-middle font-medium;
+    --diameter: calc(2 * var(--sh-unit));
+    width: var(--diameter);
+    height: var(--diameter);
+    font-size: 12px;
+    background: var(--sh-fill);
+    color: var(--sh-strong);
+  }
+  .sh-token[data-size="xs"] {
+    --diameter: calc(1.25 * var(--sh-unit));
+    font-size: 10px;
+  }
+  .sh-token[data-size="sm"] {
+    --diameter: calc(1.5 * var(--sh-unit));
+    font-size: 10px;
+  }
+  .sh-token[data-size="lg"] {
+    --diameter: calc(3 * var(--sh-unit));
+  }
+  .sh-token[data-size="xl"] {
+    --diameter: calc(4 * var(--sh-unit));
+  }
+  .sh-token img {
+    @apply size-full rounded-full object-contain;
+  }
+  .sh-token > .sh-token {
+    @apply absolute bottom-0 right-0;
+    --diameter: 14px;
+    font-size: 8px;
+    outline: 1px solid var(--sh-panel);
+  }
+  .sh-icon-stack,
+  .sh-asset-label,
+  .sh-copy,
+  .sh-address {
+    @apply inline-flex items-center align-middle;
+  }
+  .sh-icon-stack {
+    @apply isolate shrink-0;
+    --sh-stack-size: 28px;
+    --sh-stack-overlap: calc(0.625 * var(--sh-unit));
+    --sh-stack-edge: var(--sh-panel);
+  }
+  .sh-icon-stack[data-variant="header"] {
+    --sh-stack-size: calc(2.5 * var(--sh-unit));
+    --sh-stack-overlap: calc(0.5 * var(--sh-unit));
+    --sh-stack-edge: var(--sh-canvas);
+  }
+  .sh-icon-stack[data-variant="feature"] {
+    --sh-stack-size: calc(4 * var(--sh-unit));
+    --sh-stack-overlap: 16px;
+    --sh-stack-edge: var(--sh-canvas);
+  }
+  .sh-icon-stack[data-variant="inline"] {
+    --sh-stack-overlap: calc(0.5 * var(--sh-unit));
+  }
+  .sh-icon-stack > span {
+    @apply inline-flex shrink-0 rounded-full;
+    z-index: calc(0 - sibling-index());
+  }
+  .sh-icon-stack > span:first-child {
+    z-index: 1;
+  }
+  .sh-icon-stack > span + span {
+    margin-inline-start: calc(-1 * var(--sh-stack-overlap));
+  }
+  .sh-icon-stack:not([data-variant="inline"]) > span {
+    @apply box-border;
+    width: var(--sh-stack-size);
+    height: var(--sh-stack-size);
+    border: 2px solid var(--sh-stack-edge);
+  }
+  .sh-icon-stack:not([data-variant="inline"])
+    > span
+    > :is(img, svg, .sh-token) {
+    @apply size-full rounded-full object-contain;
+  }
+  .sh-icon-stack[data-variant="inline"] > span:not(:last-child) {
+    outline: 2px solid var(--sh-stack-edge);
+  }
+  .sh-asset-label {
+    @apply gap-2 font-medium;
+    overflow-wrap: anywhere;
+  }
+  .sh-sr {
+    @apply sr-only;
+  }
+  .sh-copy {
+    color: var(--sh-muted);
+  }
+  .sh-copy-error {
+    font-size: 12px;
+    color: var(--sh-error);
+  }
+  .sh-address,
+  .sh-number {
+    @apply tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .sh-number-placeholder {
+    @apply inline-block w-20 align-middle;
+  }
+  .sh-row,
+  .sh-page-header {
+    @apply flex items-center justify-between gap-3;
+    overflow-wrap: anywhere;
+  }
+  .sh-row {
+    min-height: 64px;
+    padding: 10px 0;
+  }
+  .sh-row-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .sh-row small,
+  .sh-page-header > div > div {
+    display: block;
+    font-size: 13px;
+    color: var(--sh-muted);
+  }
+  .sh-page-header {
+    flex-wrap: wrap;
+  }
+}

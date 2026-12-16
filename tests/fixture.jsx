@@ -8,7 +8,7 @@ import {
   Card,
   IconButton,
   Input,
-  SegmentedControl,
+  RadioGroup,
   Skeleton,
   Theme,
 } from "../src/index";
@@ -21,7 +21,7 @@ function Fixture() {
     <Theme mode={mode} className="samples">
       <Card className="stack">
         <div className="row">
-          <SegmentedControl
+          <RadioGroup
             label="Display"
             options={[
               { value: "units", label: "Units" },

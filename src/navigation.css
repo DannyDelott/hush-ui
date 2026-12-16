@@ -1,0 +1,134 @@
+@layer components {
+  .sh-tabs,
+  .sh-disclosure {
+    @apply w-full min-w-0;
+  }
+  .sh-tabs > [role="tablist"] {
+    @apply flex gap-5 overflow-x-auto;
+    border-bottom: 1px solid var(--sh-edge);
+  }
+  .sh-tabs > [role="tablist"] > button {
+    @apply relative shrink-0 cursor-pointer font-medium;
+    min-height: 44px;
+    color: var(--sh-muted);
+  }
+  .sh-tabs > [role="tablist"] > button[aria-selected="true"],
+  .sh-tabs > [role="tablist"] > button:enabled:hover {
+    color: var(--sh-strong);
+  }
+  .sh-tabs[data-variant="default"]
+    > [role="tablist"]
+    > button[aria-selected="true"]::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-current;
+  }
+  .sh-tabs > [role="tablist"] > button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .sh-tabs > [role="tabpanel"] {
+    @apply pt-4;
+  }
+  .sh-tabs:is([data-variant="underline"], [data-variant="plain"])
+    > [role="tablist"] {
+    gap: calc(0.75 * var(--sh-unit));
+    scrollbar-width: none;
+  }
+  .sh-tabs:is([data-variant="underline"], [data-variant="plain"])
+    > [role="tablist"]
+    > button {
+    --tab-inset: calc(0.875 * var(--sh-unit));
+    --tab-start: var(--tab-inset);
+    padding-inline: var(--tab-start) var(--tab-inset);
+    min-height: 48px;
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .sh-tabs:is([data-variant="underline"], [data-variant="plain"])
+    > [role="tablist"]
+    > button:first-child {
+    --tab-start: 0px;
+  }
+  .sh-tabs[data-variant="underline"] > [role="tablist"] {
+    padding: 4px 12px;
+    background: var(--sh-panel);
+  }
+  .sh-tabs[data-variant="underline"] > [role="tablist"] > button {
+    font-size: 13px;
+  }
+  .sh-tabs > [role="tablist"] > button > i {
+    @apply pointer-events-none absolute bottom-0 h-px;
+    inset-inline: var(--tab-start) var(--tab-inset);
+  }
+  .sh-tabs > [role="tablist"] > button[aria-selected="true"] > i {
+    background: var(--sh-text);
+  }
+  @media (hover: hover) {
+    .sh-tabs > [role="tablist"] > button[aria-selected="false"]:enabled:hover {
+      color: var(--sh-text);
+      -webkit-text-stroke: 0.2px currentColor;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-tabs > [role="tablist"] > button {
+      transition:
+        color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-text-stroke 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sh-external {
+      transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+  .sh-tabs[data-variant="underline"] > [role="tabpanel"] {
+    padding: 0;
+  }
+  .sh-tabs[data-variant="plain"] > [role="tablist"] {
+    border: 0;
+  }
+  .sh-tabs[data-variant="plain"] > [role="tabpanel"] {
+    padding-top: 8px;
+  }
+  .sh-tabs > [role="tablist"] > button:focus-visible,
+  .sh-tabs > [role="tabpanel"]:focus-visible,
+  .sh-disclosure > summary:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: -2px;
+  }
+  .sh-disclosure > summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-3 font-medium;
+    min-height: 44px;
+  }
+  .sh-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .sh-disclosure > summary > svg:last-child {
+    flex: none;
+    color: var(--sh-muted);
+  }
+  .sh-disclosure[open] > summary > svg:last-child {
+    transform: rotate(180deg);
+  }
+  .sh-disclosure > div {
+    @apply pb-3;
+  }
+  .sh-external {
+    @apply inline-flex max-w-full items-center gap-1 underline-offset-4;
+    color: var(--sh-strong);
+    overflow-wrap: anywhere;
+  }
+  .sh-external > svg {
+    flex: none;
+  }
+  .sh-external:hover,
+  .sh-external:focus-visible {
+    color: var(--sh-text);
+    text-decoration: underline;
+  }
+  .sh-external:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: 3px;
+  }
+  .sh-new-tab {
+    @apply sr-only;
+  }
+}

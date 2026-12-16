@@ -1,0 +1,228 @@
+@layer components {
+  .sh-visually-hidden {
+    @apply sr-only;
+  }
+  .sh-alert,
+  .sh-status {
+    --sh-indicator: var(--sh-muted);
+  }
+  :is(.sh-alert, .sh-status)[data-tone="success"] {
+    --sh-indicator: var(--sh-success);
+  }
+  :is(.sh-alert, .sh-status)[data-tone="warning"] {
+    --sh-indicator: var(--sh-warning);
+  }
+  :is(.sh-alert, .sh-status)[data-tone="error"] {
+    --sh-indicator: var(--sh-error);
+  }
+  .sh-alert {
+    @apply flex w-full flex-wrap items-center gap-3 rounded-2xl p-4 text-sm;
+    background: color-mix(in srgb, var(--sh-indicator) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sh-indicator) 24%, transparent);
+  }
+  .sh-alert > div:first-child {
+    @apply min-w-0 flex-[1_1_10rem] wrap-anywhere;
+  }
+  .sh-alert strong {
+    @apply mb-1 block font-semibold;
+  }
+  .sh-non-ideal {
+    @apply flex w-full min-w-0 flex-col items-center justify-center text-center wrap-anywhere;
+    padding: clamp(var(--sh-unit), 3vw, calc(3 * var(--sh-unit)));
+    color: var(--sh-label);
+  }
+  .sh-non-ideal > div {
+    max-width: 100%;
+  }
+  .sh-non-ideal-icon {
+    @apply grid aspect-square place-items-center;
+    width: clamp(calc(6 * var(--sh-unit)), 8vw, calc(7 * var(--sh-unit)));
+    border-radius: calc(1.5 * var(--sh-unit));
+    background: color-mix(in srgb, var(--sh-text) 2%, var(--sh-panel));
+    color: color-mix(in srgb, var(--sh-muted), var(--sh-panel));
+    margin-bottom: calc(1.5 * var(--sh-unit));
+  }
+  .sh-non-ideal-icon > svg {
+    width: 72%;
+    height: 72%;
+  }
+  .sh-non-ideal .sh-heading {
+    color: var(--sh-strong);
+    font-size: clamp(calc(2 * var(--sh-unit)), 3.5vw, calc(3 * var(--sh-unit)));
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+  .sh-non-ideal .sh-text + .sh-heading {
+    margin-top: var(--sh-unit);
+  }
+  .sh-non-ideal-description {
+    max-width: 62ch;
+    margin: var(--sh-unit) auto 0;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .sh-non-ideal-actions {
+    @apply flex flex-wrap justify-center gap-2;
+    margin-top: calc(1.75 * var(--sh-unit));
+  }
+  .sh-non-ideal[data-variant="card"] {
+    @apply items-start rounded-3xl text-left;
+    border: 1px solid var(--sh-edge);
+    background: var(--sh-panel);
+    min-height: calc(33.75 * var(--sh-unit));
+    padding: clamp(1.5rem, 7vw, 5.5rem);
+  }
+  .sh-non-ideal[data-variant="card"]:has(> [role="alert"]) {
+    border-top-color: var(--sh-error);
+  }
+  .sh-non-ideal[data-variant="card"] .sh-heading {
+    max-width: 18ch;
+    font-size: clamp(30px, 6vw, 48px);
+  }
+  .sh-non-ideal[data-variant="card"] .sh-non-ideal-description {
+    margin-inline: 0;
+  }
+  .sh-non-ideal[data-variant="compact"] {
+    @apply px-4 py-6;
+  }
+  .sh-non-ideal[data-variant="compact"] .sh-non-ideal-icon {
+    @apply mb-2 size-10 rounded-xl;
+  }
+  .sh-non-ideal[data-variant="compact"] .sh-heading {
+    @apply text-lg tracking-tight;
+  }
+  .sh-non-ideal[data-variant="compact"] .sh-non-ideal-description {
+    @apply mt-2 text-sm;
+  }
+  .sh-non-ideal[data-variant="compact"] .sh-non-ideal-actions {
+    @apply mt-3;
+  }
+  @media (max-height: 600px) {
+    .sh-non-ideal[data-variant="default"] .sh-non-ideal-icon {
+      width: calc(4.5 * var(--sh-unit));
+      margin-bottom: var(--sh-unit);
+    }
+    .sh-non-ideal[data-variant="default"] .sh-heading {
+      font-size: calc(2 * var(--sh-unit));
+    }
+  }
+  .sh-spinner {
+    @apply relative inline-block size-5 shrink-0 rounded-full align-middle;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+  }
+  .sh-spinner[data-size="sm"] {
+    @apply size-4;
+  }
+  .sh-spinner[data-size="lg"] {
+    @apply size-8 border-[3px];
+  }
+  .sh-progress {
+    @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0;
+    color: var(--sh-primary);
+    background: var(--sh-tint);
+  }
+  .sh-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  .sh-progress::-webkit-progress-value {
+    @apply rounded-full;
+    background: currentColor;
+  }
+  .sh-progress::-moz-progress-bar {
+    @apply rounded-full;
+    background: currentColor;
+  }
+  .sh-progress:indeterminate {
+    background: repeating-linear-gradient(
+      120deg,
+      var(--sh-tint) 0 8px,
+      var(--sh-muted) 8px 16px
+    );
+  }
+  .sh-ring {
+    @apply block size-12 shrink-0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-spinner,
+    .sh-ring:not([aria-valuenow]) {
+      @apply animate-spin;
+    }
+  }
+  .sh-status {
+    @apply inline-flex items-center gap-2 text-sm;
+  }
+  .sh-status::before {
+    @apply size-2 shrink-0 rounded-full;
+    content: "";
+    background: var(--sh-indicator);
+  }
+  .sh-steps {
+    @apply m-0 grid list-none gap-4 p-0 text-sm;
+  }
+  .sh-steps > li {
+    @apply flex items-start gap-3;
+  }
+  .sh-steps > li > span {
+    @apply inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold;
+    background: var(--sh-fill);
+  }
+  .sh-steps > li > div {
+    @apply min-w-0 wrap-anywhere leading-6;
+  }
+  .sh-steps > li > div > div {
+    @apply text-sm;
+    color: var(--sh-muted);
+  }
+  .sh-steps > li[data-status="complete"] > span {
+    color: var(--sh-success);
+  }
+  .sh-steps > li[data-status="error"] > span {
+    color: var(--sh-error);
+  }
+  .sh-steps > li[data-status="upcoming"] {
+    color: var(--sh-muted);
+  }
+  .sh-steps > li[aria-current="step"] > span {
+    color: var(--sh-on-primary);
+    background: var(--sh-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-alert {
+      animation: sh-alert-in 160ms ease;
+    }
+    .sh-ring[aria-valuenow] > circle:last-child {
+      transition: stroke-dashoffset 200ms ease-out;
+    }
+    .sh-steps > li,
+    .sh-steps > li > span {
+      transition:
+        background-color 200ms,
+        color 200ms;
+    }
+    .sh-steps > li[aria-current="step"] > span {
+      @apply relative;
+    }
+    .sh-steps > li[aria-current="step"] > span::before {
+      @apply pointer-events-none absolute inset-0 rounded-full;
+      content: "";
+      border: 1px solid var(--sh-primary);
+      animation: sh-step-pulse 2s ease-out infinite;
+    }
+  }
+  @keyframes sh-step-pulse {
+    80%,
+    100% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+  @keyframes sh-alert-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

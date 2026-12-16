@@ -1,0 +1,136 @@
+@layer components {
+  .sh-dialog,
+  .sh-floating {
+    @apply box-border wrap-anywhere;
+    background: var(--sh-track);
+    color: var(--sh-text);
+    border: 1px solid color-mix(in srgb, var(--sh-text) 6%, transparent);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    font: inherit;
+  }
+  .sh-dialog {
+    @apply fixed inset-0 m-auto overflow-auto overscroll-contain rounded-3xl p-6;
+    width: min(440px, calc(100% - 2rem));
+    border: 0;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 24%);
+    max-width: 100%;
+    max-height: calc(100dvh - 2rem);
+  }
+  .sh-dialog::backdrop {
+    backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--sh-canvas) 80%, transparent);
+  }
+  .sh-dialog[data-variant="sheet"] {
+    @apply mt-auto mb-0 w-full max-w-xl rounded-b-none;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .sh-dialog[data-variant="fullscreen"] {
+    @apply h-dvh max-h-dvh w-full rounded-none;
+  }
+  .sh-dialog-header {
+    @apply mb-4 flex items-center justify-between gap-3;
+  }
+  .sh-dialog-body {
+    @apply grid min-w-0 gap-3;
+  }
+  .sh-dialog-footer {
+    @apply mt-6 flex flex-wrap items-center justify-end gap-2;
+  }
+  .sh-dialog-header > button {
+    @apply shrink-0;
+  }
+  .sh-floating {
+    @apply fixed inset-auto m-0 overflow-auto overscroll-contain rounded-2xl;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .sh-popover {
+    @apply w-72 p-4;
+  }
+  .sh-info {
+    @apply inline-grid shrink-0 cursor-help place-items-center rounded-full align-middle;
+    width: 24px;
+    height: 24px;
+    margin: -6.5px;
+    color: var(--sh-muted);
+  }
+  .sh-info:focus-visible {
+    outline: 2px solid var(--sh-ring);
+  }
+  .sh-info:hover {
+    color: var(--sh-strong);
+  }
+  .sh-tooltip {
+    @apply rounded-xl;
+    max-width: min(280px, calc(100vw - 16px));
+    border-color: color-mix(in srgb, var(--sh-text) 10%, transparent);
+    color: var(--sh-action);
+    padding: calc(0.5 * var(--sh-unit)) calc(0.75 * var(--sh-unit));
+    font-size: calc(0.875 * var(--sh-unit));
+    line-height: 1.5;
+  }
+  .sh-menu {
+    @apply w-48 p-1;
+  }
+  .sh-menu > button {
+    @apply block min-h-11 w-full cursor-pointer rounded-xl px-3 text-start;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+  }
+  .sh-menu > button:enabled:is(:focus, :hover) {
+    background: var(--sh-hover);
+  }
+  .sh-menu > button:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: -2px;
+  }
+  .sh-menu > button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .sh-floating:popover-open:not([data-side]) {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-floating {
+      --sh-lift: -1;
+      transform-origin: top;
+    }
+    .sh-floating[data-side="top"] {
+      --sh-lift: 1;
+      transform-origin: bottom;
+    }
+    .sh-tooltip:popover-open[data-side] {
+      animation: sh-tip-in 200ms ease-out;
+    }
+    :is(.sh-popover, .sh-menu) {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(calc(4px * var(--sh-lift))) scale(0.985);
+      transition:
+        opacity 180ms,
+        transform 180ms,
+        display 180ms allow-discrete,
+        overlay 180ms allow-discrete;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    :is(.sh-popover, .sh-menu):popover-open[data-side] {
+      pointer-events: auto;
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      :is(.sh-popover, .sh-menu):popover-open[data-side] {
+        opacity: 0;
+        transform: translateY(calc(6px * var(--sh-lift))) scale(0.975);
+      }
+    }
+  }
+  @keyframes sh-tip-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(2px * var(--sh-lift)));
+    }
+  }
+}

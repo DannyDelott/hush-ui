@@ -1,0 +1,296 @@
+@layer components {
+  .sh-field {
+    @apply grid w-full min-w-0 gap-1.5;
+    grid-template-columns: minmax(0, 1fr);
+    color: var(--sh-label);
+    font-size: 13px;
+  }
+  .sh-field > span {
+    color: var(--sh-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .sh-field > [role="alert"] {
+    color: var(--sh-error);
+  }
+  .sh-field-row,
+  .sh-select select,
+  .sh-chip {
+    @apply box-border;
+    min-height: 44px;
+    background: var(--sh-fill);
+    border-radius: 20px;
+    color: var(--sh-label);
+    font: inherit;
+    font-size: 14px;
+  }
+  .sh-field-row {
+    @apply flex items-center w-full min-w-0;
+    gap: 10px;
+    padding-inline: 14px;
+    border: 1px solid transparent;
+  }
+  .sh-field-row > input,
+  .sh-select select {
+    border: none;
+    width: 100%;
+    font: inherit;
+    margin: 0;
+    color: var(--sh-strong);
+    min-width: 0;
+    height: 44px;
+  }
+  .sh-field-row > input {
+    flex: 1;
+    height: 42px;
+    outline: none;
+    background: transparent;
+    padding: 0;
+  }
+  .sh-field-row > input::placeholder {
+    color: var(--sh-muted);
+    opacity: 1;
+  }
+  .sh-search {
+    border-radius: 999px;
+    padding-inline-end: 0;
+    height: 44px;
+    color: var(--sh-muted);
+  }
+  .sh-search input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .sh-search input:last-child {
+    margin-inline-end: 14px;
+  }
+  .sh-search button {
+    @apply grid shrink-0 place-items-center;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .sh-select {
+    @apply relative inline-flex w-full min-w-0 items-center;
+  }
+  .sh-select select {
+    appearance: none;
+    padding-inline: 14px 38px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .sh-select svg {
+    position: absolute;
+    inset-inline-end: 14px;
+    pointer-events: none;
+  }
+  .sh-choice,
+  .sh-chip {
+    @apply inline-flex items-center;
+    gap: 10px;
+    cursor: pointer;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .sh-choice {
+    position: relative;
+    color: var(--sh-strong);
+  }
+  .sh-choice > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .sh-choice > input + span {
+    @apply box-border flex items-center shrink-0;
+    background: var(--sh-fill);
+  }
+  .sh-choice [role="checkbox"] + span {
+    width: 20px;
+    height: 20px;
+    justify-content: center;
+    border: 1px solid var(--sh-line);
+    border-radius: 6px;
+  }
+  .sh-choice input:not(:checked) + span svg {
+    visibility: hidden;
+  }
+  .sh-choice [role="switch"] + span {
+    width: 80px;
+    height: 44px;
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .sh-choice [role="switch"] + span::before {
+    content: "";
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--sh-muted);
+  }
+  .sh-choice [role="switch"]:checked + span::before {
+    transform: translateX(36px);
+    background: currentColor;
+  }
+  .sh-choice [role="switch"]:dir(rtl):checked + span::before {
+    transform: translateX(-36px);
+  }
+  .sh-chip {
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .sh-choice input:checked + span,
+  .sh-chip[aria-pressed="true"] {
+    background: var(--sh-primary);
+    color: var(--sh-on-primary);
+    border-color: var(--sh-primary);
+  }
+  @media (hover: hover) {
+    .sh-choice:hover input:enabled + span,
+    .sh-select select:enabled:hover:where(:not([aria-invalid="true"])) {
+      box-shadow: inset 0 0 0 1px var(--sh-field-line);
+    }
+    .sh-chip[aria-pressed="false"]:enabled:hover {
+      background: var(--sh-edge);
+      border-color: var(--sh-field-line);
+      color: var(--sh-text);
+    }
+    .sh-field-row:has(> input:enabled):hover {
+      background: var(--sh-hover);
+      border-color: var(--sh-tint);
+    }
+    .sh-search button:hover {
+      color: var(--sh-strong);
+    }
+  }
+  .sh-choice:has(input:disabled),
+  .sh-chip:disabled,
+  .sh-field-row:has(> input:disabled),
+  .sh-select:has(select:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .sh-select select:disabled,
+  .sh-field-row > input:disabled {
+    cursor: not-allowed;
+  }
+  .sh-choice input:focus-visible + span,
+  .sh-select select:focus-visible,
+  .sh-chip:focus-visible,
+  .sh-search button:focus-visible,
+  .sh-field-row:has(> input:focus-visible) {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: 2px;
+  }
+  .sh-field-row:has(> input:focus) {
+    border-color: var(--sh-field-line);
+  }
+  .sh-field-row:has(> input[aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 1px var(--sh-error);
+  }
+  .sh-select select[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1px var(--sh-error);
+  }
+  @media (max-width: 799px) {
+    .sh-field-row > input {
+      font-size: 16px;
+    }
+  }
+  @media (forced-colors: active) {
+    .sh-choice input + span,
+    .sh-field-row,
+    .sh-select select {
+      outline: 1px solid ButtonText;
+    }
+    .sh-choice [role="switch"] + span::before,
+    .sh-choice [role="switch"]:checked + span::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+    .sh-chip[aria-pressed="true"] {
+      border: 3px double Highlight;
+    }
+  }
+}
+
+@layer components {
+  .sh-theme-switch {
+    @apply relative inline-flex shrink-0 items-center box-border;
+    width: 80px;
+    height: 44px;
+    padding: 3px;
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--sh-fill);
+    color: var(--sh-muted);
+    cursor: pointer;
+  }
+  .sh-theme-switch::before {
+    position: absolute;
+    content: "";
+    inset-inline-start: 3px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sh-text) 16%, transparent);
+  }
+  .sh-theme-switch[data-mode="dark"]::before {
+    transform: translateX(36px);
+  }
+  .sh-theme-switch[data-mode="dark"]:dir(rtl)::before {
+    transform: translateX(-36px);
+  }
+  .sh-theme-switch svg {
+    position: relative;
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    padding: 9.5px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .sh-theme-switch[data-mode="light"] svg:first-child,
+  .sh-theme-switch[data-mode="dark"] svg:last-child {
+    color: var(--sh-text);
+  }
+  @media (hover: hover) {
+    .sh-theme-switch:hover {
+      border-color: var(--sh-tint);
+    }
+  }
+  .sh-theme-switch:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-field-row,
+    .sh-search button,
+    .sh-chip {
+      transition-property: border-color, background-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sh-choice [role="switch"] + span::before,
+    .sh-theme-switch::before {
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @media (forced-colors: active) {
+    .sh-theme-switch::before {
+      outline: 2px solid Highlight;
+    }
+  }
+}

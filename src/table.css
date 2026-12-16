@@ -1,0 +1,154 @@
+@layer components {
+  .sh-table-scroll {
+    @apply w-full min-w-0 max-w-full overflow-x-auto;
+    background: var(--sh-panel);
+    border: 1px solid var(--sh-edge);
+    border-radius: 20px;
+  }
+  .sh-table-scroll:focus-visible,
+  .sh-sort:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: -2px;
+  }
+  .sh-table {
+    @apply w-full border-collapse text-start tabular-nums;
+    color: var(--sh-strong);
+    font-size: var(--sh-unit);
+  }
+  .sh-table :is(th, td) {
+    padding: calc(var(--sh-unit) * 0.5) calc(var(--sh-unit) * 1.25);
+    vertical-align: middle;
+  }
+  .sh-table th {
+    text-align: inherit;
+    font-weight: 500;
+  }
+  .sh-table thead {
+    color: var(--sh-muted);
+    font-size: calc(var(--sh-unit) * 0.75);
+    background: color-mix(in srgb, var(--sh-text) 2%, transparent);
+  }
+  .sh-table tbody tr,
+  .sh-table tfoot tr {
+    border-top: 1px solid var(--sh-edge);
+  }
+  .sh-table[data-compact="true"] tbody :is(th, td) {
+    padding-block: calc(var(--sh-unit) * 0.25);
+  }
+  .sh-table thead th {
+    height: 52px;
+    padding: 0 20px;
+  }
+  .sh-table th:has(> .sh-sort) {
+    padding: 0;
+  }
+  .sh-sort {
+    @apply inline-flex w-full cursor-pointer items-center rounded-lg;
+    gap: calc(var(--sh-unit) * 0.25);
+    padding-inline: 20px;
+    justify-content: inherit;
+    min-height: 52px;
+    color: inherit;
+    font: inherit;
+  }
+  .sh-sort:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .sh-table th[aria-sort] .sh-sort,
+  .sh-sort:enabled:hover {
+    color: var(--sh-strong);
+  }
+  .sh-pagination {
+    @apply flex w-full max-w-full items-center gap-0.5 text-center tabular-nums;
+    border-top: 1px solid var(--sh-edge);
+    padding-block: 8px;
+    font-size: 13px;
+    color: var(--sh-label);
+  }
+  .sh-page-label {
+    @apply sr-only;
+  }
+  .sh-pagination [role="status"] {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .sh-pagination .sh-icon {
+    flex: none;
+  }
+  .sh-pagination:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+}
+@property --sh-row-glow {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-sort {
+      transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .sh-table tbody tr {
+      --sh-glow-color: color-mix(
+        in srgb,
+        var(--sh-text) calc(3% * var(--sh-row-glow)),
+        transparent
+      );
+      background-image: linear-gradient(
+        90deg,
+        transparent,
+        var(--sh-glow-color) calc(var(--sh-row-x, 50%) - 15%),
+        var(--sh-glow-color) calc(var(--sh-row-x, 50%) + 15%),
+        transparent
+      );
+      transition: --sh-row-glow 400ms ease;
+    }
+    .sh-table tbody tr:not([aria-disabled="true"]):hover {
+      --sh-row-glow: 1;
+      transition: none;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+    .sh-table tbody tr:not([aria-disabled="true"]):hover {
+      background: color-mix(in srgb, var(--sh-text) 3%, transparent);
+    }
+  }
+  @media (max-width: 799px) {
+    .sh-table[data-mobile="grid"],
+    .sh-table[data-mobile="grid"] > :is(thead, tbody, tfoot) {
+      display: block;
+    }
+    .sh-table[data-mobile="grid"] > thead > tr {
+      @apply flex overflow-x-auto;
+    }
+    .sh-table[data-mobile="grid"] > thead th:not(:has(button)) {
+      @apply sr-only;
+    }
+    .sh-table[data-mobile="grid"] .sh-sort {
+      min-height: 44px;
+      padding-inline: 12px;
+    }
+    .sh-table[data-mobile="grid"] > :is(tbody, tfoot) > tr {
+      @apply grid grid-cols-2;
+      gap: 12px;
+      padding: 16px;
+    }
+    .sh-table[data-mobile="grid"] > :is(tbody, tfoot) > tr > :is(th, td) {
+      display: block;
+      min-width: 0;
+      padding: 0;
+      overflow-wrap: anywhere;
+    }
+    .sh-table[data-mobile="grid"] [data-label]::before {
+      content: attr(data-label) / "";
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--sh-muted);
+    }
+  }
+}

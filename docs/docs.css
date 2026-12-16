@@ -14,7 +14,7 @@
   :is(.bar, .sidebar, main, .layout, .search, .tile, .stage, .source, .tools) {
   box-sizing: border-box;
 }
-.docs a:not(.stage *) {
+.docs a:not(.stage *, .sample *) {
   color: inherit;
   text-decoration: none;
 }
@@ -25,7 +25,7 @@
 .tool,
 .search,
 .sidebar a,
-.tile a,
+.tile > a,
 .crumb,
 .tools,
 .tools > div,
@@ -82,7 +82,7 @@
   background: var(--sh-fill);
   color: var(--sh-text);
 }
-.docs :is(.tool, .sidebar, .tile a, .crumb, .page-links, .right) svg {
+.docs :is(.tool, .sidebar, .tile > a, .crumb, .page-links, .right a) svg {
   width: 16px;
   height: 16px;
   stroke-width: 1.8;
@@ -168,7 +168,7 @@
 .docs main:has(.frame) {
   max-width: 980px;
 }
-.docs h1 {
+.docs main > h1 {
   font-size: clamp(36px, 4vw, 52px);
   font-weight: 680;
   margin: 0;
@@ -176,7 +176,8 @@
   letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
-.docs h2 {
+.docs main > h2,
+.docs main > section > h2 {
   font-size: 24px;
   letter-spacing: -0.035em;
   margin: 44px 0 16px;
@@ -232,14 +233,14 @@
 .tile:focus-within {
   border-color: var(--accent);
 }
-.tile a {
+.tile > a {
   font-size: 15px;
   font-weight: 560;
   justify-content: space-between;
   padding: 16px 18px;
   border-top: 1px solid var(--sh-edge);
 }
-.tile a:after {
+.tile > a:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -268,6 +269,8 @@
   min-height: 166px;
 }
 .sample {
+  height: 166px;
+  overflow: hidden;
   pointer-events: none;
 }
 .stage {
@@ -275,7 +278,6 @@
   padding: 40px 24px;
 }
 .stage > * {
-  max-width: 100%;
   min-width: 0;
 }
 .crumb {
@@ -534,7 +536,7 @@ html[data-mode="dark"] {
 }
 .jump-links a:first-child,
 .jump-links a:hover,
-.variation h3 a:hover {
+.variation > h3 a:hover {
   color: var(--accent);
 }
 .docs main [id] {
@@ -543,13 +545,13 @@ html[data-mode="dark"] {
 .variation {
   margin: 30px 0 44px;
 }
-.variation h3 {
+.variation > h3 {
   font-size: 18px;
   font-weight: 600;
   margin: 0 0 14px;
   letter-spacing: -0.02em;
 }
-.variation h3 a::before {
+.variation > h3 a::before {
   content: "#";
   color: var(--sh-muted);
   margin-right: 9px;
@@ -562,4 +564,10 @@ html[data-mode="dark"] {
 }
 .docs .stage button:disabled {
   cursor: not-allowed;
+}
+
+@media (max-width: 359px) {
+  .docs .right a {
+    display: none;
+  }
 }

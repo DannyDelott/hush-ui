@@ -1,0 +1,162 @@
+import { expect, test } from "@playwright/test";
+
+test("dialog restores focus after Escape and closes from the backdrop", async ({
+  page,
+}) => {
+  await page.goto("/#Dialog");
+  const trigger = page.getByRole("button", {
+    name: "View details",
+    exact: true,
+  });
+  const dialog = page.getByRole("dialog", { name: "Account details" });
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
+});
+
+test("tooltip follows focus, Escape and hover", async ({ page }) => {
+  await page.goto("/#Tooltip");
+  const button = page.getByRole("button", { name: "Gross amount" });
+  const tooltip = page.getByRole("tooltip");
+  await button.focus();
+  await expect(tooltip).toHaveText("The total before fees.");
+  await expect(button).toHaveAccessibleDescription("The total before fees.");
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toBeHidden();
+  await button.hover();
+  await expect(tooltip).toBeVisible();
+});
+
+test("popover closes on Escape or outside click", async ({ page }) => {
+  await page.goto("/#Popover");
+  const button = page.getByRole("button", { name: "View breakdown" });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("Subtotal", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await button.click();
+  await page.mouse.click(5, 5);
+  await expect(page.getByText("Subtotal", { exact: true })).toBeHidden();
+});
+
+test("menu wraps with arrow keys and returns focus after selection", async ({
+  page,
+}) => {
+  await page.goto("/#Dropdown");
+  const trigger = page.getByRole("button", { name: "Actions", exact: true });
+  await trigger.press("ArrowUp");
+  await expect(page.getByRole("menuitem", { name: "Reset" })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: "Add one" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(trigger).toBeFocused();
+  await expect(page.getByText("Count: 2", { exact: true })).toBeVisible();
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(page.getByRole("menu")).toBeHidden();
+});
+
+test("disabled menu actions do not receive focus", async ({ page }) => {
+  await page.goto("/#Dropdown");
+  await page.getByRole("button", { name: "Unpinned" }).click();
+  await expect(
+    page.getByRole("menuitem", { name: "Pin", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(
+    page.getByRole("menuitem", { name: "Toggle pin" }),
+  ).toBeFocused();
+});
+
+test("a toast can be dismissed and errors have the alert role", async ({
+  page,
+}) => {
+  await page.goto("/#Toast");
+  const basic = page.getByRole("region", { name: "Basic example" });
+  await expect(basic.getByRole("status")).toHaveText("Preferences saved");
+  await basic.getByRole("button", { name: "Dismiss" }).click();
+  await expect(basic.getByRole("status")).toHaveCount(0);
+  await expect(page.getByRole("alert")).toHaveText("Upload failed");
+});
+
+test("dialog footer actions cancel or confirm the change", async ({ page }) => {
+  await page.goto("/#Dialog/confirm-a-reset");
+  const reset = page.getByRole("button", { name: "Reset", exact: true });
+  await reset.click();
+  const dialog = page.getByRole("dialog", { name: "Reset the count?" });
+  await expect(dialog).toContainText("The count will return to zero.");
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(reset).toBeEnabled();
+  await reset.click();
+  await dialog.getByRole("button", { name: "Confirm" }).click();
+  await expect(reset).toBeDisabled();
+});
+
+test("an info icon names the topic and describes it on focus", async ({
+  page,
+}) => {
+  await page.goto("/#Tooltip/help-icon");
+  const icon = page.getByRole("button", { name: "About network fees" });
+  await icon.focus();
+  await expect(icon).toHaveAccessibleDescription(
+    "The network charges this fee to process a transfer.",
+  );
+  await expect(page.getByRole("tooltip")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+});
+
+test("a brief hover or Escape cancels a pending tooltip", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/#Tooltip");
+  const trigger = page.getByRole("button", { name: "Gross amount" });
+  const tooltip = page.getByRole("tooltip");
+  await trigger.hover();
+  await page.mouse.move(0, 0);
+  await page.clock.fastForward(300);
+  await expect(tooltip).toBeHidden();
+  await trigger.hover();
+  await page.keyboard.press("Escape");
+  await page.clock.fastForward(300);
+  await expect(tooltip).toBeHidden();
+  await page.mouse.move(0, 0);
+  await trigger.hover();
+  await page.clock.fastForward(220);
+  await expect(tooltip).toBeVisible();
+});
+
+test("the menu opens with motion only when requested by the system", async ({
+  page,
+}) => {
+  await page.goto("/#Dropdown");
+  const button = page.getByRole("button", { name: "Actions", exact: true });
+  const menu = page.getByRole("menu");
+  await button.click();
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveCSS("transition-duration", "0s");
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.evaluate(() => {
+    window.menuMotion = [];
+    document.addEventListener("transitionrun", (event) => {
+      if (event.target.getAttribute("role") === "menu")
+        window.menuMotion.push(event.propertyName);
+    });
+  });
+  await button.click();
+  await expect
+    .poll(() => page.evaluate(() => window.menuMotion))
+    .toEqual(expect.arrayContaining(["opacity", "transform"]));
+  await expect(menu).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+  await expect(menu).toBeHidden();
+});

@@ -1,3 +1,38 @@
+@import "./toast.css";
+@import "./stats.css";
+@import "./card.css";
+@import "./typography.css";
+@import "./navigation.css";
+@import "./forms.css";
+@import "./feedback.css";
+@import "./table.css";
+@import "./overlays.css";
+@import "./display.css";
+@theme inline {
+  --color-sh-canvas: var(--sh-canvas);
+  --color-sh-panel: var(--sh-panel);
+  --color-sh-fill: var(--sh-fill);
+  --color-sh-track: var(--sh-track);
+  --color-sh-hover: var(--sh-hover);
+  --color-sh-focus: var(--sh-focus);
+  --color-sh-text: var(--sh-text);
+  --color-sh-strong: var(--sh-strong);
+  --color-sh-label: var(--sh-label);
+  --color-sh-action: var(--sh-action);
+  --color-sh-muted: var(--sh-muted);
+  --color-sh-primary: var(--sh-primary);
+  --color-sh-on-primary: var(--sh-on-primary);
+  --color-sh-primary-hover: var(--sh-primary-hover);
+  --color-sh-success: var(--sh-success);
+  --color-sh-warning: var(--sh-warning);
+  --color-sh-error: var(--sh-error);
+  --color-sh-danger-text: var(--sh-danger-text);
+  --color-sh-edge: var(--sh-edge);
+  --color-sh-line: var(--sh-line);
+  --color-sh-field-line: var(--sh-field-line);
+  --color-sh-ring: var(--sh-ring);
+  --color-sh-tint: var(--sh-tint);
+}
 @layer components {
   .sh-theme {
     color-scheme: dark;
@@ -25,6 +60,7 @@
     --sh-primary-hover: #e8e7e7;
     --sh-success: #13bc80;
     --sh-warning: #faad2b;
+    --sh-danger-text: #f98885;
     --sh-error: #fe514e;
     background: var(--sh-canvas);
     color: var(--sh-text);
@@ -54,6 +90,7 @@
     --sh-primary-hover: #242222;
     --sh-success: #0b7a52;
     --sh-warning: #8a5a00;
+    --sh-danger-text: #af1915;
     --sh-error: #c4291f;
   }
   .sh-card,
@@ -134,6 +171,16 @@
     background: var(--sh-fill);
     color: var(--sh-action);
   }
+  .sh-button[data-variant="accent"] {
+    color: var(--sh-text);
+    background: var(--sh-edge);
+    border-color: var(--sh-field-line);
+  }
+  .sh-button[data-variant="danger"] {
+    color: var(--sh-danger-text);
+    background: color-mix(in srgb, var(--sh-error) 10%, transparent);
+    border-color: color-mix(in srgb, var(--sh-error) 24%, transparent);
+  }
   .sh-button[data-variant="ghost"] {
     background: transparent;
     color: var(--sh-action);
@@ -152,13 +199,38 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .sh-button,
+    .sh-input,
+    .sh-badge,
+    .sh-asset {
+      transition-property: background-color, border-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sh-button[data-variant="primary"]:not(.sh-icon) {
+      transition-duration: 160ms;
+      transition-timing-function: ease;
+    }
+    .sh-button:not([data-variant="primary"]),
+    .sh-icon {
+      transition-property:
+        background-color, border-color, color, transform, opacity;
+    }
+    .sh-asset {
+      transition-timing-function: ease-out;
+    }
+    .sh-amount {
+      transition:
+        border-color 180ms ease-out,
+        background-color 180ms ease-out;
+    }
     .sh-skeleton {
-      animation: sh-pulse 1.5s ease-in-out infinite alternate;
+      animation: sh-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
   }
   @keyframes sh-pulse {
-    to {
-      opacity: 0.45;
+    50% {
+      opacity: 0.5;
     }
   }
   .sh-button:active:enabled {
@@ -285,6 +357,13 @@
     color: var(--sh-strong);
     border-color: transparent;
   }
+  .sh-asset[data-chevron="false"] {
+    width: fit-content;
+    padding-inline-end: 14px;
+  }
+  .sh-asset[aria-pressed="true"] {
+    border-color: var(--sh-ring);
+  }
   .sh-asset-icon {
     @apply grid place-items-center;
     width: calc(2 * var(--sh-unit));
@@ -327,6 +406,9 @@
     cursor: pointer;
   }
   .sh-group span {
+    position: relative;
+    isolation: isolate;
+    pointer-events: none;
     display: flex;
     padding: 0 calc(0.875 * var(--sh-unit));
     height: 44px;
@@ -334,8 +416,23 @@
     font-size: 13px;
     line-height: 1;
   }
-  .sh-group input:checked + span {
+  .sh-group span > i {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .sh-group input:checked + span > i {
     background: var(--sh-tint);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-group span {
+      transition:
+        color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-text-stroke 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  .sh-group input:checked + span {
     color: var(--sh-strong);
   }
   .sh-skeleton {

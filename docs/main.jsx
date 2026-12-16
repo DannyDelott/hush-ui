@@ -4,11 +4,10 @@ import {
   ArrowUpRight,
   Search,
   Menu,
-  Moon,
-  Sun,
   Copy,
   Check,
   BookOpen,
+  Palette,
   LayoutGrid,
   ChevronRight,
   ArrowLeft,
@@ -21,29 +20,45 @@ import {
   Heart,
   Star,
 } from "lucide-react";
-import Prism from "prismjs";
-import "prismjs/components/prism-jsx";
+const Source = React.lazy(() => import("./source.jsx"));
 import "@fontsource-variable/inter";
 import {
   Theme,
+  ThemeSwitch,
+  NonIdealState,
+  Stats,
   Button,
   IconButton,
   AssetButton,
   Input,
   AmountInput,
-  SegmentedControl,
+  RadioGroup,
   Badge,
   Card,
   Skeleton,
+  Table,
+  SortHeader,
 } from "../src/index.tsx";
 import "../app.css";
 import "./docs.css";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import logo from "./shield-mark.svg";
+import { Colors } from "./colors.jsx";
 import { entries } from "./catalog.jsx";
 
-const groups = ["Actions", "Inputs", "Display", "Foundations", "Utilities"];
+const groups = [
+  "Actions",
+  "Inputs",
+  "Display",
+  "Typography",
+  "Data display",
+  "Navigation",
+  "Overlays",
+  "Feedback",
+  "Foundations",
+  "Utilities",
+].filter((group) => entries.some((e) => e.group === group));
 const items = groups.flatMap((g) => entries.filter((e) => e.group === g));
 const repo = "https://github.com/DannyDelott/hush-ui";
 const label = (name) =>
@@ -56,13 +71,21 @@ const matches = (entry, q) =>
     label(entry.name),
     entry.group,
     entry.keywords,
+    ...(entry.parts ?? []).flatMap((part) => [
+      part.name,
+      part.name.replace(".", ""),
+    ]),
     entry.description,
     ...entry.variations.map((v) => v.title),
   ]
     .join(" ")
     .toLowerCase()
     .includes(q.trim().toLowerCase());
-const route = () => location.hash.slice(1).split("/")[0] || "components";
+const route = () => {
+  const name = location.hash.slice(1).split("/")[0];
+  if (name === "EmptyState") return "NonIdealState";
+  return name === "SegmentedControl" ? "RadioGroup" : name || "components";
+};
 
 function CopyButton({ text }) {
   const [status, set] = useState("Copy");
@@ -84,21 +107,17 @@ function CopyButton({ text }) {
     </button>
   );
 }
-function Source({ text, lang = "jsx" }) {
+function Snippet({ text, lang }) {
   return (
-    <div className="source">
-      <pre tabIndex={0}>
-        <code
-          dangerouslySetInnerHTML={{
-            __html: Prism.highlight(
-              text,
-              Prism.languages[lang] || Prism.languages.plain,
-              lang,
-            ),
-          }}
-        />
-      </pre>
-    </div>
+    <React.Suspense
+      fallback={
+        <div className="source">
+          <pre>{text}</pre>
+        </div>
+      }
+    >
+      <Source text={text} lang={lang} />
+    </React.Suspense>
   );
 }
 function Block({ text, lang }) {
@@ -108,7 +127,7 @@ function Block({ text, lang }) {
         <b>{lang || "JSX"}</b>
         <CopyButton text={text} />
       </div>
-      <Source text={text} lang={lang} />
+      <Snippet text={text} lang={lang} />
     </div>
   );
 }
@@ -126,7 +145,7 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.3.0"
+        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.0"
       />
       <h2>Set the theme</h2>
       <p>
@@ -142,18 +161,21 @@ function Setup() {
           'import { Theme, Button } from "hush-ui";\n\nexport default function App() {\n  return (\n    <Theme mode="light">\n      <Button onClick={() => alert("Saved")}>Save</Button>\n    </Theme>\n  );\n}'
         }
       />
-      <h2>Use your typeface</h2>
+      <h2>Choose fonts</h2>
       <p>
-        Set <code>--sh-font</code> on the parent or theme. Supply your own font
-        files. The default stack checks for Innovator Grotesk VF and falls back
-        to Arial or sans-serif.
+        Set <code>--sh-font</code> and <code>--sh-mono</code> on your theme to
+        use your own fonts. These docs use Inter. The package includes no font
+        files.
       </p>
       <Block
         lang="css"
-        text={'.sh-theme {\n  --sh-font: "Inter", sans-serif;\n}'}
+        text={
+          '.sh-theme {\n  --sh-font: "Inter", sans-serif;\n  --sh-mono: ui-monospace, monospace;\n}'
+        }
       />
       <p>
-        <a href="#components">Browse all components →</a>
+        See <a href="#Heading">Heading</a>, <a href="#Text">Text</a> and{" "}
+        <a href="#DataText">Data Text</a> for the type scale.
       </p>
     </>
   );
@@ -197,56 +219,33 @@ function Demo({ entry }) {
           <Example key={key} />
         </div>
       </div>
-      {show && <Source text={code} />}
+      {show && <Snippet text={code} />}
     </div>
   );
 }
-function Detail({ entry }) {
-  const index = items.indexOf(entry);
-  const utility = entry.group === "Utilities";
+function Reference({ entry, utility = false, part = false }) {
   return (
     <>
-      <div className="crumb">
-        <a href="#components">Components</a>
-        <ChevronRight />
-        {entry.group}
-      </div>
-      <h1>{label(entry.name)}</h1>
-      <p className="lead">{entry.description}</p>
-      {entry.variations.length > 0 && (
-        <div className="jump-links" aria-label="On this page">
-          <a href={"#" + entry.name + "/api-reference"}>API Reference</a>
-          {entry.variations.map((v) => (
-            <a key={v.id} href={"#" + entry.name + "/" + v.id}>
-              {v.title}
-            </a>
-          ))}
-        </div>
+      {part && (
+        <>
+          <h3 className="mt-7 mb-2 text-lg font-semibold">
+            <code>{entry.name}</code>
+          </h3>
+          <p>{entry.description}</p>
+        </>
       )}
-      <section aria-label="Basic example">
-        <Demo entry={entry} />
-      </section>
-      {[entry, ...entry.variations].some((v) =>
-        v.code.includes("cryptocurrency-icons/"),
-      ) && (
-        <p>
-          Install the example icons with{" "}
-          <code>npm install cryptocurrency-icons</code>.
-        </p>
-      )}
-      <h2 id={entry.name + "/api-reference"}>
-        {utility ? "Parameters" : "API Reference"}
-      </h2>
       {entry.element && (
         <p className="element">
           Renders{" "}
-          {entry.name === "SegmentedControl"
+          {entry.name === "RadioGroup"
             ? "a group of radio inputs inside "
             : entry.name === "AmountInput"
               ? "a labelled "
               : ""}
           <code>&lt;{entry.element}&gt;</code>.
-          {entry.props.length === 0 && " This component has no custom props."}
+          {entry.props.length === 0 &&
+            !part &&
+            " This component has no custom props."}
         </p>
       )}
       {entry.props.length > 0 && (
@@ -295,6 +294,69 @@ function Detail({ entry }) {
           </table>
         </div>
       )}
+    </>
+  );
+}
+function Detail({ entry }) {
+  const index = items.indexOf(entry);
+  const utility = entry.group === "Utilities";
+  return (
+    <>
+      <div className="crumb">
+        <a href="#components">Components</a>
+        <ChevronRight />
+        {entry.group}
+      </div>
+      <h1>{label(entry.name)}</h1>
+      <p className="lead">{entry.description}</p>
+      {entry.variations.length > 0 && (
+        <div className="jump-links" aria-label="On this page">
+          {entry.name === "AssetButton" && (
+            <a href="#AssetButton/without-a-picker">Without a picker</a>
+          )}
+          <a href={"#" + entry.name + "/api-reference"}>
+            {utility ? "Parameters" : "API Reference"}
+          </a>
+          {entry.variations.map((v) => (
+            <a key={v.id} href={"#" + entry.name + "/" + v.id}>
+              {v.title}
+            </a>
+          ))}
+        </div>
+      )}
+      <section
+        aria-label="Basic example"
+        id={
+          entry.name === "AssetButton"
+            ? "AssetButton/without-a-picker"
+            : undefined
+        }
+      >
+        {entry.name === "AssetButton" && <h2>Without a picker</h2>}
+        <Demo entry={entry} />
+      </section>
+      {[entry, ...entry.variations].some((v) =>
+        v.code.includes("cryptocurrency-icons/"),
+      ) && (
+        <p>
+          Install the example icons with{" "}
+          <code>npm install cryptocurrency-icons</code>.
+        </p>
+      )}
+      {[entry, ...entry.variations].some((v) =>
+        v.code.includes("lucide-react"),
+      ) && (
+        <p>
+          Install the example icons with <code>npm install lucide-react</code>.
+        </p>
+      )}
+      <h2 id={entry.name + "/api-reference"}>
+        {utility ? "Parameters" : "API Reference"}
+      </h2>
+      <Reference entry={entry} utility={utility} />
+      {entry.parts?.map((part) => (
+        <Reference key={part.name} entry={part} part />
+      ))}
       {entry.variations.length > 0 && (
         <>
           <h2>Examples</h2>
@@ -386,9 +448,9 @@ function Sample({ name }) {
           />
         </div>
       );
-    case "SegmentedControl":
+    case "RadioGroup":
       return (
-        <SegmentedControl
+        <RadioGroup
           label="Interval"
           options={["Day", "Week", "Month"].map((value) => ({
             label: value,
@@ -397,6 +459,55 @@ function Sample({ name }) {
           value="Week"
           onChange={() => {}}
         />
+      );
+    case "Table":
+    case "SortHeader":
+      return (
+        <div className="w-full px-4">
+          <Table compact label="Balances">
+            <thead>
+              <tr>
+                {name === "Table" ? (
+                  <th scope="col">Asset</th>
+                ) : (
+                  <SortHeader direction="ascending" onSort={() => {}}>
+                    Asset
+                  </SortHeader>
+                )}
+                <th scope="col" className="text-end">
+                  Balance
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BTC</td>
+                <td className="text-end">0.014</td>
+              </tr>
+              <tr>
+                <td>ETH</td>
+                <td className="text-end">2.75</td>
+              </tr>
+            </tbody>
+          </Table>
+        </div>
+      );
+    case "NonIdealState":
+      return (
+        <NonIdealState
+          variant="compact"
+          title="No results"
+          description="Try a different search."
+        />
+      );
+    case "Stats":
+      return (
+        <div className="w-full px-4">
+          <Stats>
+            <Stats.Item label="Balance" value="$8.67" tone="success" />
+            <Stats.Item label="Accounts" value="1" />
+          </Stats>
+        </div>
       );
     case "Card":
       return (
@@ -434,12 +545,21 @@ function Sample({ name }) {
           ))}
         </>
       );
-    default:
+    case "formatUnits":
+    case "shortenAddress":
       return (
         <code>
           {name === "formatUnits" ? "1234500n → 1.2345" : "0x1234…cdef"}
         </code>
       );
+    default: {
+      const Preview = items.find((item) => item.name === name).Example;
+      return (
+        <div className="flex w-full min-w-0 items-center justify-center px-4">
+          <Preview />
+        </div>
+      );
+    }
   }
 }
 function Catalog() {
@@ -502,7 +622,7 @@ function App() {
     scroll();
     const navigate = () => {
       setPage(route());
-      search("");
+      if (document.activeElement !== field.current) search("");
       toggle(false);
       requestAnimationFrame(scroll);
     };
@@ -512,7 +632,11 @@ function App() {
         toggle(mobile.matches);
         requestAnimationFrame(() => field.current.focus());
       }
-      if (e.key === "Escape") {
+      if (
+        e.key === "Escape" &&
+        (field.current === document.activeElement ||
+          document.querySelector(".sidebar.open"))
+      ) {
         toggle(false);
         search("");
         field.current.blur();
@@ -534,7 +658,9 @@ function App() {
         ? label(entry.name)
         : page === "install"
           ? "Installation"
-          : "Components") + " · Hush UI";
+          : page === "Colors"
+            ? "Colors"
+            : "Components") + " · Hush UI";
     document.documentElement.dataset.mode = mode;
     try {
       localStorage.setItem("mode", mode);
@@ -542,7 +668,18 @@ function App() {
       return;
     }
   }, [mode, page]);
-  const results = items.filter((e) => matches(e, query));
+  const colors = {
+    name: "Colors",
+    group: "Foundations",
+    keywords: "palette swatches color tokens colours themes",
+    variations: [],
+  };
+  const results = [colors, ...items].filter((e) => matches(e, query));
+  const term = query.trim().toLowerCase().replaceAll(" ", "");
+  const best =
+    results.find((item) => item.name.toLowerCase() === term) ??
+    results.find((item) => item.name.toLowerCase().startsWith(term)) ??
+    results[0];
   const link = (name, text, icon) => (
     <a
       key={name}
@@ -573,20 +710,12 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.3.0</small>
+        <small className="version">v0.4.0</small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />
           </a>
-          <button
-            className="tool"
-            aria-label={
-              "Use " + (mode === "dark" ? "light" : "dark") + " theme"
-            }
-            onClick={() => setMode(mode === "dark" ? "light" : "dark")}
-          >
-            {mode === "dark" ? <Sun /> : <Moon />}
-          </button>
+          <ThemeSwitch mode={mode} onModeChange={setMode} />
         </div>
       </header>
       <div className="layout">
@@ -611,8 +740,8 @@ function App() {
               value={query}
               onChange={(e) => search(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && results.length) {
-                  location.hash = results[0].name;
+                if (e.key === "Enter" && term && results.length) {
+                  location.hash = best.name;
                   search("");
                   toggle(false);
                 }
@@ -626,13 +755,14 @@ function App() {
               {link("components", "Components", <LayoutGrid />)}
             </>
           )}
+          {results.includes(colors) && link("Colors", "Colors", <Palette />)}
           {groups.map(
             (g) =>
-              results.some((e) => e.group === g) && (
+              results.some((e) => e !== colors && e.group === g) && (
                 <section key={g}>
                   <h3>{g}</h3>
                   {results
-                    .filter((e) => e.group === g)
+                    .filter((e) => e !== colors && e.group === g)
                     .map((e) => link(e.name, label(e.name)))}
                 </section>
               ),
@@ -642,6 +772,8 @@ function App() {
         <main inert={open || undefined} key={page}>
           {entry ? (
             <Detail entry={entry} />
+          ) : page === "Colors" ? (
+            <Colors />
           ) : page === "install" ? (
             <Setup />
           ) : (
