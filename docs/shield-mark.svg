@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="240" viewBox="0 0 202 240" fill="none" color="#e6efef">
+  <path d="M100.812 240C100.186 239.777 0 200.806 0 127.427V0H100.812V240ZM201.631 0V127.427C201.631 200.806 101.445 239.777 100.818 240V0H201.631Z" fill="currentColor" fill-opacity="0.12"/>
+  <path d="M7.23416 124.533V7.23413H100.812V231.319C100.185 231.096 7.23416 197.912 7.23416 124.533Z" fill="url(#shield-left)"/>
+  <path d="M194.396 124.533V7.23413H100.818V231.319C101.445 231.096 194.396 197.912 194.396 124.533Z" fill="url(#shield-right)"/>
+  <defs>
+    <linearGradient id="shield-left" x1="54" y1="7.2" x2="54" y2="231.3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="currentColor"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="shield-right" x1="147.6" y1="7.2" x2="147.6" y2="231.3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="currentColor" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="currentColor"/>
+    </linearGradient>
+  </defs>
+</svg>
