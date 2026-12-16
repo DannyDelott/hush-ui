@@ -516,3 +516,49 @@ footer a:hover,
     max-width: none;
   }
 }
+html[data-mode="dark"] {
+  background: #090707;
+}
+.docs summary small {
+  font-size: 11px;
+  color: var(--sh-muted);
+}
+.jump-links {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin: -6px 0 28px;
+  font-size: 13px;
+  color: var(--sh-label);
+}
+.jump-links a:first-child,
+.jump-links a:hover,
+.variation h3 a:hover {
+  color: var(--accent);
+}
+.docs main [id] {
+  scroll-margin-top: calc(var(--bar) + 26px);
+}
+.variation {
+  margin: 30px 0 44px;
+}
+.variation h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+}
+.variation h3 a::before {
+  content: "#";
+  color: var(--sh-muted);
+  margin-right: 9px;
+}
+.variation .stage {
+  min-height: 210px;
+}
+.docs .frame button {
+  cursor: pointer;
+}
+.docs .stage button:disabled {
+  cursor: not-allowed;
+}

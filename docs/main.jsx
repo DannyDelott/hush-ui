@@ -36,7 +36,7 @@ import {
   Card,
   Skeleton,
 } from "../src/index.tsx";
-import "../src/style.css";
+import "../app.css";
 import "./docs.css";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
@@ -57,11 +57,12 @@ const matches = (entry, q) =>
     entry.group,
     entry.keywords,
     entry.description,
+    ...entry.variations.map((v) => v.title),
   ]
     .join(" ")
     .toLowerCase()
     .includes(q.trim().toLowerCase());
-const route = () => location.hash.slice(1) || "components";
+const route = () => location.hash.slice(1).split("/")[0] || "components";
 
 function CopyButton({ text }) {
   const [status, set] = useState("Copy");
@@ -116,7 +117,7 @@ function Setup() {
     <>
       <h1>Installation</h1>
       <p className="lead">
-        Use Hush UI in a React 18.2 or 19 project with a CSS import.
+        Use Hush UI with React 18.2 or 19 and Tailwind CSS 4.
       </p>
       <h2>Install the package</h2>
       <p>
@@ -125,16 +126,20 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install github:DannyDelott/hush-ui#v0.2.0"
+        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.3.0"
       />
       <h2>Set the theme</h2>
       <p>
-        Import the styles once. Wrap the controls in a Theme to scope the colors
-        to that part of the page.
+        Add both imports to the CSS file that Tailwind processes. Wrap your
+        controls in a Theme.
       </p>
       <Block
+        lang="css"
+        text={'@import "tailwindcss";\n@import "hush-ui/style.css";'}
+      />
+      <Block
         text={
-          'import { Theme, Button } from "hush-ui";\nimport "hush-ui/style.css";\n\nexport default function App() {\n  return (\n    <Theme mode="light">\n      <Button onClick={() => alert("Saved")}>Save</Button>\n    </Theme>\n  );\n}'
+          'import { Theme, Button } from "hush-ui";\n\nexport default function App() {\n  return (\n    <Theme mode="light">\n      <Button onClick={() => alert("Saved")}>Save</Button>\n    </Theme>\n  );\n}'
         }
       />
       <h2>Use your typeface</h2>
@@ -193,7 +198,6 @@ function Demo({ entry }) {
         </div>
       </div>
       {show && <Source text={code} />}
-      {show && entry.pickerCss && <Block lang="css" text={entry.pickerCss} />}
     </div>
   );
 }
@@ -209,8 +213,30 @@ function Detail({ entry }) {
       </div>
       <h1>{label(entry.name)}</h1>
       <p className="lead">{entry.description}</p>
-      <Demo entry={entry} />
-      <h2>{utility ? "Parameters" : "API Reference"}</h2>
+      {entry.variations.length > 0 && (
+        <div className="jump-links" aria-label="On this page">
+          <a href={"#" + entry.name + "/api-reference"}>API Reference</a>
+          {entry.variations.map((v) => (
+            <a key={v.id} href={"#" + entry.name + "/" + v.id}>
+              {v.title}
+            </a>
+          ))}
+        </div>
+      )}
+      <section aria-label="Basic example">
+        <Demo entry={entry} />
+      </section>
+      {[entry, ...entry.variations].some((v) =>
+        v.code.includes("cryptocurrency-icons/"),
+      ) && (
+        <p>
+          Install the example icons with{" "}
+          <code>npm install cryptocurrency-icons</code>.
+        </p>
+      )}
+      <h2 id={entry.name + "/api-reference"}>
+        {utility ? "Parameters" : "API Reference"}
+      </h2>
       {entry.element && (
         <p className="element">
           Renders{" "}
@@ -241,6 +267,7 @@ function Detail({ entry }) {
                       <details>
                         <summary>
                           <code>{name}</code>
+                          {value === "Required" && <small>Required</small>}
                           <span aria-hidden="true">ⓘ</span>
                         </summary>
                         <div>{description}</div>
@@ -258,7 +285,7 @@ function Detail({ entry }) {
                     ) : (
                       <>
                         <span className="mobile-default">Default </span>
-                        <code>{value}</code>
+                        <code>{value === "Required" ? "—" : value}</code>
                       </>
                     )}
                   </td>
@@ -267,6 +294,24 @@ function Detail({ entry }) {
             </tbody>
           </table>
         </div>
+      )}
+      {entry.variations.length > 0 && (
+        <>
+          <h2>Examples</h2>
+          {entry.variations.map((v) => (
+            <section
+              className="variation"
+              key={v.id}
+              id={entry.name + "/" + v.id}
+              aria-label={v.title}
+            >
+              <h3>
+                <a href={"#" + entry.name + "/" + v.id}>{v.title}</a>
+              </h3>
+              <Demo entry={v} />
+            </section>
+          ))}
+        </>
       )}
       <h2>Usage</h2>
       <p>{entry.tip}</p>
@@ -322,17 +367,17 @@ function Sample({ name }) {
       return <AssetButton icon={<img src={usdc} alt="" />}>USDC</AssetButton>;
     case "Input":
       return (
-        <Input readOnly placeholder="Search assets" style={{ maxWidth: 190 }} />
+        <Input readOnly placeholder="Search assets" className="max-w-[190px]" />
       );
     case "AmountInput":
       return (
-        <div style={{ width: 244, transform: "scale(.84)", flexShrink: 0 }}>
+        <div className="w-[244px] shrink-0 scale-[.84]">
           <AmountInput
             label="Amount"
             readOnly
             defaultValue="2.50"
             asset={
-              <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span className="flex items-center gap-1.5">
                 <img src={eth} alt="" width={26} height={26} />
                 ETH
               </span>
@@ -355,9 +400,9 @@ function Sample({ name }) {
       );
     case "Card":
       return (
-        <Card style={{ width: 174, padding: 18 }}>
+        <Card className="w-[174px] p-4.5">
           <small>Balance</small>
-          <div style={{ fontSize: 22, fontWeight: 600 }}>1,024.00</div>
+          <div className="text-[22px] font-semibold">1,024.00</div>
         </Card>
       );
     case "Badge":
@@ -369,10 +414,10 @@ function Sample({ name }) {
       );
     case "Skeleton":
       return (
-        <div style={{ width: 164, display: "grid", gap: 10 }}>
-          <Skeleton style={{ width: "50%" }} />
+        <div className="grid w-[164px] gap-2.5">
+          <Skeleton className="w-1/2" />
           <Skeleton />
-          <Skeleton style={{ width: "80%" }} />
+          <Skeleton className="w-4/5" />
         </div>
       );
     case "Theme":
@@ -382,12 +427,7 @@ function Sample({ name }) {
             <Theme
               key={mode}
               mode={mode}
-              style={{
-                borderRadius: 16,
-                padding: "16px 22px",
-                fontSize: 28,
-                border: "1px solid var(--sh-edge)",
-              }}
+              className="rounded-2xl border border-[var(--sh-edge)] px-5.5 py-4 text-[28px]"
             >
               Aa
             </Theme>
@@ -438,35 +478,52 @@ function Catalog() {
 }
 function App() {
   const [page, setPage] = useState(route);
-  const [mode, setMode] = useState(
-    () => localStorage.getItem("mode") || "dark",
-  );
+  const [mode, setMode] = useState(() => {
+    try {
+      return localStorage.getItem("mode") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const [query, search] = useState("");
   const [open, toggle] = useState(false);
   const field = useRef(null);
+  const menu = useRef(null);
   const entry = items.find((e) => e.name === page);
   useEffect(() => {
+    const mobile = matchMedia("(max-width: 830px)");
+    const close = () => toggle(false);
+    mobile.addEventListener("change", close);
+    const scroll = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    };
+    scroll();
     const navigate = () => {
       setPage(route());
       search("");
       toggle(false);
-      window.scrollTo(0, 0);
+      requestAnimationFrame(scroll);
     };
     const key = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        toggle(true);
+        toggle(mobile.matches);
         requestAnimationFrame(() => field.current.focus());
       }
       if (e.key === "Escape") {
         toggle(false);
         search("");
         field.current.blur();
+        if (mobile.matches && !document.querySelector("dialog[open]"))
+          menu.current.focus();
       }
     };
     window.addEventListener("hashchange", navigate);
     window.addEventListener("keydown", key);
     return () => {
+      mobile.removeEventListener("change", close);
       window.removeEventListener("hashchange", navigate);
       window.removeEventListener("keydown", key);
     };
@@ -478,9 +535,12 @@ function App() {
         : page === "install"
           ? "Installation"
           : "Components") + " · Hush UI";
-    localStorage.setItem("mode", mode);
-    document.documentElement.style.background =
-      mode === "dark" ? "#090707" : "#fff";
+    document.documentElement.dataset.mode = mode;
+    try {
+      localStorage.setItem("mode", mode);
+    } catch {
+      return;
+    }
   }, [mode, page]);
   const results = items.filter((e) => matches(e, query));
   const link = (name, text, icon) => (
@@ -501,6 +561,7 @@ function App() {
     <Theme mode={mode} className="docs">
       <header className="bar">
         <button
+          ref={menu}
           className="tool mobile"
           aria-label="Toggle navigation"
           aria-expanded={open}
@@ -512,7 +573,7 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.2.0</small>
+        <small className="version">v0.3.0</small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />
@@ -575,7 +636,7 @@ function App() {
           )}
           {!results.length && <p>No results. Try “amount” or “button”.</p>}
         </nav>
-        <main key={page}>
+        <main inert={open || undefined} key={page}>
           {entry ? (
             <Detail entry={entry} />
           ) : page === "install" ? (

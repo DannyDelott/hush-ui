@@ -12,7 +12,7 @@ import {
   Skeleton,
   Theme,
 } from "../src/index";
-import "../src/style.css";
+import "../app.css";
 
 function Fixture() {
   const [unit, setUnit] = useState("units");

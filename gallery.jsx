@@ -13,23 +13,23 @@ import {
   formatUnits,
   shortenAddress,
 } from "./src/index.tsx";
-import "./src/style.css";
+import "./app.css";
 
 function Gallery({ mode }) {
   const [unit, setUnit] = useState("Units");
   const [amount, setAmount] = useState("12.50");
   const [query, setQuery] = useState("");
   return (
-    <section aria-label={mode}>
-      <Theme mode={mode} className="gallery">
-        <article>
-          <header>
-            <h1>Hush UI</h1>
+    <section className="min-w-0" aria-label={mode}>
+      <Theme mode={mode} className="min-h-screen p-[clamp(16px,4vw,72px)]">
+        <article className="mx-auto grid min-w-0 max-w-[440px] gap-6">
+          <header className="flex flex-wrap items-center justify-between gap-2.5">
+            <h1 className="text-2xl font-semibold tracking-tight">Hush UI</h1>
             <small>{mode === "dark" ? "Dark" : "Light"} theme</small>
           </header>
-          <Card className="stack">
-            <div className="row">
-              <h2>Amount</h2>
+          <Card className="grid grid-cols-1 content-start gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <h2 className="text-[15px] font-medium">Amount</h2>
               <SegmentedControl
                 label="Display"
                 options={["Units", "Base units"].map((value) => ({
@@ -55,9 +55,9 @@ function Gallery({ mode }) {
               Clear amount
             </Button>
           </Card>
-          <Card className="stack">
-            <div className="row">
-              <h2>Controls</h2>
+          <Card className="grid grid-cols-1 content-start gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <h2 className="text-[15px] font-medium">Controls</h2>
               <IconButton
                 aria-label="Reset search"
                 variant="secondary"
@@ -83,7 +83,7 @@ function Gallery({ mode }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            <div className="actions">
+            <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() => setQuery(shortenAddress("0123456789abcdef"))}
               >
@@ -94,13 +94,13 @@ function Gallery({ mode }) {
               </Button>
               <Button disabled>Disabled</Button>
             </div>
-            <div className="actions">
+            <div className="flex flex-wrap gap-2">
               <Badge>Default</Badge>
               <Badge tone="success">Active</Badge>
               <Badge tone="warning">Pending</Badge>
               <Badge tone="error">Failed</Badge>
             </div>
-            <Skeleton style={{ width: "65%" }} />
+            <Skeleton className="w-[65%]" />
           </Card>
         </article>
       </Theme>

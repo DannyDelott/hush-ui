@@ -13,13 +13,14 @@ test("search opens a live example with code and a reset action", async ({
   await search.fill("amount");
   await search.press("Enter");
   await expect(page).toHaveURL(/#AmountInput$/);
-  const input = page.getByLabel("Amount", { exact: true });
+  const basic = page.getByRole("region", { name: "Basic example" });
+  const input = basic.getByLabel("Amount", { exact: true });
   await input.fill("15.20");
   await expect(input).toHaveValue("15.20");
-  await page.getByRole("button", { name: "Reset example" }).click();
+  await basic.getByRole("button", { name: "Reset example" }).click();
   await expect(input).toHaveValue("1.25");
-  await page.getByRole("button", { name: "Code", exact: true }).click();
-  await page.getByRole("button", { name: "Copy", exact: true }).click();
+  await basic.getByRole("button", { name: "Code", exact: true }).click();
+  await basic.getByRole("button", { name: "Copy", exact: true }).click();
   await expect(page.locator("pre")).toHaveText(
     await page.evaluate(() => navigator.clipboard.readText()),
   );
@@ -40,7 +41,7 @@ test("mobile navigation links to each example in both modes", async ({
     for (const hash of links) {
       await page.getByRole("button", { name: "Toggle navigation" }).click();
       await page.locator('nav a[href="' + hash + '"]').click();
-      await expect(page.locator(".stage")).toBeVisible();
+      await expect(page.locator(".stage").first()).toBeVisible();
       if (["#Card", "#Skeleton", "#Input"].includes(hash)) {
         await expect(page.getByText(/no custom props/)).toBeVisible();
       } else {
@@ -85,7 +86,8 @@ test("asset selection uses a searchable dialog and updates the icon", async ({
   page,
 }) => {
   await page.goto("/#AssetButton");
-  const trigger = page.getByRole("button", { name: "ETH", exact: true });
+  const basic = page.getByRole("region", { name: "Basic example" });
+  const trigger = basic.getByRole("button", { name: "ETH", exact: true });
   const image = await trigger.locator("img").getAttribute("src");
   await trigger.click();
   const dialog = page.getByRole("dialog");
@@ -94,11 +96,51 @@ test("asset selection uses a searchable dialog and updates the icon", async ({
   await search.fill("bitcoin");
   await dialog.getByRole("button", { name: /BTC/ }).click();
   await expect(dialog).not.toBeVisible();
-  const selected = page.getByRole("button", { name: "BTC", exact: true });
+  const selected = basic.getByRole("button", { name: "BTC", exact: true });
   await expect(selected).toBeFocused();
   await expect(selected.locator("img")).not.toHaveAttribute("src", image);
   await selected.click();
   await expect(search).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(selected).toBeFocused();
+});
+
+test("each component has local API details and copyable variations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".tile a")).toHaveCount(12);
+  const links = await page
+    .locator(".tile a")
+    .evaluateAll((nodes) =>
+      nodes.map((n) => n.hash).filter((h) => /^#[A-Z]/.test(h)),
+    );
+  for (const hash of links) {
+    await page.goto("/" + hash);
+    const api = page.locator('h2[id="' + hash.slice(1) + '/api-reference"]');
+    await expect(api).toHaveText("API Reference");
+    await expect(page.locator("main")).not.toContainText(
+      /…props|\.\.\.props|Default Required/,
+    );
+    const examples = page.locator(".variation");
+    expect(await examples.count()).toBeGreaterThanOrEqual(3);
+    for (const sample of await examples.all()) {
+      await sample.getByRole("button", { name: "Code", exact: true }).click();
+      const code = sample.locator("pre");
+      await expect(code).toContainText('from "hush-ui"');
+      await expect(code).not.toContainText(/style=|src\/index\.tsx/);
+    }
+  }
+});
+test("a variation has a direct link", async ({ page }) => {
+  await page.goto("/#Button");
+  await page
+    .getByRole("link", { name: "Button sizes", exact: true })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/#Button\/button-sizes$/);
+  await page.reload();
+  await expect(
+    page.getByRole("region", { name: "Button sizes" }),
+  ).toBeInViewport();
 });

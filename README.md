@@ -2,7 +2,7 @@
 
 [Browse the components](https://dannydelott.github.io/hush-ui/) · [Installation](https://dannydelott.github.io/hush-ui/#install) · [Amount input](https://dannydelott.github.io/hush-ui/#AmountInput)
 
-Hush UI provides ten React components and two format helpers. The package has one peer dependency, React 18.2 or 19.
+Hush UI provides ten React components and two format helpers. Use React 18.2 or 19 and Tailwind CSS 4.
 The CSS applies to the theme and its controls. The host supplies the font, assets, data and application logic.
 
 ## Use the library
@@ -10,12 +10,18 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install github:DannyDelott/hush-ui#v0.2.0
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.3.0
+```
+
+Add these imports to the stylesheet that Tailwind processes.
+
+```css
+@import "tailwindcss";
+@import "hush-ui/style.css";
 ```
 
 ```tsx
 import { AmountInput, Theme, formatUnits } from "hush-ui";
-import "hush-ui/style.css";
 
 export function Quantity({ balance }: { balance: bigint | null }) {
   return (
