@@ -19,8 +19,8 @@ export default function Example() {
         }
       />
       <Stats.Item
-        icon={<AssetIcon symbol="USDC" src={usdc} />}
-        label="USDC"
+        icon={<AssetIcon symbol="USDCx" src={usdc} />}
+        label="USDCx"
         value="135,191.936739"
         description={
           <>

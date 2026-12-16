@@ -4,12 +4,17 @@ export default function Example() {
   return (
     <NonIdealState
       variant="card"
-      label="404"
-      title="Page not found"
-      description="The page may have moved or the address may be incorrect."
+      label="Not found"
+      title="This view does not exist."
+      description="Return to the component catalog to find another example."
       action={
-        <a className="underline underline-offset-4" href="./">
-          Return home
+        <a
+          className="sh-button min-h-12"
+          data-variant="primary"
+          data-size="lg"
+          href="#components"
+        >
+          View components
         </a>
       }
     />

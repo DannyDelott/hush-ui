@@ -4,9 +4,9 @@ import { Text } from "../../../src/index.tsx";
 export default function Example() {
   return (
     <Text as="p" className="max-w-xs">
-      Export activity{" "}
+      Withdrawal address{" "}
       <Text as="small" variant="note" muted>
-        (CSV format)
+        (different from your connected wallet)
       </Text>
     </Text>
   );

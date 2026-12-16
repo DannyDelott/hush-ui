@@ -60,29 +60,18 @@ export const overlayEntries = [
   {
     name: "Tooltip",
     group: "Overlays",
-    element: "button",
-    description: "Show a short explanation on hover or focus.",
+    description:
+      "Show a short explanation when someone hovers, focuses or taps a control.",
     props: [
-      [
-        "variant",
-        '"button" | "info"',
-        '"button"',
-        "Choose a text button or an inline information icon.",
-      ],
-      [
-        "label",
-        "string",
-        "Required",
-        "Text inside the tooltip, or the accessible name of the info icon.",
-      ],
+      ["label", "ReactNode", "Required", "The explanation inside the tooltip."],
       [
         "children",
-        "ReactNode",
+        "ReactElement",
         "Required",
-        "Content of the button, or the explanation shown by the info icon.",
+        "One focusable element that accepts events and aria-describedby.",
       ],
     ],
-    tip: "Use plain text for the explanation. Use Popover for links or controls.",
+    tip: "Supply the trigger as a child. Give an icon button an accessible name. Use Popover for links or controls.",
     keywords: "help hint hover focus keyboard",
   },
   {

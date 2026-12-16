@@ -1,20 +1,32 @@
 import React, { useState } from "react";
-import { Tabs } from "../../../src/index.tsx";
+import { Card, Tabs } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [value, setValue] = useState("January");
-  const months = ["January", "February", "March", "April", "May", "June"];
+  const [value, setValue] = useState("positions");
   return (
     <div className="w-full max-w-xs">
       <Tabs
-        label="Monthly reports"
+        variant="plain"
+        label="Portfolio tables"
         value={value}
         onChange={setValue}
-        items={months.map((month) => ({
-          value: month,
-          label: month,
-          content: month + " report",
-        }))}
+        items={[
+          {
+            value: "positions",
+            label: "Liquidity Positions",
+            content: <Card>3 open positions</Card>,
+          },
+          {
+            value: "history",
+            label: "Swap History",
+            content: <Card>8 completed swaps</Card>,
+          },
+          {
+            value: "claims",
+            label: "Pending Claims",
+            content: <Card>No pending claims</Card>,
+          },
+        ]}
       />
     </div>
   );

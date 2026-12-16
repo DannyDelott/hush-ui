@@ -1,20 +1,17 @@
 import React, { useState } from "react";
-import { Button } from "../../src/index.tsx";
+import { Button, Dialog } from "../../src/index.tsx";
 
 export default function Example() {
-  const [saved, setSaved] = useState(false);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button disabled={saved} onClick={() => setSaved(true)}>
-        {saved ? "Saved" : "Save changes"}
-      </Button>
-      <Button
-        variant="secondary"
-        disabled={!saved}
-        onClick={() => setSaved(false)}
-      >
-        Undo
-      </Button>
-    </div>
+    <>
+      <Button onClick={() => setOpen(true)}>Connect wallet</Button>
+      <Dialog title="Connect wallet" open={open} onOpenChange={setOpen}>
+        <p role="status">No wallet detected.</p>
+        <Button className="mt-4 w-full" onClick={() => setOpen(false)}>
+          Close
+        </Button>
+      </Dialog>
+    </>
   );
 }

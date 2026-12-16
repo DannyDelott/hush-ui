@@ -2,23 +2,15 @@ import React, { useState } from "react";
 import { Button } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [open, setOpen] = useState(false);
+  const [review, setReview] = useState(true);
   return (
-    <div className="w-full max-w-sm">
-      <Button
-        size="xl"
-        className="w-full"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {open ? "Hide details" : "View details"}
+    <div className="w-full max-w-sm text-center">
+      <Button className="min-h-12 w-full" onClick={() => setReview(!review)}>
+        {review ? "Confirm transfer" : "Back to review"}
       </Button>
-      {open && (
-        <div className="mt-4 flex justify-between px-3 text-sm">
-          <span>Network</span>
-          <strong>Ethereum</strong>
-        </div>
-      )}
+      <p role="status" className="mt-3 text-sm text-sh-muted">
+        {review ? "Confirm in your wallet." : "Waiting for wallet approval."}
+      </p>
     </div>
   );
 }

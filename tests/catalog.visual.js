@@ -6,55 +6,6 @@ const components = readdirSync(new URL("../docs/examples/", import.meta.url))
   .map((file) => file.slice(0, -4))
   .sort();
 
-const variants = {
-  NumericInput: ["custom-percentage", "paired-range-bounds"],
-  Accordion: ["multiple-open", "account-breakdown"],
-  Disclosure: ["amount-details", "advanced-fields", "inset-summary", "receipt"],
-  Alert: ["alert-tones"],
-  AmountInput: [
-    "asset-selector",
-    "balance-presets",
-    "disabled-amount",
-    "paired-amounts",
-    "fixed-asset",
-    "paired-deposits",
-    "centered-amount",
-    "amount-with-total",
-  ],
-  AssetButton: ["with-a-picker", "empty-selection"],
-  AssetIcon: ["icon-sizes", "network-badge"],
-  Badge: ["price-changes"],
-  Button: [
-    "button-sizes",
-    "button-variants",
-    "buttons-with-icons",
-    "full-width-button",
-  ],
-  Card: ["header-actions", "plain-surface"],
-  Field: ["address-prefix", "validate-a-code"],
-  Heading: ["visual-scale"],
-  IconButton: ["icon-button-sizes", "icon-button-variants"],
-  Input: ["read-only-and-disabled"],
-  Pagination: ["cursor-navigation"],
-  Progress: ["progress-ring"],
-  RadioGroup: ["chart-time-range", "disabled-option"],
-  Stats: [
-    "asset-breakdown",
-    "compact-details",
-    "changes-over-time",
-    "partial-results",
-    "narrow-panel",
-  ],
-  Table: ["compact-table-with-totals", "mobile-grid", "row-actions"],
-  Tabs: ["underline-tabs", "plain-tabs", "disabled-tab", "scrollable-tabs"],
-  Toast: [
-    "message-tones",
-    "stack-of-messages",
-    "progress-and-success",
-    "review-a-claim",
-  ],
-};
-
 async function capture(region, name) {
   await region.evaluate(async (element) => {
     element.scrollIntoView({ block: "center", behavior: "instant" });
@@ -101,8 +52,23 @@ for (const name of components) {
       .locator(".stage");
     const example = (id) => page.locator(`section[id="${name}/${id}"] .stage`);
     await capture(basic, name);
-    for (const id of variants[name] ?? [])
-      await capture(example(id), name + "-" + id);
+    const variations = readdirSync(
+      new URL("../docs/examples/" + name + "/", import.meta.url),
+    ).filter((file) => file.endsWith(".jsx"));
+    await expect(page.locator("section.variation")).toHaveCount(
+      variations.length,
+    );
+    for (const file of variations) {
+      const id = file
+        .replace(/^\d+-/, "")
+        .replace(/\.jsx$/, "")
+        .toLowerCase();
+      const filename =
+        name === "Dialog" && id === "bottom-sheet"
+          ? "Dialog-bottom-sheet-trigger"
+          : name + "-" + id;
+      await capture(example(id), filename);
+    }
 
     if (name === "Dialog" || name === "AssetButton") {
       const trigger = name === "Dialog" ? basic : example("with-a-picker");
@@ -122,6 +88,31 @@ for (const name of components) {
       if (name === "Tooltip") await button.focus();
       else await button.click();
       await capture(basic.locator(":popover-open"), name + "-open");
+    }
+    if (name === "AssetIcon") {
+      const help = page.getByRole("button", {
+        name: "About network",
+        exact: true,
+      });
+      await help.focus();
+      await capture(page.getByRole("tooltip"), "AssetIcon-network-help");
+    }
+    if (name === "Dialog") {
+      await page.keyboard.press("Escape");
+      await example("transfer-review").getByRole("button").click();
+      await capture(page.getByRole("dialog"), "Dialog-transfer-review-open");
+    }
+    if (name === "Popover" || name === "Dropdown" || name === "Tooltip") {
+      await page.keyboard.press("Escape");
+      const id =
+        name === "Popover"
+          ? "wallet-summary"
+          : name === "Dropdown"
+            ? "activity-period"
+            : "fee-tier";
+      const region = example(id);
+      await region.getByRole("button").first().click();
+      await capture(region.locator(":popover-open"), name + "-" + id + "-open");
     }
     if (name === "AmountInput") {
       const trade = example("amount-with-total");

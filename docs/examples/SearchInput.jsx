@@ -4,10 +4,10 @@ import { SearchInput } from "../../src/index.tsx";
 export default function Example() {
   const [query, setQuery] = useState("");
   return (
-    <div className="w-full max-w-80">
+    <div className="w-full sm:w-[240px]">
       <SearchInput
-        aria-label="Search files"
-        placeholder="Search files"
+        aria-label="Search markets"
+        placeholder="Search Markets"
         value={query}
         onValueChange={setQuery}
       />

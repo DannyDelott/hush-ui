@@ -1,20 +1,26 @@
 import React, { useState } from "react";
-import { NonIdealState, Button } from "../../../src/index.tsx";
+import { RefreshCw } from "lucide-react";
+import { AssetLabel, Button, NonIdealState } from "../../../src/index.tsx";
+import eth from "cryptocurrency-icons/svg/color/eth.svg";
+
 export default function Example() {
-  const [created, setCreated] = useState(false);
-  return created ? (
-    <div className="flex items-center gap-3">
-      My list
-      <Button variant="ghost" onClick={() => setCreated(false)}>
-        Remove
-      </Button>
+  const [available, setAvailable] = useState(false);
+  return available ? (
+    <div role="status">
+      <AssetLabel symbol="ETH" src={eth} />
     </div>
   ) : (
     <NonIdealState
-      variant="compact"
-      title="No lists"
-      action={<Button onClick={() => setCreated(true)}>Create a list</Button>}
-      description="Organize your favorite assets."
+      variant="card"
+      label="Asset registry"
+      title="No assets are registered yet"
+      description="Registered assets will appear here with their symbols, precision and addresses."
+      action={
+        <Button onClick={() => setAvailable(true)}>
+          <RefreshCw size={14} aria-hidden="true" />
+          Refresh registry
+        </Button>
+      }
     />
   );
 }

@@ -1,13 +1,15 @@
 import React from "react";
-import { NonIdealState, Spinner } from "../../../src/index.tsx";
+import { NonIdealState } from "../../../src/index.tsx";
+
 export default function Example() {
   return (
-    <NonIdealState
-      variant="card"
-      label="Permissions"
-      title="Checking access"
-      description="Please wait while we verify your account."
-      action={<Spinner label="Checking access" />}
-    />
+    <div aria-busy="true" className="w-full">
+      <NonIdealState
+        variant="card"
+        label="Asset registry"
+        title="Loading registered assets"
+        description="We are checking the registry for assets you can trade or receive."
+      />
+    </div>
   );
 }

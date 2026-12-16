@@ -23,10 +23,12 @@ export default function Example() {
           setDetails(false);
         }}
       >
-        The service did not confirm the result. Check the activity log before
-        you try again.
+        Transfer status unknown. Check your wallet activity before you try
+        again.
       </Toast>
-      {details && <p>The last update came before the connection closed.</p>}
+      {details && (
+        <p>The last update came before the network confirmed the transfer.</p>
+      )}
     </div>
   );
 }

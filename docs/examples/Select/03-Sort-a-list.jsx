@@ -1,25 +1,37 @@
 import React, { useState } from "react";
 import { Select } from "../../../src/index.tsx";
 
+const accounts = [
+  { address: "0x32…16", points: 810, volume: 6400, deposits: 2800 },
+  { address: "0x94…08", points: 580, volume: 1250, deposits: 3600 },
+  { address: "0x81…64", points: 450, volume: 9200, deposits: 1700 },
+];
+
 export default function Example() {
-  const [order, setOrder] = useState("a");
-  const files = ["Agenda", "Budget", "Notes"];
-  if (order === "z") files.reverse();
+  const [metric, setMetric] = useState("points");
+  const ranked = [...accounts].sort((a, b) => b[metric] - a[metric]);
   return (
     <div className="grid w-full max-w-80 gap-3">
-      <label className="grid gap-2">
-        Sort files
+      <label className="flex flex-wrap items-center gap-2 text-xs">
+        Rank by
         <Select
-          value={order}
-          onChange={(event) => setOrder(event.target.value)}
+          value={metric}
+          onChange={(event) => setMetric(event.target.value)}
         >
-          <option value="a">A to Z</option>
-          <option value="z">Z to A</option>
+          <option value="points">Total points</option>
+          <option value="volume">Swap volume</option>
+          <option value="deposits">LP deposits</option>
         </Select>
       </label>
-      <ol>
-        {files.map((file) => (
-          <li key={file}>{file}</li>
+      <ol className="divide-y divide-sh-tint tabular-nums">
+        {ranked.map((account) => (
+          <li className="flex justify-between py-3" key={account.address}>
+            <span className="text-sh-muted">{account.address}</span>
+            <span>
+              {metric === "points" ? "" : "$"}
+              {account[metric].toLocaleString("en-US")}
+            </span>
+          </li>
         ))}
       </ol>
     </div>

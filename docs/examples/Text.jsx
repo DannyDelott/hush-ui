@@ -3,8 +3,8 @@ import { Text } from "../../src/index.tsx";
 
 export default function Example() {
   return (
-    <Text as="p" className="max-w-xs">
-      A public address lets another person send assets to your account.
+    <Text as="p" className="max-w-sm text-sh-label">
+      The signature is free and creates no transaction.
     </Text>
   );
 }

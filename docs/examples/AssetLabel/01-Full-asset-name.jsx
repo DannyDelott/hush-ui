@@ -1,12 +1,12 @@
 import React from "react";
 import { AssetLabel } from "../../../src/index.tsx";
-import ltc from "cryptocurrency-icons/svg/color/ltc.svg";
+import sol from "cryptocurrency-icons/svg/color/sol.svg";
 
 export default function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <AssetLabel symbol="LTC" src={ltc} size="lg" />
-      <span className="text-[var(--sh-muted)]">Litecoin</span>
+    <div className="grid min-h-12 content-center text-sm">
+      <AssetLabel symbol="SOL" src={sol} size="sm" />
+      <span className="pl-8 text-xs text-sh-muted">Solana</span>
     </div>
   );
 }

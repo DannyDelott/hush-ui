@@ -7,10 +7,10 @@ export default function Example() {
     "0xabcdef1234567890abcdef1234567890abcdef12",
   ];
   return (
-    <ul className="grid gap-3">
+    <ul className="grid gap-3 text-sm">
       {accounts.map((account) => (
         <li key={account}>
-          <Address value={account} copyable={false} />
+          <Address value={account} head={10} tail={6} copyable={false} />
         </li>
       ))}
     </ul>

@@ -2,16 +2,20 @@ import React, { useState } from "react";
 import { Field, Button } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [name, setName] = useState("");
+  const [amount, setAmount] = useState("");
+  const balance = "125";
   return (
     <div className="w-full max-w-80">
       <Field
-        label="Folder name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
+        label="Amount"
+        inputMode="decimal"
+        placeholder="0"
+        hint={balance + " USDC available"}
+        value={amount}
+        onChange={(event) => setAmount(event.target.value)}
         trailing={
-          <Button size="sm" onClick={() => setName("Archive")}>
-            Use Archive
+          <Button variant="ghost" size="sm" onClick={() => setAmount(balance)}>
+            Max
           </Button>
         }
       />

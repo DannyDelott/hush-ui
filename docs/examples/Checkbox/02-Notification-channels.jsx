@@ -4,15 +4,15 @@ import { Checkbox } from "../../../src/index.tsx";
 export default function Example() {
   return (
     <fieldset className="grid">
-      <legend>Send reminders by</legend>
-      <Checkbox name="channel" value="email" defaultChecked>
-        Email
+      <legend>Wallet Notifications</legend>
+      <Checkbox name="notice" value="transfer" defaultChecked>
+        Transfer confirmations
       </Checkbox>
-      <Checkbox name="channel" value="text">
-        Text message
+      <Checkbox name="notice" value="claim">
+        Claim reminders
       </Checkbox>
-      <Checkbox name="channel" value="phone" disabled>
-        Phone call
+      <Checkbox name="notice" value="price" disabled>
+        Price alerts
       </Checkbox>
     </fieldset>
   );

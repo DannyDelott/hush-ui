@@ -7,11 +7,11 @@ export default function Example() {
     <NonIdealState
       icon={<FileWarning strokeWidth={1.5} />}
       role="alert"
-      title="Report unavailable"
-      description="We could not load the report. Try again."
+      title="This view could not be loaded."
+      description="Your wallet and transaction state have not changed. Try loading the current view again."
       action={<Button onClick={() => setFailed(false)}>Try again</Button>}
     />
   ) : (
-    <output>Report loaded</output>
+    <output>View loaded</output>
   );
 }

@@ -6,9 +6,13 @@ export default function Example() {
   return (
     <div className="w-full max-w-80">
       <Field
-        label="Team code"
+        label="Referrer code"
+        autoComplete="one-time-code"
+        spellCheck={false}
+        placeholder="Enter referrer code"
+        className="font-mono text-sm"
         value={code}
-        onChange={(event) => setCode(event.target.value)}
+        onChange={(event) => setCode(event.target.value.toUpperCase())}
         hint="Use three capital letters."
         error={
           /^[A-Z]{3}$/.test(code) ? undefined : "Enter a code such as ABC."

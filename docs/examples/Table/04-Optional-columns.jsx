@@ -1,18 +1,16 @@
 import React, { useState } from "react";
-import { Badge, Table } from "../../../src/index.tsx";
+import { Badge, Checkbox, Table } from "../../../src/index.tsx";
 
 export default function Example() {
   const [showDate, setShowDate] = useState(true);
   return (
     <div className="grid w-full min-w-0 gap-3">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={showDate}
-          onChange={(event) => setShowDate(event.target.checked)}
-        />
+      <Checkbox
+        checked={showDate}
+        onChange={(event) => setShowDate(event.target.checked)}
+      >
         Show date
-      </label>
+      </Checkbox>
       <Table label="Requests">
         <thead>
           <tr>
@@ -23,14 +21,14 @@ export default function Example() {
         </thead>
         <tbody>
           <tr>
-            <th scope="row">#112</th>
+            <th scope="row">Withdraw 25 USDC</th>
             {showDate && <td>June 17</td>}
             <td>
               <Badge tone="warning">Pending</Badge>
             </td>
           </tr>
           <tr>
-            <th scope="row">#111</th>
+            <th scope="row">Deposit 1 ETH</th>
             {showDate && <td>June 16</td>}
             <td>
               <Badge tone="success">Complete</Badge>

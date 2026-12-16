@@ -1,27 +1,21 @@
 import React, { useState } from "react";
-import { AmountInput } from "../../../src/index.tsx";
+import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+import { AssetIcon, AmountInput } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [amount, setAmount] = useState("4.125");
-  const invalid = amount !== "" && !/^\d+(\.\d{0,2})?$/.test(amount);
+  const [amount, setAmount] = useState("4.12");
+
   return (
     <div className="w-full max-w-96">
       <AmountInput
         label="Price"
-        asset="USD"
+        variant="fixed"
+        asset="USDC"
+        icon={<AssetIcon symbol="USDC" src={usdc} size="sm" />}
+        precision={2}
         value={amount}
         onChange={(event) => setAmount(event.target.value)}
-        aria-invalid={invalid}
-        hint={
-          <span
-            role="status"
-            className={invalid ? "text-[var(--sh-error)]" : ""}
-          >
-            {invalid
-              ? "Enter a number with up to two decimal places."
-              : "Price per unit"}
-          </span>
-        }
+        hint="USDC per SOL · 2 decimal places"
       />
     </div>
   );

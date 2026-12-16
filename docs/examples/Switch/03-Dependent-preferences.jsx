@@ -9,7 +9,7 @@ export default function Example() {
         checked={alerts}
         onChange={(event) => setAlerts(event.target.checked)}
       >
-        Alerts
+        Transaction alerts
       </Switch>
       <Switch disabled={!alerts}>Play sound</Switch>
     </div>

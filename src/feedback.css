@@ -25,8 +25,7 @@
     border: 1px solid color-mix(in srgb, var(--sh-indicator) 24%, transparent);
   }
   .sh-alert[data-tone="error"] {
-    --sh-indicator: #fe514e;
-    color: #f5b2af;
+    color: var(--sh-error);
   }
   .sh-alert > div:first-child {
     @apply min-w-0 flex-[1_1_10rem] wrap-anywhere;

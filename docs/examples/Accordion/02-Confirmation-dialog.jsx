@@ -15,15 +15,26 @@ export default function Example() {
               summary="Transfer details"
               meta="10:25 UTC"
             >
-              <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm">
-                <dt>Destination</dt>
-                <dd>Savings</dd>
+              <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm tabular-nums [&>dd]:text-right">
+                <dt>You receive</dt>
+                <dd>124.98 USDC</dd>
                 <dt>Network fee</dt>
                 <dd>0.02 USDC</dd>
               </dl>
             </Disclosure>
-            <Disclosure variant="receipt" summary="Reference">
-              <p className="text-sm">Monthly deposit</p>
+            <Disclosure
+              variant="receipt"
+              summary="Original swap"
+              meta="10:20 UTC"
+            >
+              <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm tabular-nums [&>dd]:text-right">
+                <dt>Sold</dt>
+                <dd>0.05 ETH</dd>
+                <dt>Bought</dt>
+                <dd>125 USDC</dd>
+                <dt>Confirmed</dt>
+                <dd>5 min ago</dd>
+              </dl>
             </Disclosure>
           </Accordion>
         </Dialog.Body>

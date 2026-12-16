@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { AssetPair, Button } from "../../../src/index.tsx";
+import { ArrowLeftRight, ArrowRight } from "lucide-react";
+import { AssetPair, IconButton } from "../../../src/index.tsx";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 
@@ -11,14 +12,19 @@ export default function Example() {
   ];
   const [first, second] = reverse ? assets.reverse() : assets;
   return (
-    <div className="grid justify-items-center gap-3">
-      <AssetPair first={first} second={second} />
-      <output>
-        {first.symbol} / {second.symbol}
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <AssetPair first={first} second={second} size="sm" />
+      <output className="flex items-center gap-2 text-[22px] font-medium">
+        {first.symbol} <ArrowRight size={18} aria-hidden="true" />{" "}
+        {second.symbol}
       </output>
-      <Button variant="secondary" onClick={() => setReverse(!reverse)}>
-        Reverse order
-      </Button>
+      <IconButton
+        aria-label="Reverse order"
+        variant="secondary"
+        onClick={() => setReverse(!reverse)}
+      >
+        <ArrowLeftRight size={16} aria-hidden="true" />
+      </IconButton>
     </div>
   );
 }

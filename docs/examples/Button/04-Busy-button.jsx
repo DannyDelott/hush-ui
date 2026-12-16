@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "../../../src/index.tsx";
 
 export default function Example() {
@@ -10,20 +11,20 @@ export default function Example() {
   }, [busy]);
 
   return (
-    <Button disabled={busy} aria-busy={busy} onClick={() => setBusy(true)}>
-      <svg
-        aria-hidden="true"
-        className={busy ? "motion-safe:animate-spin" : ""}
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <path d="M14 8a6 6 0 1 1-2-4.5L14 5m0-4v4h-4" />
-      </svg>
-      {busy ? "Refreshing…" : "Refresh"}
+    <Button
+      className="min-h-12 w-full max-w-sm"
+      disabled={busy}
+      aria-busy={busy}
+      onClick={() => setBusy(true)}
+    >
+      {busy && (
+        <LoaderCircle
+          aria-hidden="true"
+          className="motion-safe:animate-spin"
+          size={16}
+        />
+      )}
+      {busy ? "Waiting for wallet" : "Try again"}
     </Button>
   );
 }

@@ -1,16 +1,15 @@
 import React from "react";
-import { Skeleton } from "../../src/index.tsx";
+import { Skeleton, Text } from "../../src/index.tsx";
 
 export default function Example() {
   return (
-    <div
-      role="status"
-      aria-label="Loading balance"
-      className="grid w-full max-w-70 gap-3"
-    >
-      <Skeleton className="h-3.5 w-[38%]" />
-      <Skeleton className="h-7 w-[72%]" />
-      <Skeleton className="h-3.5" />
+    <div className="grid min-w-40 gap-0.5 bg-sh-panel px-4 py-3 sm:px-5 sm:py-4">
+      <Text variant="caption" muted>
+        Wallet Balance
+      </Text>
+      <div role="status" aria-label="Loading balance">
+        <Skeleton className="my-1 h-3 w-20 rounded" />
+      </div>
     </div>
   );
 }

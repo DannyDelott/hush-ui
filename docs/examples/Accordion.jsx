@@ -4,11 +4,12 @@ import { Accordion, Disclosure } from "../../src/index.tsx";
 export default function Example() {
   return (
     <Accordion className="max-w-sm">
-      <Disclosure variant="question" summary="What is a network fee?">
-        A network fee pays for the work to process a transfer.
+      <Disclosure variant="question" summary="What is a liquidity position?">
+        A position tracks the assets you supply to a pool and the fees you earn.
       </Disclosure>
-      <Disclosure variant="question" summary="Who pays the fee?">
-        The sender usually pays. A sponsor can cover the fee instead.
+      <Disclosure variant="question" summary="When do I earn fees?">
+        You earn a share of the fees on swaps while the price stays in your
+        range.
       </Disclosure>
     </Accordion>
   );

@@ -1,32 +1,38 @@
 import React, { useState } from "react";
-import { AmountInput, Button, formatUnits } from "../../../src/index.tsx";
+import { Shield } from "lucide-react";
+import {
+  AmountInput,
+  AmountPresets,
+  formatUnits,
+} from "../../../src/index.tsx";
 
 export default function Example() {
   const [amount, setAmount] = useState("");
-  const balance = 125000000n;
+  const available = 125000000n;
   return (
-    <div className="grid w-full max-w-96 gap-3">
+    <div className="w-full max-w-96">
       <AmountInput
-        label="Amount"
+        variant="centered"
+        label="Sell amount"
         asset="USDC"
+        hint={
+          <>
+            <Shield size={12} aria-hidden="true" />
+            125 USDC available
+          </>
+        }
+        groupDigits
+        precision={6}
         value={amount}
         onChange={(event) => setAmount(event.target.value)}
-        hint={formatUnits(balance, 6) + " USDC available"}
-      />
-      <div className="flex flex-wrap justify-end gap-2">
-        {[25, 50, 100].map((percent) => (
-          <Button
-            key={percent}
-            size="sm"
-            variant="secondary"
-            onClick={() =>
-              setAmount(formatUnits((balance * BigInt(percent)) / 100n, 6))
+        presets={
+          <AmountPresets
+            onSelect={(percent) =>
+              setAmount(formatUnits((available * BigInt(percent)) / 100n, 6))
             }
-          >
-            {percent === 100 ? "Max" : percent + "%"}
-          </Button>
-        ))}
-      </div>
+          />
+        }
+      />
     </div>
   );
 }

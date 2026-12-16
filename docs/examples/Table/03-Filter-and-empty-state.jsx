@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Input, Table } from "../../../src/index.tsx";
+import { SearchInput, Table } from "../../../src/index.tsx";
 
 export default function Example() {
   const [query, setQuery] = useState("");
@@ -8,12 +8,11 @@ export default function Example() {
   );
   return (
     <div className="grid w-full min-w-0 gap-3">
-      <Input
-        type="search"
+      <SearchInput
         aria-label="Filter assets"
         placeholder="Filter assets"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onValueChange={setQuery}
       />
       <Table label="Filtered assets">
         <thead>

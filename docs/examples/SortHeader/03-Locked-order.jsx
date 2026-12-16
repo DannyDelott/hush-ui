@@ -1,21 +1,19 @@
 import React, { useState } from "react";
-import { SortHeader, Table } from "../../../src/index.tsx";
+import { Checkbox, SortHeader, Table } from "../../../src/index.tsx";
 
 export default function Example() {
   const [locked, setLocked] = useState(true);
   const [direction, setDirection] = useState("ascending");
-  const ids = ["TX-101", "TX-102", "TX-103"];
+  const ids = ["0x22a1…50ff", "0x48c3…6991", "0xe514…67ab"];
   if (direction === "descending") ids.reverse();
   return (
     <div className="grid w-full min-w-0 gap-3">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={locked}
-          onChange={(event) => setLocked(event.target.checked)}
-        />
+      <Checkbox
+        checked={locked}
+        onChange={(event) => setLocked(event.target.checked)}
+      >
         Lock order
-      </label>
+      </Checkbox>
       <Table label="Transactions">
         <thead>
           <tr>

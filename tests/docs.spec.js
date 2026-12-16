@@ -79,12 +79,14 @@ test("button references list the API and defaults on each page", async ({
       name.replace(/(.)(Button)/, "$1 $2"),
     );
     await expect(page.locator("th")).toHaveText(["Prop", "Type", "Default"]);
-    await expect(page.locator("summary code")).toHaveText(props);
+    await expect(page.locator(".scroll .prop-name > code")).toHaveText(props);
     await expect(
       page.locator("tbody tr").last().locator("td").last().locator("code"),
     ).toHaveText('"button"');
-    await page.locator("summary").first().click();
-    await expect(page.locator("details[open] div")).toBeVisible();
+    const info = page.locator(".scroll").getByRole("button");
+    await expect(info).toHaveCount(props.length);
+    await info.first().click();
+    await expect(page.locator(".scroll").getByRole("tooltip")).toBeVisible();
   }
 });
 test("asset selection uses a searchable dialog and updates the icon", async ({

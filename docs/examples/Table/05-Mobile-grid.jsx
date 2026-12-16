@@ -6,8 +6,8 @@ const columns = ["Account", "Currency", "Received", "Sent"];
 export default function Example() {
   const [direction, setDirection] = useState("ascending");
   const rows = [
-    ["Daily", "USD", "1,250.00", "62.00"],
-    ["Savings", "EUR", "700.00", "25.00"],
+    ["Daily", "USDC", "1,250.00", "62.00"],
+    ["Savings", "ETH", "0.70", "0.25"],
   ];
   if (direction === "descending") rows.reverse();
   return (

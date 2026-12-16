@@ -3,12 +3,11 @@ import { Select } from "../../src/index.tsx";
 
 export default function Example() {
   return (
-    <label className="grid w-full max-w-80 gap-2">
-      Language
-      <Select defaultValue="en">
-        <option value="en">English</option>
-        <option value="fr">French</option>
-        <option value="es">Spanish</option>
+    <label className="flex flex-wrap items-center gap-2 text-xs">
+      Window
+      <Select defaultValue="24h">
+        <option value="24h">Last 24 hours</option>
+        <option value="season">Current season</option>
       </Select>
     </label>
   );

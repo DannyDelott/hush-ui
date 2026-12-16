@@ -30,7 +30,11 @@ test("empty rows and optional columns keep the table structure", async ({
     page.getByRole("table", { name: "Filtered assets" }).getByRole("status"),
   ).toHaveText("No matching assets");
   await filter.fill("sol");
-  await expect(page.getByRole("cell", { name: "Solana" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("table", { name: "Filtered assets" })
+      .getByRole("cell", { name: "Solana" }),
+  ).toBeVisible();
   const requests = page.getByRole("table", { name: "Requests" });
   await page.getByRole("checkbox", { name: "Show date" }).uncheck();
   await expect(requests.getByRole("columnheader")).toHaveText([

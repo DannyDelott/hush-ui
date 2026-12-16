@@ -1,6 +1,15 @@
 import React from "react";
-import { FormattedNumber } from "../../src/index.tsx";
+import { FormattedNumber, Stats } from "../../src/index.tsx";
 
 export default function Example() {
-  return <FormattedNumber value={123456n} decimals={2} prefix="$" />;
+  return (
+    <Stats className="max-w-80">
+      <Stats.Item
+        label="Wallet Balance"
+        info="Public and private"
+        tone="success"
+        value={<FormattedNumber value={867n} decimals={2} prefix="$" />}
+      />
+    </Stats>
+  );
 }

@@ -5,22 +5,22 @@ export default function Example() {
   return (
     <Stats aria-label="Account summary">
       <Stats.Item
-        label="Balance"
+        label="Wallet Balance"
         value="$8.67"
         tone="success"
-        info="The total across all accounts."
+        info="Public and private"
       />
       <Stats.Item
-        label="Invested"
+        label="Position Value"
         value="$0.165426"
-        info="The current value of your investments."
+        info="The value of your liquidity positions at current pool prices."
       />
       <Stats.Item
-        label="Rewards"
+        label="Position Funds"
         value="$0.00027002"
-        info="Rewards available to collect."
+        info="Funds you can collect from your positions."
       />
-      <Stats.Item label="Accounts" value="1" />
+      <Stats.Item label="Active Positions" value="1" />
     </Stats>
   );
 }

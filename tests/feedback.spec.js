@@ -4,9 +4,11 @@ const region = (page, name) => page.getByRole("region", { name, exact: true });
 test("an error becomes a polite result after retry", async ({ page }) => {
   await page.goto("/#Alert");
   const sample = region(page, "Retry an action");
-  await expect(sample.getByRole("alert")).toContainText("Could not save");
+  await expect(sample.getByRole("alert")).toContainText(
+    "Your balances could not be read.",
+  );
   await sample.getByRole("button", { name: "Retry" }).click();
-  await expect(sample.getByRole("status")).toHaveText("Draft saved.");
+  await expect(sample.getByRole("status")).toHaveText("Balances updated.");
   await expect(sample.getByRole("alert")).toHaveCount(0);
 });
 test("the empty result action restores the list", async ({ page }) => {
@@ -21,7 +23,7 @@ test("the spinner names the task and respects reduced motion", async ({
 }) => {
   await page.goto("/#Spinner");
   const spinner = region(page, "Basic example").getByRole("status");
-  await expect(spinner).toHaveText("Loading accounts");
+  await expect(spinner).toHaveText("Retrying");
   await expect(spinner).toHaveCSS("animation-name", "none");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(spinner).not.toHaveCSS("animation-name", "none");
@@ -30,21 +32,21 @@ test("progress reports counts and distinguishes unknown values from zero", async
   page,
 }) => {
   await page.goto("/#Progress");
-  const upload = page.getByRole("progressbar", { name: "Upload" });
-  await page.getByRole("slider", { name: "Upload percentage" }).press("Home");
+  const upload = page.getByRole("progressbar", { name: "Wallet sync" });
+  await page.getByRole("slider", { name: "Sync percentage" }).press("Home");
   await expect(upload).toHaveAttribute("value", "0");
-  const ring = page.getByRole("progressbar", { name: "Storage used" });
+  const ring = page.getByRole("progressbar", { name: "Confirmations" });
   await expect(ring).toHaveAttribute("aria-valuenow", "3");
   await expect(ring).toHaveAttribute("aria-valuemax", "4");
   await expect(
-    page.getByRole("progressbar", { name: "File preparation" }),
+    page.getByRole("progressbar", { name: "Transaction preparation" }),
   ).not.toHaveAttribute("value");
 });
 test("status changes have a visible text label", async ({ page }) => {
   await page.goto("/#StatusDot");
   const sample = region(page, "Live status");
-  await sample.getByRole("button", { name: "Pause" }).click();
-  await expect(sample.getByRole("status")).toHaveText("Paused");
+  await sample.getByRole("button", { name: "Show confirmation" }).click();
+  await expect(sample.getByRole("status")).toHaveText("Confirmed");
 });
 test("retry preserves completed steps and advances the current step", async ({
   page,
@@ -52,10 +54,10 @@ test("retry preserves completed steps and advances the current step", async ({
   await page.goto("/#StepList");
   const sample = region(page, "Retry a step");
   const steps = sample.getByRole("listitem");
-  await expect(steps.first()).toContainText("report.csv");
+  await expect(steps.first()).toContainText("1.25 ETH");
   await expect(steps.nth(1)).toContainText("error");
-  await sample.getByRole("button", { name: "Retry upload" }).click();
-  await expect(steps.first()).toContainText("report.csv");
+  await sample.getByRole("button", { name: "Retry collection" }).click();
+  await expect(steps.first()).toContainText("1.25 ETH");
   await expect(steps.nth(1)).toContainText("complete");
   await expect(steps.last()).toHaveAttribute("aria-current", "step");
 });
@@ -107,8 +109,10 @@ test("the full state names the section and keeps decorative artwork out of the a
 test("the retry action replaces the error state", async ({ page }) => {
   await page.goto("/#NonIdealState/retry-a-request");
   const sample = region(page, "Retry a request");
-  await expect(sample.getByRole("alert")).toContainText("Report unavailable");
+  await expect(sample.getByRole("alert")).toContainText(
+    "This view could not be loaded.",
+  );
   await sample.getByRole("button", { name: "Try again" }).click();
   await expect(sample.getByRole("alert")).toHaveCount(0);
-  await expect(sample.getByRole("status")).toHaveText("Report loaded");
+  await expect(sample.getByRole("status")).toHaveText("View loaded");
 });

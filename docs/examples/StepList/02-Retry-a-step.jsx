@@ -5,9 +5,9 @@ export default function Example() {
   return (
     <StepList
       steps={[
-        { label: "Prepare file", status: "complete", detail: "report.csv" },
+        { label: "Decrease liquidity", status: "complete", detail: "1.25 ETH" },
         {
-          label: "Upload file",
+          label: "Collect tokens",
           status: failed ? "error" : "complete",
           detail: failed ? (
             <Button
@@ -15,13 +15,13 @@ export default function Example() {
               variant="secondary"
               onClick={() => setFailed(false)}
             >
-              Retry upload
+              Retry collection
             </Button>
           ) : (
-            "Uploaded"
+            "Tokens collected"
           ),
         },
-        { label: "Verify file", status: failed ? "upcoming" : "current" },
+        { label: "Close position", status: failed ? "upcoming" : "current" },
       ]}
     />
   );

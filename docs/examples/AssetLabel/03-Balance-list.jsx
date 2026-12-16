@@ -9,11 +9,11 @@ export default function Example() {
     { symbol: "ETH", src: eth, value: 2250000000000000000n, decimals: 18 },
   ];
   return (
-    <ul className="grid w-full max-w-72 gap-3">
+    <ul className="grid w-full max-w-96 divide-y divide-sh-edge text-sm">
       {balances.map((asset) => (
         <li
           key={asset.symbol}
-          className="flex items-center justify-between gap-2"
+          className="flex min-h-12 items-center justify-between gap-2 tabular-nums"
         >
           <AssetLabel symbol={asset.symbol} src={asset.src} size="sm" />
           <FormattedNumber value={asset.value} decimals={asset.decimals} />

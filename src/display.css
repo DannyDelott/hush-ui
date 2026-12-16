@@ -33,11 +33,15 @@
   .sh-token img {
     @apply size-full object-contain;
   }
+  .sh-token[data-size="sm"]:has(> .sh-token) {
+    --diameter: 24px;
+  }
   .sh-token > .sh-token {
-    @apply absolute bottom-0 right-0;
+    @apply absolute -bottom-1 -right-1 box-border;
     --diameter: 14px;
     font-size: 8px;
-    outline: 1px solid var(--sh-panel);
+    border: 2px solid var(--sh-canvas);
+    background: var(--sh-canvas);
   }
   .sh-icon-stack,
   .sh-asset-label,
@@ -94,8 +98,14 @@
   .sh-pair {
     vertical-align: top;
   }
-  .sh-pair > span > .sh-token {
-    border: 2px solid var(--sh-canvas);
+  .sh-pair.sh-icon-stack {
+    --sh-stack-overlap: calc(0.375 * var(--sh-unit));
+  }
+  .sh-pair.sh-icon-stack > span {
+    z-index: auto;
+  }
+  .sh-pair > span > .sh-token[data-size="sm"] {
+    --diameter: 24px;
   }
   .sh-icon-stack[data-variant="inline"]:not(.sh-pair) > span:not(:last-child) {
     outline: 2px solid var(--sh-stack-edge);

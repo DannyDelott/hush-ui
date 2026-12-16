@@ -6,16 +6,16 @@ test("progress persists and success dismisses after five seconds", async ({
   await page.clock.install();
   await page.goto("/#Toast");
   const demo = page.getByRole("region", { name: "Progress and success" });
-  await expect(demo.getByRole("status")).toHaveText("Export in progress");
+  await expect(demo.getByRole("status")).toHaveText("Swapping ETH → USDCx");
   await page.clock.fastForward(6000);
   await demo.getByRole("button", { name: "Simulate completion" }).click();
-  await expect(demo.getByRole("status")).toHaveText("Export complete");
+  await expect(demo.getByRole("status")).toHaveText("Received 2,500 USDCx");
   await page.clock.fastForward(3000);
   await demo.getByRole("button", { name: "Details" }).click();
-  await expect(demo.getByText("File: monthly-report.csv")).toBeVisible();
+  await expect(demo.getByText("Sold 1.25 ETH")).toBeVisible();
   await page.clock.fastForward(2100);
   await expect(demo.getByRole("status")).toHaveCount(0);
-  await demo.getByRole("button", { name: "Start export" }).click();
+  await demo.getByRole("button", { name: "Start swap" }).click();
   await demo.getByRole("button", { name: "Simulate completion" }).click();
   await demo.getByRole("button", { name: "Dismiss" }).click();
   await expect(demo.getByRole("status")).toHaveCount(0);
@@ -27,12 +27,14 @@ test("retry updates the same toast and keeps details separate", async ({
   await page.goto("/#Toast");
   const demo = page.getByRole("region", { name: "Retry after a failure" });
   await demo.getByRole("button", { name: "Simulate failure" }).click();
-  await expect(demo.getByRole("alert")).toHaveText("Could not save the draft.");
+  await expect(demo.getByRole("alert")).toHaveText("Transaction rejected");
   await demo.getByRole("button", { name: "Details" }).click();
-  await expect(demo.getByText(/The connection closed/)).toBeVisible();
+  await expect(demo.getByText(/Your wallet declined/)).toBeVisible();
   await demo.getByRole("button", { name: "Retry" }).click();
   await expect(demo.getByRole("alert")).toHaveCount(0);
-  await expect(demo.getByRole("status")).toHaveText("Saving the draft");
+  await expect(demo.getByRole("status")).toHaveText(
+    "Waiting for wallet approval",
+  );
   await expect(demo.getByRole("button", { name: "Dismiss" })).toHaveCount(1);
 });
 
@@ -46,7 +48,7 @@ test("the stack reveals older messages and supports individual dismissal", async
     "animation-name",
     "none",
   );
-  await expect(demo.getByRole("status")).toHaveText(["Report ready"]);
+  await expect(demo.getByRole("status")).toHaveText(["Received 25 USDCx"]);
   await demo
     .getByRole("button", { name: "Show all 3 notifications" })
     .press("Enter");
@@ -54,15 +56,15 @@ test("the stack reveals older messages and supports individual dismissal", async
   await demo.getByRole("button", { name: "Dismiss" }).first().click();
   await expect(demo.getByRole("status")).toHaveCount(2);
   await demo.getByRole("button", { name: "Collapse notifications" }).click();
-  await expect(demo.getByRole("status")).toHaveText(["Report ready"]);
+  await expect(demo.getByRole("status")).toHaveText(["Received 25 USDCx"]);
   await demo.getByRole("button", { name: "Dismiss" }).click();
   await expect(demo.getByRole("status")).toHaveText([
-    "Review the document before you publish.",
+    "Approve transaction in your wallet",
   ]);
   await demo.getByRole("button", { name: "Dismiss" }).press("Enter");
   await expect(demo.getByRole("status")).toHaveCount(0);
   await demo.getByRole("button", { name: "Restore messages" }).click();
-  await expect(demo.getByRole("status")).toHaveText(["Report ready"]);
+  await expect(demo.getByRole("status")).toHaveText(["Received 25 USDCx"]);
 });
 
 test("narrow screens keep the message and actions reachable", async ({

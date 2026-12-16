@@ -18,13 +18,12 @@ export default function Example() {
       ) : (
         <NonIdealState
           variant="compact"
-          title="No matches"
+          title="No tokens found."
           action={
             <Button size="md" onClick={() => setQuery("")}>
               Clear search
             </Button>
           }
-          description="Try another name."
         />
       )}
     </div>

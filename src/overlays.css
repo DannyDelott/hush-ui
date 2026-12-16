@@ -94,15 +94,12 @@
     @apply rounded-xl overflow-visible;
     border: 1px solid;
     box-shadow: none;
-    max-width: min(280px, calc(100vw - 16px));
+    max-width: min(260px, calc(100vw - 16px));
     border-color: color-mix(in srgb, var(--sh-text) 10%, transparent);
     color: var(--sh-action);
     padding: calc(0.5 * var(--sh-unit)) calc(0.75 * var(--sh-unit));
     font-size: calc(0.875 * var(--sh-unit));
     line-height: 1.5;
-  }
-  .sh-tooltip[data-variant="info"] {
-    max-width: min(260px, calc(100vw - 16px));
   }
   .sh-tooltip-arrow {
     position: absolute;

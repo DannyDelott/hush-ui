@@ -14,7 +14,7 @@ export default function Example() {
             aria-expanded={review}
             onClick={() => setReview(!review)}
           >
-            {review ? "Hide" : "View"}
+            {review ? "Hide" : "Review"}
           </button>
         }
         onDismiss={() => {
@@ -22,9 +22,9 @@ export default function Example() {
           setShow(false);
         }}
       >
-        A reward is ready to claim
+        Ready to claim 25 USDCx
       </Toast>
-      {review && <p>Available reward: 25 points</p>}
+      {review && <p>Swap output: 25 USDCx</p>}
     </div>
   );
 }

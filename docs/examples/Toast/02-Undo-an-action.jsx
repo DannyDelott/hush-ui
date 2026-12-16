@@ -2,18 +2,18 @@ import React, { useState } from "react";
 import { Button, Toast } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [archived, setArchived] = useState(false);
-  return archived ? (
+  const [hidden, setHidden] = useState(false);
+  return hidden ? (
     <Toast
       action={
-        <button type="button" onClick={() => setArchived(false)}>
+        <button type="button" onClick={() => setHidden(false)}>
           Undo
         </button>
       }
     >
-      Note archived
+      Balance hidden
     </Toast>
   ) : (
-    <Button onClick={() => setArchived(true)}>Archive note</Button>
+    <Button onClick={() => setHidden(true)}>Hide balance</Button>
   );
 }

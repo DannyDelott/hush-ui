@@ -1,15 +1,28 @@
 import React, { useState } from "react";
-import { PageHeader, Button } from "../../../src/index.tsx";
+import { Plus } from "lucide-react";
+import { PageHeader, Button, Dialog, Stats } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [count, setCount] = useState(2);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="w-full">
+    <div className="grid w-full min-w-0 gap-5 [&_h1]:text-2xl">
       <PageHeader
-        title="Notes"
-        description={count + " notes"}
-        actions={<Button onClick={() => setCount(count + 1)}>Add note</Button>}
+        title="All Pools"
+        actions={
+          <Button variant="secondary" onClick={() => setOpen(true)}>
+            <Plus size={15} aria-hidden="true" /> Provide liquidity
+          </Button>
+        }
       />
+      <Stats aria-label="All pools summary">
+        <Stats.Item label="TVL" value="$1.22M" />
+        <Stats.Item label="24H Volume" value="$118.31K" />
+        <Stats.Item label="7D Volume" value="$828.60K" />
+        <Stats.Item label="7D Fees" value="$888.58" />
+      </Stats>
+      <Dialog title="Provide liquidity" open={open} onOpenChange={setOpen}>
+        <p>Connect a wallet to select a pool.</p>
+      </Dialog>
     </div>
   );
 }

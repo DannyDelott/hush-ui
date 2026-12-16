@@ -5,7 +5,7 @@ export default function Example() {
   const [stage, setStage] = useState("progress");
   const [details, setDetails] = useState(false);
   if (stage === "idle")
-    return <Button onClick={() => setStage("progress")}>Start export</Button>;
+    return <Button onClick={() => setStage("progress")}>Start swap</Button>;
   const done = stage === "success";
   return (
     <div className="grid w-full justify-items-center gap-4">
@@ -26,9 +26,9 @@ export default function Example() {
           </button>
         }
       >
-        {done ? "Export complete" : "Export in progress"}
+        {done ? "Received 2,500 USDCx" : "Swapping ETH → USDCx"}
       </Toast>
-      {details && <p>File: monthly-report.csv</p>}
+      {details && <p>Sold 1.25 ETH</p>}
       {!done && (
         <Button variant="secondary" onClick={() => setStage("success")}>
           Simulate completion

@@ -5,11 +5,18 @@ export default function Example() {
   return (
     <Disclosure
       variant="receipt"
-      summary="Original transfer"
+      summary="Original swap"
       meta="10:25 UTC"
       className="max-w-sm"
     >
-      <p className="text-sm">125.00 USDC sent to Savings</p>
+      <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm text-sh-muted [&>dd]:text-right [&>dd]:text-sh-action">
+        <dt>Sold</dt>
+        <dd>1.25 ETH</dd>
+        <dt>Bought</dt>
+        <dd>2,500 USDC</dd>
+        <dt>Status</dt>
+        <dd>Confirmed</dd>
+      </dl>
     </Disclosure>
   );
 }

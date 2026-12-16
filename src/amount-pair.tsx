@@ -1,5 +1,5 @@
 import { ArrowUpDown, Plus } from "lucide-react";
-import { TooltipTarget } from "./overlays.js";
+import { Tooltip } from "./overlays.js";
 import {
   Children,
   type ComponentPropsWithoutRef,
@@ -90,8 +90,8 @@ export function AmountBalance({
   return tooltip == null ? (
     target
   ) : (
-    <TooltipTarget key={onClick ? "button" : "span"} target={target}>
-      {tooltip}
-    </TooltipTarget>
+    <Tooltip key={onClick ? "button" : "span"} label={tooltip}>
+      {target}
+    </Tooltip>
   );
 }

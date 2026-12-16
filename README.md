@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.1
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.5.0
 ```
 
 Add these imports to the stylesheet that Tailwind processes.
@@ -21,14 +21,18 @@ Add these imports to the stylesheet that Tailwind processes.
 ```
 
 ```tsx
-import { AmountInput, Theme, formatUnits } from "hush-ui";
+import { AmountInput, AssetButton, Theme, formatUnits } from "hush-ui";
 
 export function Quantity({ balance }: { balance: bigint | null }) {
   return (
     <Theme mode="dark">
       <AmountInput
         label="Amount"
-        asset="TOKEN"
+        asset={
+          <AssetButton disabled showChevron={false} icon={<img src="/usdc.svg" alt="" />}>
+            USDC
+          </AssetButton>
+        }
         hint={formatUnits(balance, 6)}
       />
     </Theme>
@@ -52,7 +56,7 @@ Set `precision` to limit fractional digits. Set `groupDigits` to group thousands
 Use the [color palette](https://dannydelott.github.io/hush-ui/#Colors) to compare 23 roles across both themes.
 Tailwind classes such as `bg-sh-panel`, `text-sh-strong` and `border-sh-edge` follow the nearest theme.
 The equivalent CSS variables are `--sh-panel`, `--sh-strong` and `--sh-edge`.
-The danger button and error alert have low contrast in light mode. Use a primary button and text-sh-error for higher contrast.
+The danger button has low contrast in light mode. Use a primary button and text-sh-error for higher contrast.
 
 [RadioGroup](https://dannydelott.github.io/hush-ui/#RadioGroup/chart-time-range) and [Tabs](https://dannydelott.github.io/hush-ui/#Tabs/underline-tabs) share an animated selection indicator.
 The indicator moves immediately when the operating system requests reduced motion.
@@ -71,6 +75,19 @@ The package includes no font files.
 
 Use [Card](https://dannydelott.github.io/hush-ui/#Card) alone or compose its header, title, description, body, actions and footer.
 [Dialog](https://dannydelott.github.io/hush-ui/#Dialog) includes a title and close button. Add a body and footer for longer forms.
+
+## Tooltip composition
+
+Supply one focusable child and put the explanation in `label`. The child keeps its styles, ref, and event handlers.
+Replace the old `variant="info"` with an icon button that has an accessible name.
+
+```tsx
+import { Button, Tooltip } from "hush-ui";
+
+<Tooltip label="The total before fees.">
+  <Button variant="secondary">Gross amount</Button>
+</Tooltip>
+```
 
 ## Upgrade from 0.3
 
@@ -124,5 +141,5 @@ Apply the change. Run `npm run visual:capture` again, then `npm run visual:compa
 Inspect `visual-report/summary.json` and the numbered PNG files. The comparison exits with 1 for differences and 2 for errors.
 Remove the previous local baseline before you create another one. Git ignores all three directories.
 
-Add the basic example to each new docs page. Add important variants to `tests/catalog.visual.js`.
+Add the basic example to each new docs page. Each variation gets a screenshot automatically. Add custom interactions to `tests/catalog.visual.js`.
 Keep examples deterministic. The tests fix the clock and disable motion. Separate behavior tests cover interactions and transitions.

@@ -1,4 +1,5 @@
 import React from "react";
+import { Plus } from "lucide-react";
 import { IconButton } from "../../../src/index.tsx";
 
 export default function Example() {
@@ -6,17 +7,7 @@ export default function Example() {
     <div className="flex flex-wrap items-center justify-center gap-3">
       {["sm", "md", "lg", "xl"].map((size) => (
         <IconButton key={size} size={size} aria-label={`Add (${size})`}>
-          <svg
-            aria-hidden="true"
-            width="1.5em"
-            height="1.5em"
-            viewBox="0 0 20 20"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          >
-            <path d="M10 3v14M3 10h14" />
-          </svg>
+          <Plus aria-hidden="true" size={16} />
         </IconButton>
       ))}
     </div>

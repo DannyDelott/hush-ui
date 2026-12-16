@@ -16,18 +16,24 @@ test("heading level remains independent of visual size", async ({ page }) => {
     }
   }
   await expect(
-    page.getByRole("heading", { name: "Active sessions", level: 3 }),
+    page.getByRole("heading", { name: "Coming soon", level: 3 }),
   ).toHaveCSS("font-weight", "300");
 });
 
 test("text preserves paragraph and label semantics", async ({ page }) => {
   await page.goto("/#Text");
   const basic = page.getByRole("region", { name: "Basic example" });
-  await expect(basic.getByRole("paragraph")).toContainText("public address");
+  await expect(basic.getByRole("paragraph")).toContainText(
+    "The signature is free and creates no transaction.",
+  );
   const checkbox = page.getByRole("checkbox", {
-    name: "Include archived items",
+    name: "I understand that withdrawals go to this address",
   });
-  await page.getByText("Include archived items", { exact: true }).click();
+  await page
+    .getByText("I understand that withdrawals go to this address", {
+      exact: true,
+    })
+    .click();
   await expect(checkbox).toBeChecked();
 });
 

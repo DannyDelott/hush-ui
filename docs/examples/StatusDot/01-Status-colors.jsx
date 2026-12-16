@@ -3,10 +3,10 @@ import { StatusDot } from "../../../src/index.tsx";
 export default function Example() {
   return (
     <div className="flex flex-wrap justify-center gap-4">
-      <StatusDot label="Idle" />
-      <StatusDot label="Available" tone="success" />
-      <StatusDot label="Delayed" tone="warning" />
-      <StatusDot label="Offline" tone="error" />
+      <StatusDot label="Not submitted" />
+      <StatusDot label="Confirmed" tone="success" />
+      <StatusDot label="Pending" tone="warning" />
+      <StatusDot label="Failed" tone="error" />
     </div>
   );
 }

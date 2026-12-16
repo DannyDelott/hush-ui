@@ -1,22 +1,23 @@
 import React, { useState } from "react";
-import { LockKeyhole } from "lucide-react";
-import { Button, NonIdealState } from "../../../src/index.tsx";
+import { Shield } from "lucide-react";
+import { Address, Button, NonIdealState } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [requested, setRequested] = useState(false);
-  return (
+  const [connected, setConnected] = useState(false);
+  return connected ? (
+    <div className="grid justify-items-center gap-3">
+      <Address value="0x1234567890abcdef1234567890abcdef12345678" />
+      <Button variant="secondary" onClick={() => setConnected(false)}>
+        Disconnect
+      </Button>
+    </div>
+  ) : (
     <NonIdealState
-      icon={<LockKeyhole strokeWidth={1.5} />}
-      title={requested ? "Access requested" : "Access required"}
-      description={
-        requested
-          ? "You will receive a reply by email."
-          : "Ask the owner for permission to view this report."
-      }
+      icon={<Shield strokeWidth={1.5} />}
+      title="Connect to see your positions"
+      description="View your assets, liquidity positions, history, and pending claims."
       action={
-        !requested ? (
-          <Button onClick={() => setRequested(true)}>Request access</Button>
-        ) : null
+        <Button onClick={() => setConnected(true)}>Connect demo wallet</Button>
       }
     />
   );

@@ -1,16 +1,15 @@
 import React, { useState } from "react";
-import { Button, Theme } from "../../src/index.tsx";
+import { Theme, ThemeSwitch } from "../../src/index.tsx";
 
 export default function Example() {
-  const [light, setLight] = useState(false);
+  const [mode, setMode] = useState("dark");
   return (
     <Theme
-      mode={light ? "light" : "dark"}
-      className="rounded-3xl border border-[var(--sh-edge)] p-6"
+      mode={mode}
+      className="flex min-h-11 w-full max-w-xs items-center justify-between gap-3 rounded-3xl border border-sh-edge p-4"
     >
-      <Button onClick={() => setLight(!light)}>
-        Use {light ? "dark" : "light"} theme
-      </Button>
+      <span className="text-sm font-medium">Appearance</span>
+      <ThemeSwitch size="sm" mode={mode} onModeChange={setMode} />
     </Theme>
   );
 }

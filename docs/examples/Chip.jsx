@@ -2,10 +2,23 @@ import React, { useState } from "react";
 import { Chip } from "../../src/index.tsx";
 
 export default function Example() {
-  const [pressed, setPressed] = useState(false);
+  const [chain, setChain] = useState("All");
   return (
-    <Chip pressed={pressed} onPressedChange={setPressed}>
-      Favorites
-    </Chip>
+    <div
+      role="group"
+      aria-label="Filter by chain"
+      className="flex flex-wrap gap-2"
+    >
+      {["All", "Ethereum", "Solana"].map((name) => (
+        <Chip
+          key={name}
+          className="min-h-11"
+          pressed={name === chain}
+          onPressedChange={() => setChain(name)}
+        >
+          {name}
+        </Chip>
+      ))}
+    </div>
   );
 }

@@ -6,7 +6,7 @@ export default function Example() {
     <Address
       value={"0x1234567890abcdef1234567890abcdef12345678"}
       head={10}
-      tail={6}
+      tail={8}
     />
   );
 }

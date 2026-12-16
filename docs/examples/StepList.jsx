@@ -4,9 +4,9 @@ export default function Example() {
   return (
     <StepList
       steps={[
-        { label: "Choose a file", status: "complete" },
-        { label: "Review details", status: "current" },
-        { label: "Publish", status: "upcoming" },
+        { label: "Decrease liquidity", status: "complete" },
+        { label: "Collect tokens", status: "current" },
+        { label: "Close position", status: "upcoming" },
       ]}
     />
   );

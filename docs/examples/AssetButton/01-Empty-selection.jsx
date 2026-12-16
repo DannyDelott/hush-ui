@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AssetButton, Button } from "../../../src/index.tsx";
+import { AssetButton, Dialog } from "../../../src/index.tsx";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 
@@ -12,29 +12,28 @@ export default function Example() {
     <div className="grid justify-items-center gap-3">
       <AssetButton
         icon={symbol ? <img alt="" src={icons[symbol]} /> : null}
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
       >
-        {symbol || "Select asset"}
+        {symbol || "Select token"}
       </AssetButton>
-      {open && (
+      <Dialog title="Select Token" open={open} onOpenChange={setOpen}>
         <div className="flex flex-wrap justify-center gap-2">
           {Object.keys(icons).map((ticker) => (
-            <Button
+            <AssetButton
               key={ticker}
-              size="sm"
-              variant="secondary"
+              showChevron={false}
+              icon={<img alt="" src={icons[ticker]} />}
               onClick={() => {
                 setSymbol(ticker);
                 setOpen(false);
               }}
             >
-              <img alt="" src={icons[ticker]} width="18" height="18" />
               {ticker}
-            </Button>
+            </AssetButton>
           ))}
         </div>
-      )}
+      </Dialog>
     </div>
   );
 }

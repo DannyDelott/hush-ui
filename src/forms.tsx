@@ -200,9 +200,11 @@ type ThemeMode = "light" | "dark";
 
 export function ThemeSwitch({
   mode,
+  size = "md",
   onModeChange,
 }: {
   mode: ThemeMode;
+  size?: "sm" | "md";
   onModeChange: (mode: ThemeMode) => void;
 }) {
   const next = mode === "dark" ? "light" : "dark";
@@ -210,6 +212,7 @@ export function ThemeSwitch({
     <button
       type="button"
       className="sh-theme-switch"
+      data-size={size}
       data-mode={mode}
       aria-label={`Use ${next} theme`}
       onClick={() => onModeChange(next)}

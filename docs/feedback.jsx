@@ -131,7 +131,7 @@ export const feedbackEntries = [
       tone,
     ],
     tip: "Use a label that describes the state without the color.",
-    keywords: "online active inactive label network dot",
+    keywords: "connected wallet transaction confirmed status network dot",
   },
   {
     name: "StepList",

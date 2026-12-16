@@ -44,3 +44,45 @@ test("all color utilities resolve to the approved tokens in both modes", async (
     320,
   );
 });
+
+for (const [index, mode] of ["dark", "light"].entries()) {
+  test(
+    "docs use the " + mode + " palette for navigation and code",
+    async ({ page }) => {
+      await page.addInitScript(
+        (mode) => localStorage.setItem("mode", mode),
+        mode,
+      );
+      await page.goto("/#AmountInput");
+      const rgb = (name) => {
+        const hex = palette[name][index].slice(1);
+        return (
+          "rgb(" +
+          (hex.length === 3 ? hex.replace(/./g, "$&$&") : hex)
+            .match(/../g)
+            .map((pair) => parseInt(pair, 16))
+            .join(", ") +
+          ")"
+        );
+      };
+      const selected = page.locator(".sidebar a[aria-current]");
+      await expect(selected).toHaveCSS("color", rgb("strong"));
+      await expect(selected).toHaveCSS("background-color", rgb("hover"));
+      await expect(page.locator(".search")).toHaveCSS(
+        "background-color",
+        rgb("fill"),
+      );
+      const basic = page.getByRole("region", { name: "Basic example" });
+      await basic.getByRole("button", { name: "Code", exact: true }).click();
+      await expect(basic.locator(".token.keyword").first()).toHaveCSS(
+        "color",
+        rgb("strong"),
+      );
+      await expect(basic.locator(".token.string").first()).toHaveCSS(
+        "color",
+        rgb("warning"),
+      );
+      await expect(basic.locator("pre")).not.toContainText("TokenPicker.jsx");
+    },
+  );
+}

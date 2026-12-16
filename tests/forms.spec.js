@@ -4,7 +4,7 @@ test("field links its label, hint and current error to the input", async ({
   page,
 }) => {
   await page.goto("/#Field");
-  const input = page.getByRole("textbox", { name: "Team code" });
+  const input = page.getByRole("textbox", { name: "Referrer code" });
   await expect(input).toHaveAccessibleDescription(
     "Use three capital letters. Enter a code such as ABC.",
   );
@@ -12,8 +12,8 @@ test("field links its label, hint and current error to the input", async ({
   await input.fill("ABC");
   await expect(input).toHaveAccessibleDescription("Use three capital letters.");
   await expect(input).not.toHaveAttribute("aria-invalid", "true");
-  await page.getByRole("button", { name: "Use Archive" }).click();
-  await expect(page.getByLabel("Folder name")).toHaveValue("Archive");
+  await page.getByRole("button", { name: "Max" }).click();
+  await expect(page.getByLabel("Amount")).toHaveValue("125");
 });
 
 test("clear search restores results and focus", async ({ page }) => {
@@ -22,8 +22,8 @@ test("clear search restores results and focus", async ({ page }) => {
   const input = region.getByRole("searchbox");
   const clear = region.getByRole("button", { name: "Clear search" });
   await expect(clear).toHaveCount(0);
-  await input.fill("ath");
-  await expect(region.getByRole("listitem")).toHaveText(["Athens"]);
+  await input.fill("eth");
+  await expect(region.getByRole("listitem")).toHaveText(["ETHEthereum"]);
   await expect(clear).toHaveCSS("width", "44px");
   await expect(clear).toHaveCSS("height", "44px");
   await input.press("Tab");
@@ -40,11 +40,11 @@ test("select updates the order through a native choice", async ({ page }) => {
   const select = region.getByRole("combobox");
   await expect(select).toHaveCSS("height", "44px");
   await expect(select).toHaveCSS("border-radius", "20px");
-  await select.selectOption("z");
+  await select.selectOption("volume");
   await expect(region.getByRole("listitem")).toHaveText([
-    "Notes",
-    "Budget",
-    "Agenda",
+    "0x81…64$9,200",
+    "0x32…16$6,400",
+    "0x94…08$1,250",
   ]);
 });
 
@@ -60,7 +60,7 @@ test("numeric edits preserve zeros and reject invalid precision without rounding
   await input.fill("");
   await input.pressSequentially("2.0e");
   await expect(input).toHaveValue("2.0");
-  const count = page.getByRole("textbox", { name: "Guest count" });
+  const count = page.getByRole("textbox", { name: "Withdrawal percentage" });
   await count.fill("4.1");
   await expect(count).toHaveValue("3");
 });
@@ -81,7 +81,7 @@ for (const [component, role, initial] of [
       await expect(control).toBeChecked({ checked: !initial });
       await expect(
         page.getByRole(role, {
-          name: component === "Checkbox" ? "Phone call" : "Play sound",
+          name: component === "Checkbox" ? "Price alerts" : "Play sound",
         }),
       ).toBeDisabled();
     },
@@ -90,13 +90,13 @@ for (const [component, role, initial] of [
 
 test("chips support independent keyboard selection", async ({ page }) => {
   await page.goto("/#Chip");
-  const photos = page.getByRole("button", { name: "Photos" });
-  const videos = page.getByRole("button", { name: "Videos" });
-  await videos.press("Space");
-  await expect(videos).toHaveAttribute("aria-pressed", "true");
-  await expect(photos).toHaveAttribute("aria-pressed", "true");
-  await photos.press("Enter");
-  await expect(photos).toHaveAttribute("aria-pressed", "false");
+  const eth = page.getByRole("button", { name: "ETH", exact: true });
+  const sol = page.getByRole("button", { name: "SOL", exact: true });
+  await sol.press("Space");
+  await expect(sol).toHaveAttribute("aria-pressed", "true");
+  await expect(eth).toHaveAttribute("aria-pressed", "true");
+  await eth.press("Enter");
+  await expect(eth).toHaveAttribute("aria-pressed", "false");
 });
 
 test("theme switch toggles the preview with one focusable button", async ({
@@ -134,18 +134,38 @@ test("form controls respect reduced motion", async ({ page }) => {
     ["SearchInput", ".sh-search", null, "0.15s"],
   ]) {
     await page.goto("/#" + name);
-    const control = page
+    const controls = page
       .getByRole("main")
       .getByRole("region", { name: "Basic example" })
       .locator(selector);
-    const duration = () =>
-      control.evaluate(
-        (node, pseudo) => getComputedStyle(node, pseudo).transitionDuration,
-        pseudo,
-      );
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    expect(await duration()).toBe(delay);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(await duration()).toBe("0s");
+    expect(await controls.count()).toBeGreaterThan(0);
+    for (const control of await controls.all()) {
+      const duration = () =>
+        control.evaluate(
+          (node, pseudo) => getComputedStyle(node, pseudo).transitionDuration,
+          pseudo,
+        );
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      expect(await duration()).toBe(delay);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect(await duration()).toBe("0s");
+    }
   }
+});
+
+test("the compact theme control moves its thumb in the Appearance row", async ({
+  page,
+}) => {
+  await page.goto("/#ThemeSwitch/appearance-preference");
+  const toggle = page
+    .getByRole("region", { name: "Appearance preference" })
+    .locator(".stage")
+    .getByRole("button");
+  await expect(toggle).toHaveCSS("width", "64px");
+  await expect(toggle).toHaveCSS("height", "32px");
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName("Use light theme");
+  expect(
+    await toggle.evaluate((el) => getComputedStyle(el, "::before").transform),
+  ).toBe("matrix(1, 0, 0, 1, 28, 0)");
 });

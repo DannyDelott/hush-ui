@@ -5,12 +5,12 @@ export default function Example() {
     <StepList
       steps={[
         {
-          label: "Request received",
+          label: "Collect tokens",
           status: "complete",
           detail: <time dateTime="09:10">09:10</time>,
         },
         {
-          label: "Report ready",
+          label: "Close position",
           status: "complete",
           detail: <time dateTime="09:12">09:12</time>,
         },

@@ -3,7 +3,9 @@ import { Toast, Button } from "../../src/index.tsx";
 export default function Example() {
   const [show, setShow] = useState(true);
   return show ? (
-    <Toast onDismiss={() => setShow(false)}>Preferences saved</Toast>
+    <Toast tone="success" onDismiss={() => setShow(false)}>
+      Received 25 USDCx
+    </Toast>
   ) : (
     <Button onClick={() => setShow(true)}>Show message</Button>
   );

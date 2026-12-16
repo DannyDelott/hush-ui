@@ -3,12 +3,12 @@ import { Table } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
-    <Table label="Monthly activity" compact>
+    <Table label="USDC activity" compact>
       <thead>
         <tr>
           <th scope="col">Month</th>
-          <th scope="col">Received</th>
-          <th scope="col">Sent</th>
+          <th scope="col">Received (USDC)</th>
+          <th scope="col">Sent (USDC)</th>
         </tr>
       </thead>
       <tbody>

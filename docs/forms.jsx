@@ -102,6 +102,12 @@ export const formEntries = [
     description: "Switch between light and dark themes with a single button.",
     props: [
       [
+        "size",
+        '"sm" | "md"',
+        '"md"',
+        "Use sm for compact menu rows and md for the header.",
+      ],
+      [
         "mode",
         '"light" | "dark"',
         "Required",

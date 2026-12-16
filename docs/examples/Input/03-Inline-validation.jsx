@@ -2,31 +2,27 @@ import React, { useId, useState } from "react";
 import { Input } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [code, setCode] = useState("128");
-  const hint = useId();
-  const invalid = !/^[0-9]{6}$/.test(code);
+  const [address, setAddress] = useState("0x1234");
+  const error = useId();
+  const invalid = !/^0x[0-9a-f]{40}$/i.test(address);
   return (
-    <div className="grid w-full max-w-80 gap-2">
-      <label className="grid gap-2">
-        Verification code
-        <Input
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          value={code}
-          aria-invalid={invalid}
-          aria-describedby={hint}
-          onChange={(event) => setCode(event.target.value)}
-        />
-      </label>
-      <span
-        role="status"
-        id={hint}
-        className={
-          invalid ? "text-[var(--sh-error)]" : "text-[var(--sh-success)]"
-        }
-      >
-        {invalid ? "Enter six digits." : "All six digits entered."}
-      </span>
-    </div>
+    <label className="grid w-full max-w-96 gap-1.5 text-xs text-sh-action">
+      Recipient address
+      <Input
+        className="min-h-12 font-mono text-sm"
+        autoComplete="off"
+        spellCheck={false}
+        value={address}
+        aria-invalid={invalid}
+        aria-describedby={invalid ? error : undefined}
+        onChange={(event) => setAddress(event.target.value.trim())}
+      />
+      <span className="text-sh-muted">Use an Ethereum address.</span>
+      {invalid && (
+        <span role="alert" id={error} className="text-sh-error">
+          Enter 0x followed by 40 hexadecimal digits.
+        </span>
+      )}
+    </label>
   );
 }

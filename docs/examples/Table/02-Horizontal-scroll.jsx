@@ -17,18 +17,18 @@ export default function Example() {
       </thead>
       <tbody>
         <tr>
-          <th scope="row">TR-1042</th>
+          <th scope="row">0x81ab…e164</th>
           <td>June 12</td>
-          <td>Daily</td>
-          <td>Savings</td>
+          <td>Ethereum</td>
+          <td>Solana</td>
           <td>25 USDC</td>
           <td>Complete</td>
         </tr>
         <tr>
-          <th scope="row">TR-1043</th>
+          <th scope="row">0x72fa…ad11</th>
           <td>June 13</td>
-          <td>Savings</td>
-          <td>Daily</td>
+          <td>Solana</td>
+          <td>Ethereum</td>
           <td>10 USDC</td>
           <td>Pending</td>
         </tr>

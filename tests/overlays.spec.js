@@ -49,14 +49,17 @@ test("menu wraps with arrow keys and returns focus after selection", async ({
   page,
 }) => {
   await page.goto("/#Dropdown");
-  const trigger = page.getByRole("button", { name: "Actions", exact: true });
+  const trigger = page
+    .getByRole("region", { name: "Basic example" })
+    .locator(".stage")
+    .getByRole("button");
   await trigger.press("ArrowUp");
-  await expect(page.getByRole("menuitem", { name: "Reset" })).toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "BTC/USDCx" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("menuitem", { name: "Add one" })).toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "SOL/USDCx" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(trigger).toBeFocused();
-  await expect(page.getByText("Count: 2", { exact: true })).toBeVisible();
+  await expect(trigger).toContainText("SOL/USDCx");
   await trigger.click();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
@@ -80,10 +83,10 @@ test("a toast can be dismissed and errors have the alert role", async ({
 }) => {
   await page.goto("/#Toast");
   const basic = page.getByRole("region", { name: "Basic example" });
-  await expect(basic.getByRole("status")).toHaveText("Preferences saved");
+  await expect(basic.getByRole("status")).toHaveText("Received 25 USDCx");
   await basic.getByRole("button", { name: "Dismiss" }).click();
   await expect(basic.getByRole("status")).toHaveCount(0);
-  await expect(page.getByRole("alert")).toHaveText("Upload failed");
+  await expect(page.getByRole("alert")).toHaveText("Transaction rejected");
 });
 
 test("dialog footer actions cancel or confirm the change", async ({ page }) => {
@@ -136,7 +139,10 @@ test("the menu opens with motion only when requested by the system", async ({
   page,
 }) => {
   await page.goto("/#Dropdown");
-  const button = page.getByRole("button", { name: "Actions", exact: true });
+  const button = page
+    .getByRole("region", { name: "Basic example" })
+    .locator(".stage")
+    .getByRole("button");
   const menu = page.getByRole("menu");
   await button.click();
   await expect(menu).toBeVisible();
@@ -183,3 +189,21 @@ for (const [button, title] of [
     },
   );
 }
+
+test("a tooltip keeps its child's action, focus and accessible description", async ({
+  page,
+}) => {
+  await page.goto("/#Tooltip/button-action");
+  const sample = page
+    .getByRole("region", { name: "Button action" })
+    .locator(".stage");
+  const trigger = sample.getByRole("button", { name: "Reverse direction" });
+  await expect(sample.getByRole("button")).toHaveCount(1);
+  await expect(trigger).toHaveAccessibleDescription("Reverse the pair");
+  await expect(sample.locator("span").first()).toHaveText("ETH");
+  await trigger.press("Enter");
+  await expect(sample.locator("span").first()).toHaveText("USDC");
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(sample.getByRole("tooltip")).toBeHidden();
+});

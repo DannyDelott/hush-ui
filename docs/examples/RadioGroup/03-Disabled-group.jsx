@@ -1,27 +1,25 @@
 import React, { useState } from "react";
-import { RadioGroup } from "../../../src/index.tsx";
+import { Checkbox, RadioGroup } from "../../../src/index.tsx";
 
 export default function Example() {
   const [locked, setLocked] = useState(true);
-  const [interval, setIntervalValue] = useState("daily");
+  const [view, setView] = useState("chart");
   return (
     <div className="grid justify-items-center gap-3">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={locked}
-          onChange={(event) => setLocked(event.target.checked)}
-        />
-        Lock schedule
-      </label>
+      <Checkbox
+        checked={locked}
+        onChange={(event) => setLocked(event.target.checked)}
+      >
+        Lock view
+      </Checkbox>
       <RadioGroup
-        label="Schedule"
+        label="Assets view"
         disabled={locked}
-        value={interval}
-        onChange={setIntervalValue}
+        value={view}
+        onChange={setView}
         options={[
-          { value: "daily", label: "Daily" },
-          { value: "weekly", label: "Weekly" },
+          { value: "chart", label: "Chart" },
+          { value: "list", label: "List" },
         ]}
       />
     </div>

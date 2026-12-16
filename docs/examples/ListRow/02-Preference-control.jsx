@@ -1,23 +1,16 @@
 import React, { useState } from "react";
-import { ListRow, Switch } from "../../../src/index.tsx";
+import { ListRow, Theme, ThemeSwitch } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [enabled, setEnabled] = useState(false);
+  const [mode, setMode] = useState("dark");
   return (
-    <div className="w-full max-w-80">
+    <Theme className="w-full max-w-80 rounded-2xl px-5" mode={mode}>
       <ListRow
-        description={enabled ? "Every Monday" : "Off"}
-        trailing={
-          <Switch
-            checked={enabled}
-            onChange={(event) => setEnabled(event.target.checked)}
-          >
-            <span className="sr-only">Weekly digest</span>
-          </Switch>
-        }
+        description={mode === "dark" ? "Dark" : "Light"}
+        trailing={<ThemeSwitch mode={mode} onModeChange={setMode} />}
       >
-        Weekly digest
+        Appearance
       </ListRow>
-    </div>
+    </Theme>
   );
 }

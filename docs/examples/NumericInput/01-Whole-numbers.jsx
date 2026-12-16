@@ -5,7 +5,7 @@ export default function Example() {
   const [value, setValue] = useState("3");
   return (
     <label className="grid w-full max-w-80 gap-2">
-      Guest count
+      Withdrawal percentage
       <NumericInput precision={0} value={value} onValueChange={setValue} />
     </label>
   );

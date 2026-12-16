@@ -4,30 +4,34 @@ import { SortHeader, Table } from "../../../src/index.tsx";
 export default function Example() {
   const [direction, setDirection] = useState("descending");
   const rows = [
-    ["Daily", 2],
-    ["Reserve", 14],
-    ["Savings", 7],
+    ["ETH / USDCx", 91210],
+    ["SOL / USDCx", 27102],
+    ["BTC / USDCx", 8200],
   ];
   rows.sort((a, b) => (direction === "ascending" ? a[1] - b[1] : b[1] - a[1]));
   return (
-    <Table label="Activity by account">
+    <Table label="Daily market volume">
       <thead>
         <tr>
-          <th scope="col">Account</th>
+          <th scope="col">Market</th>
           <SortHeader
             className="justify-end"
             direction={direction}
             onSort={setDirection}
           >
-            Transfers
+            24H Volume
           </SortHeader>
         </tr>
       </thead>
       <tbody>
-        {rows.map(([name, count]) => (
+        {rows.map(([name, volume]) => (
           <tr key={name}>
-            <th scope="row">{name}</th>
-            <td className="text-end">{count}</td>
+            <th scope="row" className="h-14 text-sm whitespace-nowrap">
+              {name}
+            </th>
+            <td className="text-end text-sm tabular-nums">
+              ${volume.toLocaleString("en-US")}
+            </td>
           </tr>
         ))}
       </tbody>

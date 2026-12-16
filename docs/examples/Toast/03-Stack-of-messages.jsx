@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Button, Toast } from "../../../src/index.tsx";
 
 const messages = [
-  { text: "Export in progress", tone: "progress" },
-  { text: "Review the document before you publish.", tone: "warning" },
-  { text: "Report ready", tone: "success" },
+  { text: "Swapping ETH → USDCx", tone: "progress" },
+  { text: "Approve transaction in your wallet", tone: "warning" },
+  { text: "Received 25 USDCx", tone: "success" },
 ];
 
 export default function Example() {

@@ -1,9 +1,8 @@
 import { X } from "lucide-react";
 import {
   cloneElement,
-  type HTMLAttributes,
   type ReactElement,
-  type RefAttributes,
+  type HTMLAttributes,
   useEffect,
   useId,
   useRef,
@@ -97,17 +96,18 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
   const panel = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
-    const button = trigger.current!,
-      box = panel.current!;
-    if (kind !== "tooltip" && button instanceof HTMLButtonElement)
-      button.popoverTargetElement = box;
+    const box = panel.current!;
+    if (kind !== "tooltip" && trigger.current instanceof HTMLButtonElement)
+      trigger.current.popoverTargetElement = box;
     function place() {
+      const button = trigger.current;
+      if (!button) return;
       if (kind !== "tooltip")
         box.toggleAttribute("data-scroll", box.scrollHeight > box.clientHeight);
       const rect = button.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = box;
       const tip = kind === "tooltip";
-      const margin = tip ? 0 : 16;
+      const margin = tip ? 8 : 16;
       const gap = tip ? 9 : 8;
       const center = rect.left + rect.width / 2;
       const x = tip ? Math.round(center - width / 2) : rect.left;
@@ -127,11 +127,7 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
           margin,
           Math.min(tip ? Math.round(y) : y, innerHeight - height - margin),
         ) + "px";
-      if (tip)
-        box.style.setProperty(
-          "--sh-arrow-x",
-          (x === left ? width / 2 : center - left) + "px",
-        );
+      if (tip) box.style.setProperty("--sh-arrow-x", center - left + "px");
     }
     const observer = new ResizeObserver(place);
     function stop() {
@@ -151,7 +147,7 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
       }
       place();
       observer.observe(box);
-      observer.observe(button);
+      if (trigger.current) observer.observe(trigger.current);
       window.addEventListener("resize", place);
       window.addEventListener("scroll", place, true);
     }
@@ -167,53 +163,16 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
 }
 
 export function Tooltip({
-  variant = "button",
   label,
   children,
 }: {
-  variant?: "button" | "info";
-  label: string;
-  children: ReactNode;
+  label: ReactNode;
+  children: ReactElement<HTMLAttributes<HTMLElement>>;
 }) {
-  const target =
-    variant === "info" ? (
-      <button type="button" className="sh-info" aria-label={label}>
-        <svg
-          width="11"
-          height="11"
-          viewBox="0 0 24 24"
-          strokeWidth="2"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 12v4 M12 8h.01" />
-        </svg>
-      </button>
-    ) : (
-      <Button variant="secondary">{children}</Button>
-    );
-  return (
-    <TooltipTarget target={target} variant={variant}>
-      {variant === "info" ? children : label}
-    </TooltipTarget>
-  );
-}
-
-export function TooltipTarget({
-  target,
-  variant = "info",
-  children,
-}: {
-  target: ReactElement<
-    HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement>
-  >;
-  variant?: "button" | "info";
-  children: ReactNode;
-}) {
-  const { id, trigger, panel } = useFloatingPanel<HTMLElement>("tooltip");
+  const { id, trigger, panel, expanded } =
+    useFloatingPanel<HTMLElement>("tooltip");
+  const props = children.props;
+  const dismissOnTap = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   function show() {
     clearTimeout(timer.current);
@@ -242,23 +201,63 @@ export function TooltipTarget({
       clearTimeout(timer.current);
     };
   }, [panel]);
-  const events = {
-    ref: trigger,
-    "aria-describedby": [target.props["aria-describedby"], id]
+  useEffect(() => {
+    if (!expanded) return;
+    function outside(event: PointerEvent) {
+      const target = event.target as Node;
+      if (trigger.current?.contains(target) || panel.current?.contains(target))
+        return;
+      clearTimeout(timer.current);
+      panel.current?.hidePopover();
+    }
+    document.addEventListener("pointerdown", outside, true);
+    return () => document.removeEventListener("pointerdown", outside, true);
+  }, [expanded, panel, trigger]);
+  const events: HTMLAttributes<HTMLElement> = {
+    "aria-describedby": [props["aria-describedby"], id]
       .filter(Boolean)
       .join(" "),
-    onPointerEnter: hover,
-    onPointerLeave: hide,
-    onFocus: show,
-    onBlur: hide,
-    onClick: target.props.onClick ?? show,
+    onPointerEnter(event) {
+      props.onPointerEnter?.(event);
+      trigger.current = event.currentTarget;
+      if (event.pointerType !== "touch" && !event.defaultPrevented) hover();
+    },
+    onPointerLeave(event) {
+      props.onPointerLeave?.(event);
+      if (event.pointerType !== "touch") hide();
+    },
+    onFocus(event) {
+      props.onFocus?.(event);
+      trigger.current = event.currentTarget;
+      if (!event.defaultPrevented) show();
+    },
+    onBlur(event) {
+      props.onBlur?.(event);
+      hide();
+    },
+    onPointerDown(event) {
+      props.onPointerDown?.(event);
+      dismissOnTap.current =
+        event.pointerType === "touch" &&
+        !!panel.current?.matches(":popover-open");
+    },
+    onClick(event) {
+      const dismiss = event.detail && dismissOnTap.current;
+      dismissOnTap.current = false;
+      trigger.current = event.currentTarget;
+      props.onClick?.(event);
+      if (event.defaultPrevented) return;
+      if (dismiss) {
+        clearTimeout(timer.current);
+        panel.current?.hidePopover();
+      } else show();
+    },
   };
   return (
     <>
-      {cloneElement(target, events)}
+      {cloneElement(children, events)}
       <div
         className="sh-floating sh-tooltip"
-        data-variant={variant}
         id={id}
         role="tooltip"
         ref={panel}
@@ -266,7 +265,7 @@ export function TooltipTarget({
         onPointerEnter={show}
         onPointerLeave={hide}
       >
-        {children}
+        {label}
         <svg
           className="sh-tooltip-arrow"
           width="10"

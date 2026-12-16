@@ -6,10 +6,10 @@ test("stats pair exact values with labels and provide keyboard help", async ({
   await page.goto("/#Stats");
   const summary = page.locator('dl[aria-label="Account summary"]');
   await expect(summary.locator("dt > span")).toHaveText([
-    "Balance",
-    "Invested",
-    "Rewards",
-    "Accounts",
+    "Wallet Balance",
+    "Position Value",
+    "Position Funds",
+    "Active Positions",
   ]);
   await expect(summary.locator("dd")).toHaveText([
     "$8.67",
@@ -17,10 +17,12 @@ test("stats pair exact values with labels and provide keyboard help", async ({
     "$0.00027002",
     "1",
   ]);
-  const help = summary.getByRole("button", { name: "Balance information" });
+  const help = summary.getByRole("button", {
+    name: "Wallet Balance information",
+  });
   await help.focus();
   const tip = summary.getByRole("tooltip");
-  await expect(tip).toHaveText("The total across all accounts.");
+  await expect(tip).toHaveText("Public and private");
   await help.press("Escape");
   await expect(tip).toBeHidden();
   await expect(help).toBeFocused();
@@ -65,7 +67,7 @@ test("asset and compact statistics preserve units and wrap within the available 
   await expect(assets.locator("dd").last()).toContainText(
     "$135,178.21 · 34.55%",
   );
-  await expect(metrics.locator("dd").first()).toContainText("USDC per SOL");
+  await expect(metrics.locator("dd").first()).toContainText("USDCx per SOL");
   await expect(metrics.locator("dd").last()).toHaveText("1m ago");
   for (const width of [1280, 320]) {
     await page.setViewportSize({ width, height: 900 });

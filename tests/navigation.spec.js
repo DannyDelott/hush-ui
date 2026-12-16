@@ -32,12 +32,12 @@ test("tab changes keep field drafts and preserve a single visible panel", async 
 }) => {
   await page.goto("/#Tabs/preserve-drafts");
   const section = page.getByRole("region", { name: "Preserve drafts" });
-  await section.getByLabel("Personal note").fill("Keep this");
-  await section.getByRole("tab", { name: "Team" }).click();
+  await section.getByLabel("New Position amount").fill("1.25");
+  await section.getByRole("tab", { name: "Increase" }).click();
   await expect(section.getByRole("tabpanel")).toHaveCount(1);
-  await expect(section.getByLabel("Team note")).toHaveValue("");
-  await section.getByRole("tab", { name: "Personal" }).click();
-  await expect(section.getByLabel("Personal note")).toHaveValue("Keep this");
+  await expect(section.getByLabel("Increase amount")).toHaveValue("");
+  await section.getByRole("tab", { name: "New Position" }).click();
+  await expect(section.getByLabel("New Position amount")).toHaveValue("1.25");
 });
 
 test("disclosures open by keyboard and a named group keeps one open", async ({

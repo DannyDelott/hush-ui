@@ -38,13 +38,13 @@ export default function Example() {
           </button>
         }
       >
-        {failed ? "Could not save the draft." : "Saving the draft"}
+        {failed ? "Transaction rejected" : "Waiting for wallet approval"}
       </Toast>
       {details && (
         <p>
           {failed
-            ? "The connection closed before the upload finished."
-            : "The app will keep the local draft until the upload finishes."}
+            ? "Your wallet declined the request. No funds moved."
+            : "Approve the transfer of 25 USDCx in your wallet."}
         </p>
       )}
     </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Info,
   ArrowUpRight,
   Search,
   Menu,
@@ -25,6 +26,8 @@ import "@fontsource-variable/inter";
 import {
   Theme,
   ThemeSwitch,
+  PageHeader,
+  Tooltip,
   NonIdealState,
   Stats,
   Button,
@@ -145,7 +148,7 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.4.1"
+        text="npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.5.0"
       />
       <h2>Set the theme</h2>
       <p>
@@ -263,14 +266,19 @@ function Reference({ entry, utility = false, part = false }) {
                 <tr key={name}>
                   <td>
                     {description ? (
-                      <details>
-                        <summary>
-                          <code>{name}</code>
-                          {value === "Required" && <small>Required</small>}
-                          <span aria-hidden="true">ⓘ</span>
-                        </summary>
-                        <div>{description}</div>
-                      </details>
+                      <div className="prop-name">
+                        <code>{name}</code>
+                        {value === "Required" && <small>Required</small>}
+                        <Tooltip label={description}>
+                          <button
+                            type="button"
+                            className="sh-info"
+                            aria-label={"About " + name}
+                          >
+                            <Info size={11} aria-hidden="true" />
+                          </button>
+                        </Tooltip>
+                      </div>
                     ) : (
                       <code>{name}</code>
                     )}
@@ -431,6 +439,8 @@ function Sample({ name }) {
       return (
         <Input readOnly placeholder="Search assets" className="max-w-[190px]" />
       );
+    case "PageHeader":
+      return <PageHeader title="Assets" />;
     case "AmountInput":
       return (
         <div className="w-[244px] shrink-0 scale-[.84]">
@@ -439,10 +449,7 @@ function Sample({ name }) {
             readOnly
             defaultValue="2.50"
             asset={
-              <span className="flex items-center gap-1.5">
-                <img src={eth} alt="" width={26} height={26} />
-                ETH
-              </span>
+              <AssetButton icon={<img src={eth} alt="" />}>ETH</AssetButton>
             }
             hint="$5,000.00"
           />
@@ -615,7 +622,14 @@ function App() {
     const close = () => toggle(false);
     mobile.addEventListener("change", close);
     const scroll = () => {
-      const target = document.getElementById(location.hash.slice(1));
+      const target = document.getElementById(
+        location.hash
+          .slice(1)
+          .replace(
+            /^Checkbox\/select-all-folders$/,
+            "Checkbox/select-all-assets",
+          ),
+      );
       if (target) target.scrollIntoView();
       else window.scrollTo(0, 0);
     };
@@ -661,7 +675,6 @@ function App() {
           : page === "Colors"
             ? "Colors"
             : "Components") + " · Hush UI";
-    document.documentElement.dataset.mode = mode;
     try {
       localStorage.setItem("mode", mode);
     } catch {
@@ -710,7 +723,7 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.4.1</small>
+        <small className="version">v0.5.0</small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />

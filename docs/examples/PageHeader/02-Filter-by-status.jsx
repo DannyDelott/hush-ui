@@ -6,8 +6,8 @@ export default function Example() {
   return (
     <div className="w-full">
       <PageHeader
-        title="Projects"
-        description={active ? "Active projects" : "All projects"}
+        title="Liquidity Positions"
+        description={active ? "Active positions" : "All positions"}
         actions={
           <Chip pressed={active} onPressedChange={setActive}>
             Active only

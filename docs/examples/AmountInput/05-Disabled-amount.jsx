@@ -1,26 +1,25 @@
 import React, { useState } from "react";
-import { AmountInput } from "../../../src/index.tsx";
+import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+import { AssetIcon, AmountInput, Chip } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [enabled, setEnabled] = useState(false);
-  const [limit, setLimit] = useState("250");
+  const [fullRange, setFullRange] = useState(true);
+  const [price, setPrice] = useState("250");
   return (
     <div className="grid w-full max-w-96 gap-3">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(event) => setEnabled(event.target.checked)}
-        />
-        Set a custom limit
-      </label>
+      <Chip className="h-11" pressed={fullRange} onPressedChange={setFullRange}>
+        Full Range
+      </Chip>
       <AmountInput
-        label="Daily limit"
-        asset="USD"
-        disabled={!enabled}
-        value={enabled ? limit : "250"}
-        onChange={(event) => setLimit(event.target.value)}
-        hint={enabled ? "Custom limit" : "Default limit"}
+        label="Min Price"
+        variant="fixed"
+        asset="USDC"
+        icon={<AssetIcon symbol="USDC" src={usdc} size="sm" />}
+        precision={2}
+        disabled={fullRange}
+        value={fullRange ? "0" : price}
+        onChange={(event) => setPrice(event.target.value)}
+        hint="USDC per SOL"
       />
     </div>
   );

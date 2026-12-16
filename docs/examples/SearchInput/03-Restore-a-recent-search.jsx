@@ -6,15 +6,21 @@ export default function Example() {
   return (
     <div className="grid w-full max-w-80 gap-3">
       <SearchInput
-        aria-label="Search notes"
+        aria-label="Search markets"
+        placeholder="Search Markets"
         value={query}
         onValueChange={setQuery}
-        clearLabel="Clear note search"
+        clearLabel="Clear market search"
       />
       <span>Recent searches</span>
       <div className="flex flex-wrap gap-2">
-        {["Invoices", "Travel"].map((term) => (
-          <Button key={term} variant="secondary" onClick={() => setQuery(term)}>
+        {["ETH / USDCx", "SOL / USDCx"].map((term) => (
+          <Button
+            key={term}
+            size="sm"
+            variant="secondary"
+            onClick={() => setQuery(term)}
+          >
             {term}
           </Button>
         ))}

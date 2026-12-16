@@ -6,6 +6,7 @@ import {
   Button,
   IconButton,
   Badge,
+  AssetButton,
   Input,
   AmountInput,
   RadioGroup,
@@ -14,6 +15,7 @@ import {
   shortenAddress,
 } from "./src/index.tsx";
 import "./app.css";
+import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 
 function Gallery({ mode }) {
   const [unit, setUnit] = useState("Units");
@@ -44,7 +46,15 @@ function Gallery({ mode }) {
               label="Quantity"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              asset="TOKEN"
+              asset={
+                <AssetButton
+                  icon={<img src={usdc} alt="" />}
+                  showChevron={false}
+                  disabled
+                >
+                  USDC
+                </AssetButton>
+              }
               hint={
                 unit === "Units"
                   ? formatUnits(125000000n, 6) + " available"

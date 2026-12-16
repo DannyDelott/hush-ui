@@ -113,7 +113,7 @@ export function Pagination({
       "Use a whole page number from 1 through the total page count.",
     );
   }
-  if (pageCount === 1) return null;
+  if (pageCount === 1 || (page === 1 && hasNext === false)) return null;
 
   function action(label: string, target: number, Icon: LucideIcon) {
     return (

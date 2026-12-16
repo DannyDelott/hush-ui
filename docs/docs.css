@@ -1,14 +1,7 @@
 .docs {
   --sh-font: "Inter Variable", Arial, sans-serif;
-  --line: var(--sh-tint);
-  --accent: #b6f77b;
-  --soft: #171715;
   --bar: 68px;
   min-height: 100vh;
-}
-.docs[data-mode="light"] {
-  --accent: #30620a;
-  --soft: #f7f8f6;
 }
 .docs
   :is(.bar, .sidebar, main, .layout, .search, .tile, .stage, .source, .tools) {
@@ -39,7 +32,7 @@
 .docs .bar {
   height: var(--bar);
   padding: 0 30px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--sh-tint);
   background: var(--sh-canvas);
   position: sticky;
   top: 0;
@@ -105,20 +98,20 @@
   overflow: auto;
   scrollbar-width: thin;
   padding: 26px 20px 50px;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--sh-tint);
   font-size: 14px;
 }
 .search {
-  background: var(--soft);
+  background: var(--sh-fill);
   color: var(--sh-muted);
-  border: 1px solid var(--line);
+  border: 1px solid var(--sh-tint);
   height: 40px;
   border-radius: 12px;
   padding: 0 11px;
   margin-bottom: 24px;
 }
 .search:focus-within {
-  border-color: var(--accent);
+  border-color: var(--sh-ring);
 }
 .search input {
   color: var(--sh-text);
@@ -136,7 +129,7 @@
 .search kbd {
   white-space: nowrap;
   font: 500 11px "Inter Variable";
-  border: 1px solid var(--line);
+  border: 1px solid var(--sh-tint);
   border-radius: 5px;
   padding: 1px 4px;
 }
@@ -148,8 +141,8 @@
   font-weight: 470;
 }
 .docs .sidebar a[aria-current] {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
+  background: var(--sh-hover);
+  color: var(--sh-strong);
   font-weight: 600;
 }
 .docs .sidebar h3 {
@@ -190,7 +183,7 @@
   max-width: 68ch;
 }
 .docs main > p a {
-  color: var(--accent);
+  color: var(--sh-strong);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -221,7 +214,7 @@
 }
 .tile,
 .frame {
-  border: 1px solid var(--line);
+  border: 1px solid var(--sh-tint);
   border-radius: 20px;
   overflow: hidden;
 }
@@ -231,7 +224,7 @@
 }
 .tile:hover,
 .tile:focus-within {
-  border-color: var(--accent);
+  border-color: var(--sh-ring);
 }
 .tile > a {
   font-size: 15px;
@@ -252,10 +245,10 @@
 .docs .right a:hover,
 .page-links a:hover,
 .crumb a:hover {
-  color: var(--accent);
+  color: var(--sh-strong);
 }
 .dots {
-  background-color: color-mix(in srgb, var(--sh-panel) 70%, var(--soft));
+  background-color: color-mix(in srgb, var(--sh-panel) 80%, var(--sh-fill));
   background-image: radial-gradient(var(--sh-edge) 0.8px, transparent 0.9px);
   background-size: 13px 13px;
   background-position: center;
@@ -287,7 +280,7 @@
 }
 .tools {
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--sh-tint);
   padding: 9px 12px;
   gap: 0;
 }
@@ -306,8 +299,8 @@
   font-size: 13px;
 }
 .source {
-  background: #141413;
-  color: #f9f8f7;
+  background: var(--sh-fill);
+  color: var(--sh-text);
 }
 .source pre {
   margin: 0;
@@ -323,19 +316,20 @@
 .token.keyword,
 .token.tag,
 .token.operator {
-  color: #cbb3ff;
+  color: var(--sh-strong);
+  font-weight: 600;
 }
 .token.string,
 .token.attr-value {
-  color: #c2ed95;
+  color: var(--sh-warning);
 }
 .token.function,
 .token.class-name,
 .token.attr-name {
-  color: #90d9fc;
+  color: var(--sh-action);
 }
 .token.punctuation {
-  color: #ccc8c8;
+  color: var(--sh-label);
 }
 .scroll {
   overflow: auto;
@@ -348,7 +342,7 @@
 }
 .docs .scroll th,
 .docs .scroll td {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--sh-tint);
   padding: 15px 18px 15px 0;
   vertical-align: top;
 }
@@ -358,7 +352,7 @@
   font-size: 13px;
 }
 .docs .scroll td:first-child {
-  color: var(--accent);
+  color: var(--sh-strong);
 }
 .docs .scroll td code {
   font-size: 13px;
@@ -371,7 +365,7 @@
 .docs .page-links {
   margin-top: 54px;
   padding-top: 24px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sh-tint);
   justify-content: space-between;
   font-size: 14px;
 }
@@ -416,7 +410,7 @@
     display: block;
     position: fixed;
     inset: var(--bar) 0 0;
-    background: #0008;
+    background: color-mix(in srgb, var(--sh-canvas) 70%, transparent);
     z-index: 3;
   }
   .docs main {
@@ -464,7 +458,7 @@
   }
   .docs .scroll tr {
     padding: 14px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--sh-tint);
   }
   .docs .scroll td {
     padding: 0;
@@ -480,33 +474,19 @@
 .docs .element code {
   color: var(--sh-text);
 }
-.docs .scroll td details {
-  min-width: 130px;
-  max-width: 260px;
-}
-.docs .scroll summary {
+.prop-name {
   display: flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  width: fit-content;
+  gap: 6px;
+  min-width: 130px;
 }
-.docs .scroll summary::-webkit-details-marker {
-  display: none;
+.prop-name .sh-info svg {
+  width: 15px;
+  height: 15px;
 }
-.docs .scroll summary span {
+.prop-name small {
+  font-size: 11px;
   color: var(--sh-muted);
-  font-size: 14px;
-}
-.docs .scroll summary:hover span,
-.docs .scroll details[open] summary span {
-  color: var(--accent);
-}
-.docs .scroll td details div {
-  color: var(--sh-label);
-  font-size: 13px;
-  margin-top: 8px;
-  line-height: 1.6;
 }
 .docs .mobile-default {
   display: none;
@@ -515,16 +495,6 @@
   .docs .mobile-default {
     display: inline;
   }
-  .docs .scroll td details {
-    max-width: none;
-  }
-}
-html[data-mode="dark"] {
-  background: #090707;
-}
-.docs .scroll summary small {
-  font-size: 11px;
-  color: var(--sh-muted);
 }
 .jump-links {
   display: flex;
@@ -537,7 +507,7 @@ html[data-mode="dark"] {
 .jump-links a:first-child,
 .jump-links a:hover,
 .variation > h3 a:hover {
-  color: var(--accent);
+  color: var(--sh-strong);
 }
 .docs main [id] {
   scroll-margin-top: calc(var(--bar) + 26px);

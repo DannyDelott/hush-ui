@@ -2,31 +2,31 @@ import React, { useState } from "react";
 import { Button, RadioGroup } from "../../../src/index.tsx";
 
 export default function Example() {
-  const [currency, setCurrency] = useState("USD");
+  const [range, setRange] = useState("Full Range");
   const [saved, setSaved] = useState("");
   return (
     <form
-      className="grid justify-items-center gap-3"
+      className="grid w-full max-w-96 gap-3 [&_label]:flex-1"
       onSubmit={(event) => {
         event.preventDefault();
-        setSaved(new FormData(event.currentTarget).get("currency"));
+        setSaved(new FormData(event.currentTarget).get("range"));
       }}
     >
       <RadioGroup
-        label="Currency"
-        name="currency"
-        value={currency}
-        onChange={setCurrency}
-        options={["USD", "EUR", "GBP"].map((value) => ({
+        label="Price range"
+        name="range"
+        value={range}
+        onChange={setRange}
+        options={["Full Range", "Custom"].map((value) => ({
           value,
           label: value,
         }))}
       />
-      <Button type="submit" disabled={currency === saved}>
-        Save currency
+      <Button type="submit" disabled={range === saved}>
+        Save range
       </Button>
-      <output className="text-sm text-[var(--sh-muted)]">
-        {saved && "Saved currency: " + saved}
+      <output className="text-sm text-sh-muted">
+        {saved && "Saved range: " + saved}
       </output>
     </form>
   );

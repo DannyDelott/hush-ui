@@ -1,20 +1,24 @@
 import React, { useState } from "react";
-import { Alert, Button } from "../../../src/index.tsx";
+import { Alert } from "../../../src/index.tsx";
+
 export default function Example() {
-  const [saved, setSaved] = useState(false);
-  return saved ? (
-    <Alert tone="success">Draft saved.</Alert>
+  const [loaded, setLoaded] = useState(false);
+  return loaded ? (
+    <Alert tone="success">Balances updated.</Alert>
   ) : (
     <Alert
       tone="error"
-      title="Could not save"
       action={
-        <Button size="md" onClick={() => setSaved(true)}>
+        <button
+          type="button"
+          className="cursor-pointer text-sh-strong underline underline-offset-4"
+          onClick={() => setLoaded(true)}
+        >
           Retry
-        </Button>
+        </button>
       }
     >
-      Your changes are still here.
+      <span className="text-sh-label">Your balances could not be read.</span>
     </Alert>
   );
 }

@@ -1,3 +1,4 @@
+import pickerSource from "./TokenPicker.jsx?raw";
 import { statsEntries } from "./stats.jsx";
 import { cardEntries } from "./card.jsx";
 import { displayEntries } from "./display.jsx";
@@ -79,7 +80,7 @@ export const entries = [
       ...buttonProps,
     ],
     tip: "Keep the name stable for a toggle. Use aria-pressed to announce the state.",
-    keywords: "icon action favorite star toggle",
+    keywords: "icon action reverse direction zoom chart toggle",
   },
   {
     name: "AssetButton",
@@ -405,9 +406,20 @@ export const entries = [
   ...feedbackEntries,
 ].map((entry) => {
   function sample(file) {
+    let code = sources[file];
+    if (code.includes("TokenPicker.jsx")) {
+      const [imports, picker] = pickerSource.split("const pickerAssets");
+      code = code.replace(
+        /import { TokenPicker } from "(?:\.\.\/)+TokenPicker\.jsx";/,
+        imports.replace('import React from "react";', "").trim(),
+      );
+      code +=
+        "\nconst pickerAssets" +
+        picker.replace("export function TokenPicker", "function TokenPicker");
+    }
     return {
       Example: examples[file],
-      code: sources[file].replace(
+      code: code.replace(
         /(?:\.\.\/)+src\/(index\.tsx|format\.ts)/g,
         (_, module) => (module === "format.ts" ? "hush-ui/format" : "hush-ui"),
       ),

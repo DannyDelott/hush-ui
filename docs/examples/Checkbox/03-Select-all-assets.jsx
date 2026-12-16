@@ -2,30 +2,30 @@ import React, { useState } from "react";
 import { Checkbox } from "../../../src/index.tsx";
 
 export default function Example() {
-  const folders = ["Inbox", "Archive"];
+  const assets = ["ETH", "USDC"];
   const [selected, setSelected] = useState([]);
   return (
     <div className="grid">
       <Checkbox
-        checked={selected.length === folders.length}
-        onChange={(event) => setSelected(event.target.checked ? folders : [])}
+        checked={selected.length === assets.length}
+        onChange={(event) => setSelected(event.target.checked ? assets : [])}
       >
-        All folders
+        All assets
       </Checkbox>
       <div className="grid pl-5">
-        {folders.map((folder) => (
+        {assets.map((asset) => (
           <Checkbox
-            key={folder}
-            checked={selected.includes(folder)}
+            key={asset}
+            checked={selected.includes(asset)}
             onChange={(event) =>
               setSelected(
                 event.target.checked
-                  ? [...selected, folder]
-                  : selected.filter((item) => item !== folder),
+                  ? [...selected, asset]
+                  : selected.filter((item) => item !== asset),
               )
             }
           >
-            {folder}
+            {asset}
           </Checkbox>
         ))}
       </div>
