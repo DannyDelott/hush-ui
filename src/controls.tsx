@@ -71,47 +71,6 @@ export const Input = forwardRef<HTMLInputElement, Field>(function Input(
   return <input {...props} ref={ref} className={`sh-input ${className}`} />;
 });
 
-export const AmountInput = forwardRef<
-  HTMLInputElement,
-  Omit<Field, "type" | "value" | "defaultValue"> & {
-    label: string;
-    asset: ReactNode;
-    value?: string;
-    defaultValue?: string;
-    hint?: ReactNode;
-  }
->(function AmountInput(
-  { label, asset, hint, id, value, defaultValue, ...props },
-  ref,
-) {
-  const uid = useId();
-  const fieldId = id ?? uid;
-  return (
-    <div className="sh-amount">
-      <label htmlFor={fieldId}>{label}</label>
-      <div>
-        <input
-          placeholder="0"
-          {...props}
-          type="text"
-          inputMode="decimal"
-          id={fieldId}
-          ref={ref}
-          value={value}
-          defaultValue={defaultValue}
-          aria-describedby={
-            [props["aria-describedby"], hint != null && uid + "-hint"]
-              .filter(Boolean)
-              .join(" ") || undefined
-          }
-        />
-        <span>{asset}</span>
-      </div>
-      {hint != null && <span id={uid + "-hint"}>{hint}</span>}
-    </div>
-  );
-});
-
 export function RadioGroup({
   label,
   options,

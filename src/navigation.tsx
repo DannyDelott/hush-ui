@@ -1,4 +1,12 @@
 import {
+  ChevronDown,
+  ChevronUp,
+  ChevronsDownUp,
+  ChevronsUpDown,
+} from "lucide-react";
+import {
+  createContext,
+  useContext,
   forwardRef,
   useId,
   type ComponentPropsWithoutRef,
@@ -102,27 +110,87 @@ export function Tabs({
   );
 }
 
-export const Disclosure = forwardRef<
-  HTMLDetailsElement,
-  ComponentPropsWithoutRef<"details"> & { summary: ReactNode }
->(function Disclosure({ summary, children, className = "", ...props }, ref) {
+const AccordionGroup = createContext<string | undefined>(undefined);
+
+export function Accordion({
+  multiple = false,
+  children,
+  className = "",
+  ...props
+}: ComponentPropsWithoutRef<"div"> & { multiple?: boolean }) {
+  const id = useId();
   return (
-    <details {...props} className={`sh-disclosure ${className}`} ref={ref}>
-      <summary>
-        {summary}
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
-          <path
-            d="m3 6 5 5 5-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      </summary>
-      <div>{children}</div>
-    </details>
+    <div {...props} className={`sh-accordion ${className}`}>
+      <AccordionGroup.Provider value={multiple ? undefined : id}>
+        {children}
+      </AccordionGroup.Provider>
+    </div>
   );
-});
+}
+
+type DisclosureProps = ComponentPropsWithoutRef<"details"> & {
+  summary: ReactNode;
+  variant?: "default" | "details" | "inline" | "inset" | "receipt" | "question";
+  meta?: ReactNode;
+};
+
+export const Disclosure = forwardRef<HTMLDetailsElement, DisclosureProps>(
+  function Disclosure(
+    {
+      summary,
+      variant = "default",
+      meta,
+      children,
+      className = "",
+      name,
+      ...props
+    },
+    ref,
+  ) {
+    const group = useContext(AccordionGroup);
+    const compact = variant === "inline" || variant === "inset";
+    return (
+      <details
+        {...props}
+        name={name ?? group}
+        data-variant={variant}
+        className={`sh-disclosure ${className}`}
+        ref={ref}
+      >
+        <summary>
+          {summary}
+          {meta != null && <span className="sh-disclosure-meta">{meta}</span>}
+          {variant === "question" ? (
+            <>
+              <ChevronsUpDown
+                className="sh-when-closed"
+                size={16}
+                aria-hidden="true"
+              />
+              <ChevronsDownUp
+                className="sh-when-open"
+                size={16}
+                aria-hidden="true"
+              />
+            </>
+          ) : variant === "receipt" ? (
+            <span className="sh-receipt-arrows" aria-hidden="true">
+              <ChevronUp size={10} />
+              <ChevronUp size={10} />
+            </span>
+          ) : (
+            <ChevronDown
+              className="sh-disclosure-arrow"
+              size={compact ? 12 : variant === "details" ? 14 : 16}
+              aria-hidden="true"
+            />
+          )}
+        </summary>
+        <div>{children}</div>
+      </details>
+    );
+  },
+);
 
 export function ExternalLink({
   href,

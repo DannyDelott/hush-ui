@@ -1,0 +1,83 @@
+@layer components {
+  .sh-fixed {
+    @apply w-full min-w-0;
+    min-height: 112px;
+    padding: 16px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: var(--sh-fill);
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-fixed:hover {
+    border-color: var(--sh-tint);
+    background: var(--sh-hover);
+  }
+  .sh-fixed:focus-within {
+    border-color: var(--sh-field-line);
+  }
+  .sh-fixed > div:first-child {
+    @apply flex flex-wrap items-center justify-between;
+    gap: 0 calc(0.75 * var(--sh-unit));
+    margin-bottom: calc(0.5 * var(--sh-unit));
+  }
+  .sh-fixed label {
+    @apply flex min-w-0 items-center;
+    gap: calc(0.5 * var(--sh-unit));
+    color: var(--sh-action);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .sh-fixed .sh-amount-balance-value {
+    padding-block: 0;
+    gap: calc(0.25 * var(--sh-unit));
+    margin-inline-start: auto;
+    min-height: calc(2.75 * var(--sh-unit));
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.2;
+  }
+  @media (max-width: 799px), (pointer: coarse) {
+    .sh-fixed button.sh-amount-balance-value {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+  .sh-fixed button.sh-amount-balance-value:enabled:hover {
+    color: var(--sh-text);
+  }
+  .sh-fixed button.sh-amount-balance-value:focus-visible {
+    outline-color: var(--sh-strong);
+  }
+  .sh-fixed > input {
+    @apply block min-w-0 w-full border-0 bg-transparent p-0;
+    outline: none;
+    min-height: calc(2.75 * var(--sh-unit));
+    font: 500 var(--sh-amount-size, 30px)/1.15
+      var(--sh-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+    color: var(--sh-text);
+  }
+  .sh-fixed > input::placeholder {
+    color: var(--sh-muted);
+  }
+  .sh-fixed:has(> input + div) {
+    padding-bottom: calc(1.75 * var(--sh-unit));
+  }
+  .sh-fixed > input + div {
+    margin-top: calc(0.5 * var(--sh-unit));
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    color: var(--sh-muted);
+    overflow-wrap: anywhere;
+  }
+  .sh-fixed > input + [role="alert"] {
+    color: var(--sh-error);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-fixed {
+      transition:
+        border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+}

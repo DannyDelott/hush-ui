@@ -1,5 +1,9 @@
 import { X } from "lucide-react";
 import {
+  cloneElement,
+  type HTMLAttributes,
+  type ReactElement,
+  type RefAttributes,
   useEffect,
   useId,
   useRef,
@@ -85,22 +89,25 @@ export const Dialog = Object.assign(DialogRoot, {
   },
 });
 
-function useFloatingPanel(kind: "tooltip" | "popover" | "menu") {
+function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
+  kind: "tooltip" | "popover" | "menu",
+) {
   const id = useId();
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<T>(null);
   const panel = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     const button = trigger.current!,
       box = panel.current!;
-    if (kind !== "tooltip") button.popoverTargetElement = box;
+    if (kind !== "tooltip" && button instanceof HTMLButtonElement)
+      button.popoverTargetElement = box;
     function place() {
       if (kind !== "tooltip")
         box.toggleAttribute("data-scroll", box.scrollHeight > box.clientHeight);
       const rect = button.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = box;
       const tip = kind === "tooltip";
-      const margin = tip ? 8 : 16;
+      const margin = tip ? 0 : 16;
       const gap = tip ? 9 : 8;
       const center = rect.left + rect.width / 2;
       const x = tip ? Math.round(center - width / 2) : rect.left;
@@ -120,7 +127,11 @@ function useFloatingPanel(kind: "tooltip" | "popover" | "menu") {
           margin,
           Math.min(tip ? Math.round(y) : y, innerHeight - height - margin),
         ) + "px";
-      if (tip) box.style.setProperty("--sh-arrow-x", center - left + "px");
+      if (tip)
+        box.style.setProperty(
+          "--sh-arrow-x",
+          (x === left ? width / 2 : center - left) + "px",
+        );
     }
     const observer = new ResizeObserver(place);
     function stop() {
@@ -164,7 +175,45 @@ export function Tooltip({
   label: string;
   children: ReactNode;
 }) {
-  const { id, trigger, panel } = useFloatingPanel("tooltip");
+  const target =
+    variant === "info" ? (
+      <button type="button" className="sh-info" aria-label={label}>
+        <svg
+          width="11"
+          height="11"
+          viewBox="0 0 24 24"
+          strokeWidth="2"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 12v4 M12 8h.01" />
+        </svg>
+      </button>
+    ) : (
+      <Button variant="secondary">{children}</Button>
+    );
+  return (
+    <TooltipTarget target={target} variant={variant}>
+      {variant === "info" ? children : label}
+    </TooltipTarget>
+  );
+}
+
+export function TooltipTarget({
+  target,
+  variant = "info",
+  children,
+}: {
+  target: ReactElement<
+    HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement>
+  >;
+  variant?: "button" | "info";
+  children: ReactNode;
+}) {
+  const { id, trigger, panel } = useFloatingPanel<HTMLElement>("tooltip");
   const timer = useRef<number | undefined>(undefined);
   function show() {
     clearTimeout(timer.current);
@@ -195,41 +244,18 @@ export function Tooltip({
   }, [panel]);
   const events = {
     ref: trigger,
-    "aria-describedby": id,
+    "aria-describedby": [target.props["aria-describedby"], id]
+      .filter(Boolean)
+      .join(" "),
     onPointerEnter: hover,
     onPointerLeave: hide,
     onFocus: show,
     onBlur: hide,
-    onClick: show,
+    onClick: target.props.onClick ?? show,
   };
   return (
     <>
-      {variant === "info" ? (
-        <button
-          type="button"
-          className="sh-info"
-          aria-label={label}
-          {...events}
-        >
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 24 24"
-            strokeWidth="2"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 12v4 M12 8h.01" />
-          </svg>
-        </button>
-      ) : (
-        <Button {...events} variant="secondary">
-          {children}
-        </Button>
-      )}
+      {cloneElement(target, events)}
       <div
         className="sh-floating sh-tooltip"
         data-variant={variant}
@@ -240,7 +266,7 @@ export function Tooltip({
         onPointerEnter={show}
         onPointerLeave={hide}
       >
-        {variant === "info" ? children : label}
+        {children}
         <svg
           className="sh-tooltip-arrow"
           width="10"

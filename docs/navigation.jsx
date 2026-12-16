@@ -1,3 +1,19 @@
+const disclosureProps = [
+  [
+    "summary",
+    "ReactNode",
+    "Required",
+    "The label that opens or closes the content.",
+  ],
+  [
+    "variant",
+    '"default" | "details" | "inline" | "inset" | "receipt" | "question"',
+    '"default"',
+    "Choose a full row, an end action, a compact label, an inset panel, a receipt or a question.",
+  ],
+  ["meta", "ReactNode", "—", "Optional value or timestamp beside the summary."],
+  ["children", "ReactNode", "—", "Content that appears when the row opens."],
+];
 export const navigationEntries = [
   {
     name: "Tabs",
@@ -42,17 +58,37 @@ export const navigationEntries = [
     element: "details",
     description:
       "Expand a summary to reveal more detail with the native details element.",
+    props: disclosureProps,
+    tip: "Press Enter or Space to toggle the summary. The panel expands and fades. Reduced motion removes both effects.",
+    keywords:
+      "disclosure accordion collapse expandable summary details receipt advanced",
+  },
+  {
+    name: "Accordion",
+    group: "Navigation",
+    element: "div",
+    description:
+      "Group related questions or review details. Open one section at a time or keep several open.",
     props: [
-      ["summary", "ReactNode", "Required", "Visible label for the control."],
+      ["multiple", "boolean", "false", "Allow several sections to stay open."],
       [
         "children",
         "ReactNode",
-        "—",
-        "Content that appears when the user expands the summary.",
+        "Required",
+        "Add a Disclosure for each section. Set open on a section to show it initially.",
       ],
     ],
-    tip: "Use the same unique name on related disclosures to let only one stay open at a time.",
-    keywords: "disclosure accordion collapse expandable summary details",
+    parts: [
+      {
+        name: "Disclosure",
+        element: "details",
+        description: "Each row has its own summary and content.",
+        props: disclosureProps,
+      },
+    ],
+    tip: "Use multiple for independent questions. The default group closes the previous section when you open another.",
+    keywords:
+      "accordion disclosure FAQ progressive collapse expandable questions receipt",
   },
   {
     name: "ExternalLink",

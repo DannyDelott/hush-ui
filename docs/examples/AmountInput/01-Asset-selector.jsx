@@ -12,7 +12,7 @@ import {
 const icons = { BTC: btc, ETH: eth, SOL: sol };
 
 export default function Example() {
-  const [symbol, setSymbol] = useState("ETH");
+  const [symbol, setSymbol] = useState("");
   const [open, setOpen] = useState(false);
   return (
     <div className="w-full max-w-96">
@@ -21,11 +21,11 @@ export default function Example() {
         defaultValue="2"
         asset={
           <AssetButton
-            icon={<img src={icons[symbol]} alt="" />}
+            icon={symbol && <img src={icons[symbol]} alt="" />}
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
           >
-            {symbol}
+            {symbol || "Select asset"}
           </AssetButton>
         }
       />
