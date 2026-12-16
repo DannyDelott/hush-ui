@@ -118,6 +118,7 @@
     font-size: 14px;
   }
   .sh-choice {
+    --sh-switch-travel: 36px;
     position: relative;
     color: var(--sh-strong);
   }
@@ -131,7 +132,7 @@
     cursor: inherit;
   }
   .sh-choice > input + span {
-    @apply box-border flex items-center shrink-0;
+    @apply pointer-events-none box-border flex items-center shrink-0;
     background: var(--sh-fill);
     width: 80px;
     height: 44px;
@@ -146,11 +147,11 @@
     background: var(--sh-muted);
   }
   .sh-choice [role="switch"]:checked + span::before {
-    transform: translateX(var(--travel));
+    transform: translateX(var(--sh-switch-travel));
     background: currentColor;
   }
   .sh-choice [role="switch"]:dir(rtl):checked + span::before {
-    transform: translateX(calc(-1 * var(--travel)));
+    transform: translateX(calc(-1 * var(--sh-switch-travel)));
   }
   .sh-chip {
     padding: 0 calc(0.75 * var(--sh-unit));
@@ -245,7 +246,7 @@
 
 @layer components {
   .sh-theme-switch {
-    --travel: 36px;
+    --sh-switch-travel: 36px;
     @apply relative inline-flex shrink-0 items-center box-border align-middle;
     width: 80px;
     height: 44px;
@@ -267,17 +268,17 @@
     background: color-mix(in srgb, var(--sh-text) 16%, transparent);
   }
   .sh-theme-switch[data-mode="dark"]::before {
-    transform: translateX(var(--travel));
+    transform: translateX(var(--sh-switch-travel));
   }
   .sh-theme-switch[data-mode="dark"]:dir(rtl)::before {
-    transform: translateX(calc(-1 * var(--travel)));
+    transform: translateX(calc(-1 * var(--sh-switch-travel)));
   }
   .sh-theme-switch svg {
     position: relative;
     margin-inline: 9.5px;
   }
   .sh-theme-switch[data-size="sm"] {
-    --travel: 28px;
+    --sh-switch-travel: 28px;
     width: 64px;
     height: 32px;
   }

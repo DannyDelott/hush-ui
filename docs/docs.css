@@ -298,10 +298,6 @@
   padding-left: 10px;
   font-size: 13px;
 }
-.source {
-  background: var(--sh-fill);
-  color: var(--sh-text);
-}
 .source pre {
   margin: 0;
   overflow: auto;
@@ -313,23 +309,42 @@
 .docs code {
   font-family: ui-monospace, Menlo, monospace;
 }
-.token.keyword,
-.token.tag,
-.token.operator {
-  color: var(--sh-strong);
-  font-weight: 600;
+.source {
+  background: var(--sh-fill);
+  color: var(--sh-text);
+  --syntax-keyword: var(--sh-danger-text);
+  --syntax-function: #c4abff;
+  --syntax-property: #81caff;
+  --syntax-tag: color-mix(in srgb, var(--sh-success) 72%, var(--sh-text));
 }
-.token.string,
-.token.attr-value {
+.docs[data-mode="light"] .source {
+  background: var(--sh-fill);
+  color: var(--sh-text);
+  --syntax-keyword: var(--sh-error);
+  --syntax-function: #7043ae;
+  --syntax-property: #075fa5;
+  --syntax-tag: var(--sh-success);
+}
+.source :is(.keyword, .operator, .rule, .important) {
+  color: var(--syntax-keyword);
+}
+.source :is(.function, .builtin, .number, .boolean, .constant) {
+  color: var(--syntax-function);
+}
+.source :is(.attr-name, .property, .variable, .parameter) {
+  color: var(--syntax-property);
+}
+.source :is(.tag > .tag, .class-name, .selector) {
+  color: var(--syntax-tag);
+}
+.source :is(.string, .attr-value, .template-string) {
   color: var(--sh-warning);
 }
-.token.function,
-.token.class-name,
-.token.attr-name {
-  color: var(--sh-action);
-}
-.token.punctuation {
+.source :is(.punctuation, .comment) {
   color: var(--sh-label);
+}
+.source .attr-value > .punctuation:not(.attr-equals) {
+  color: inherit;
 }
 .scroll {
   overflow: auto;

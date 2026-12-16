@@ -169,3 +169,35 @@ test("the compact theme control moves its thumb in the Appearance row", async ({
     await toggle.evaluate((el) => getComputedStyle(el, "::before").transform),
   ).toBe("matrix(1, 0, 0, 1, 28, 0)");
 });
+
+test("each switch thumb follows clicks in both directions", async ({
+  page,
+}) => {
+  await page.goto("/#Switch");
+  const controls = page.getByRole("main").getByRole("switch");
+  await expect(controls).toHaveCount(5);
+  const travel = (control) =>
+    control.evaluate((el) => {
+      const transform = getComputedStyle(
+        el.nextElementSibling,
+        "::before",
+      ).transform;
+      return transform === "none" ? 0 : new DOMMatrix(transform).m41;
+    });
+  for (const dir of ["ltr", "rtl"]) {
+    await page.locator("main").evaluate((el, dir) => (el.dir = dir), dir);
+    const distance = dir === "rtl" ? -36 : 36;
+    const alerts = controls.nth(3);
+    for (const control of await controls.all()) {
+      if (await control.isDisabled()) await alerts.click();
+      const original = await control.isChecked();
+      expect(await travel(control)).toBe(original ? distance : 0);
+      await control.click({ position: { x: 16, y: 22 } });
+      await expect(control).toBeChecked({ checked: !original });
+      expect(await travel(control)).toBe(original ? 0 : distance);
+      await control.click();
+      expect(await travel(control)).toBe(original ? distance : 0);
+    }
+    await alerts.click();
+  }
+});

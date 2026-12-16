@@ -76,13 +76,50 @@ for (const [index, mode] of ["dark", "light"].entries()) {
       await basic.getByRole("button", { name: "Code", exact: true }).click();
       await expect(basic.locator(".token.keyword").first()).toHaveCSS(
         "color",
-        rgb("strong"),
+        rgb(mode === "dark" ? "danger-text" : "error"),
       );
       await expect(basic.locator(".token.string").first()).toHaveCSS(
         "color",
         rgb("warning"),
       );
       await expect(basic.locator("pre")).not.toContainText("TokenPicker.jsx");
+    },
+  );
+}
+
+for (const mode of ["dark", "light"]) {
+  test(
+    "code distinguishes JSX syntax in " + mode + " mode",
+    async ({ page }) => {
+      await page.addInitScript(
+        (mode) => localStorage.setItem("mode", mode),
+        mode,
+      );
+      await page.goto("/#Tooltip/full-precision");
+      const example = page.getByRole("region", { name: "Full precision" });
+      await example.getByRole("button", { name: "Code", exact: true }).click();
+      const colors = new Set();
+      for (const token of [
+        "keyword",
+        "class-name",
+        "attr-name",
+        "function",
+        "string",
+        "punctuation",
+      ]) {
+        const element = example.locator(".token." + token).first();
+        colors.add(
+          await element.evaluate((node) => getComputedStyle(node).color),
+        );
+      }
+      expect(colors.size).toBe(6);
+      await page.goto("/#install");
+      await expect(
+        page.locator(".source").first().locator(".token.function").first(),
+      ).toHaveText("npm");
+      await expect(
+        page.locator(".source").nth(1).locator(".token.rule").first(),
+      ).toHaveText("@import");
     },
   );
 }
