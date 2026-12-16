@@ -1,9 +1,13 @@
+import AssetButtonExample from "./AssetExample.jsx";
+import assetSource from "./AssetExample.jsx?raw";
+import "./asset-picker.css";
+import pickerCss from "./asset-picker.css?raw";
+import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import React, { useState } from "react";
 import {
   Theme,
   Button,
   IconButton,
-  AssetButton,
   Badge,
   Input,
   AmountInput,
@@ -22,7 +26,7 @@ function ThemeExample() {
       style={{
         padding: 24,
         borderRadius: 24,
-        border: "1px solid var(--hu-edge)",
+        border: "1px solid var(--sh-edge)",
       }}
     >
       <Button onClick={() => setLight(!light)}>
@@ -72,35 +76,6 @@ function IconButtonExample() {
     </IconButton>
   );
 }
-function AssetButtonExample() {
-  const [asset, setAsset] = useState("ETH");
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
-      <AssetButton aria-expanded={open} onClick={() => setOpen(!open)}>
-        {asset}
-      </AssetButton>
-      {open && (
-        <div role="group" aria-label="Choose asset">
-          {["ETH", "BTC", "SOL"].map((symbol) => (
-            <Button
-              key={symbol}
-              size="sm"
-              variant="ghost"
-              aria-pressed={asset === symbol}
-              onClick={() => {
-                setAsset(symbol);
-                setOpen(false);
-              }}
-            >
-              {symbol}
-            </Button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 function InputExample() {
   return (
     <label style={{ display: "grid", gap: 8, width: "min(100%, 320px)" }}>
@@ -115,7 +90,12 @@ function AmountInputExample() {
     <div style={{ width: "min(100%, 380px)" }}>
       <AmountInput
         label="Amount"
-        asset="ETH"
+        asset={
+          <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img alt="" src={eth} width={28} height={28} />
+            ETH
+          </span>
+        }
         value={amount}
         onChange={(event) => setAmount(event.target.value)}
         hint={formatUnits(3500000000000000000n, 18) + " ETH available"}
@@ -223,21 +203,42 @@ function shortenAddressExample() {
     </label>
   );
 }
+const buttonType = [
+  "type",
+  '"button" | "submit" | "reset"',
+  '"button"',
+  "Controls what happens when the user activates the button in a form.",
+];
+const buttonProps = [
+  [
+    "variant",
+    '"primary" | "secondary" | "ghost"',
+    '"primary"',
+    "Sets the visual emphasis of the action.",
+  ],
+  [
+    "size",
+    '"sm" | "md" | "lg" | "xl"',
+    '"lg"',
+    "Sets the control size. Small controls expand on touch screens.",
+  ],
+  buttonType,
+];
 export const entries = [
   {
     Example: ThemeExample,
     name: "Theme",
     group: "Foundations",
     description: "Set light or dark colors for a section of the page.",
-    code: 'import { useState } from "react"\nimport { Theme, Button } from "hush-ui"\nimport "hush-ui/style.css"\n\nexport default function Example() {\n  const [light, setLight] = useState(false)\n  return (\n    <Theme mode={light ? "light" : "dark"}\n      style={{ padding: 24, borderRadius: 24, border: "1px solid var(--hu-edge)" }}>\n      <Button onClick={() => setLight(!light)}>\n        Use {light ? "dark" : "light"} theme\n      </Button>\n    </Theme>\n  )\n}',
+    code: 'import { useState } from "react"\nimport { Theme, Button } from "hush-ui"\nimport "hush-ui/style.css"\n\nexport default function Example() {\n  const [light, setLight] = useState(false)\n  return (\n    <Theme mode={light ? "light" : "dark"}\n      style={{ padding: 24, borderRadius: 24, border: "1px solid var(--sh-edge)" }}>\n      <Button onClick={() => setLight(!light)}>\n        Use {light ? "dark" : "light"} theme\n      </Button>\n    </Theme>\n  )\n}',
+    element: "div",
     props: [
       [
         "mode",
         '"light" | "dark"',
-        "Defaults to dark. Nested themes can use a different mode.",
+        '"dark"',
+        "Sets the palette for this section and its controls.",
       ],
-      ["children", "ReactNode", "Content inside the surface."],
-      ["…props", "div props", "Native attributes, classes and styles."],
     ],
     tip: "Import the stylesheet once. Place a Theme around the controls that share a palette.",
     keywords: "color mode css variables tokens provider",
@@ -248,16 +249,8 @@ export const entries = [
     group: "Actions",
     description: "Give the main action more emphasis than secondary actions.",
     code: 'import { useState } from "react"\nimport { Button } from "hush-ui"\n\nexport default function Example() {\n  const [saved, setSaved] = useState(false)\n  return (\n    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>\n      <Button disabled={saved} onClick={() => setSaved(true)}>\n        {saved ? "Saved" : "Save changes"}\n      </Button>\n      <Button variant="secondary" disabled={!saved}\n        onClick={() => setSaved(false)}>\n        Undo\n      </Button>\n    </div>\n  )\n}',
-    props: [
-      ["variant", '"primary" | "secondary" | "ghost"', "Defaults to primary."],
-      [
-        "size",
-        '"sm" | "md" | "lg" | "xl"',
-        "Defaults to lg. Small controls expand on touch screens.",
-      ],
-      ["type", '"button" | "submit" | "reset"', "Defaults to button."],
-      ["…props", "button props", "Native attributes, events and ref."],
-    ],
+    element: "button",
+    props: buttonProps,
     tip: 'Set type="submit" explicitly when the button submits a form.',
     keywords: "primary secondary ghost submit disabled",
   },
@@ -267,21 +260,15 @@ export const entries = [
     group: "Actions",
     description: "Use a single icon for a familiar action.",
     code: 'import { useState } from "react"\nimport { IconButton } from "hush-ui"\n\nexport default function Example() {\n  const [pinned, setPinned] = useState(false)\n  return (\n    <IconButton aria-label="Favorite" aria-pressed={pinned}\n      variant={pinned ? "primary" : "secondary"}\n      onClick={() => setPinned(!pinned)}>\n      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"\n        stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"\n        fill={pinned ? "currentColor" : "none"}>\n        <path d="M12 2 15 9 22 9 16.5 14 18 21 12 17 6 21 7.5 14 2 9 9 9Z" />\n      </svg>\n    </IconButton>\n  )\n}',
+    element: "button",
     props: [
       [
         "aria-label",
         "string",
-        "Required. Gives the button an accessible name.",
+        "Required",
+        "Gives the icon an accessible name.",
       ],
-      ["children", "ReactNode", "Icon or image."],
-      ["variant", '"primary" | "secondary" | "ghost"', "Defaults to primary."],
-      [
-        "size",
-        '"sm" | "md" | "lg" | "xl"',
-        "Defaults to lg. Small controls expand on touch screens.",
-      ],
-      ["type", '"button" | "submit" | "reset"', "Defaults to button."],
-      ["…props", "button props", "Native attributes, events and ref."],
+      ...buttonProps,
     ],
     tip: "Keep the name stable for a toggle. Use aria-pressed to announce the state.",
     keywords: "icon action favorite star toggle",
@@ -290,14 +277,21 @@ export const entries = [
     Example: AssetButtonExample,
     name: "AssetButton",
     group: "Actions",
-    description: "Show the current asset and open a choice of alternatives.",
-    code: 'import { useState } from "react"\nimport { AssetButton, Button } from "hush-ui"\n\nexport default function Example() {\n  const [asset, setAsset] = useState("ETH")\n  const [open, setOpen] = useState(false)\n  return (\n    <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>\n      <AssetButton aria-expanded={open} onClick={() => setOpen(!open)}>\n        {asset}\n      </AssetButton>\n      {open && <div role="group" aria-label="Choose asset">\n        {["ETH", "BTC", "SOL"].map(symbol => (\n          <Button key={symbol} size="sm" variant="ghost"\n            aria-pressed={asset === symbol}\n            onClick={() => { setAsset(symbol); setOpen(false) }}>\n            {symbol}\n          </Button>\n        ))}\n      </div>}\n    </div>\n  )\n}',
+    description:
+      "Show the selected asset. Activate the button to try a searchable picker.",
+    code: assetSource.replace("../src/index.tsx", "hush-ui"),
+    pickerCss,
+    element: "button",
     props: [
-      ["children", "ReactNode", "Asset symbol and optional artwork."],
-      ["type", '"button" | "submit" | "reset"', "Defaults to button."],
-      ["…props", "button props", "Native attributes, events and ref."],
+      [
+        "icon",
+        "ReactNode",
+        "—",
+        "Displays artwork before the symbol and applies the selected style. Omit it for the empty state.",
+      ],
+      buttonType,
     ],
-    tip: "Provide the choices and selection logic. Keep the full symbol visible.",
+    tip: "Pass the full symbol as children. Your application opens the picker and supplies the assets. This example uses cryptocurrency-icons for artwork.",
     keywords: "token picker select trigger currency symbol",
   },
   {
@@ -306,16 +300,9 @@ export const entries = [
     group: "Inputs",
     description: "Collect text with a standard HTML input.",
     code: 'import { Input } from "hush-ui"\n\nexport default function Example() {\n  return (\n    <label style={{ display: "grid", gap: 8, width: "min(100%, 320px)" }}>\n      Account name\n      <Input placeholder="Main account" autoComplete="off" />\n    </label>\n  )\n}',
-    props: [
-      ["type", "string", "Native input type. Defaults to text."],
-      [
-        "aria-invalid",
-        "boolean",
-        "Marks an invalid value with an error border.",
-      ],
-      ["…props", "input props", "Native value, events, constraints and ref."],
-    ],
-    tip: "Use a label that remains visible after the user enters text.",
+    element: "input",
+    props: [],
+    tip: "Keep the label visible. Set aria-invalid to true to show the error border.",
     keywords: "text field search form invalid",
   },
   {
@@ -323,24 +310,37 @@ export const entries = [
     name: "AmountInput",
     group: "Inputs",
     description: "Pair a decimal text field with an asset and optional hint.",
-    code: 'import { useState } from "react"\nimport { AmountInput, formatUnits } from "hush-ui"\n\nexport default function Example() {\n  const [amount, setAmount] = useState("1.25")\n  return (\n    <div style={{ width: "min(100%, 380px)" }}>\n      <AmountInput label="Amount" asset="ETH"\n        value={amount} onChange={event => setAmount(event.target.value)}\n        hint={formatUnits(3500000000000000000n, 18) + " ETH available"} />\n    </div>\n  )\n}',
+    code: 'import eth from "cryptocurrency-icons/svg/color/eth.svg"\nimport { useState } from "react"\nimport { AmountInput, formatUnits } from "hush-ui"\n\nexport default function Example() {\n  const [amount, setAmount] = useState("1.25")\n  return (\n    <div style={{ width: "min(100%, 380px)" }}>\n      <AmountInput label="Amount" asset={<span style={{display:"flex",alignItems:"center",gap:8}}><img alt="" src={eth} width={28} height={28}/>ETH</span>}\n        value={amount} onChange={event => setAmount(event.target.value)}\n        hint={formatUnits(3500000000000000000n, 18) + " ETH available"} />\n    </div>\n  )\n}',
+    element: "input",
     props: [
-      ["label", "string", "Required. Visible label for the field."],
+      ["label", "string", "Required", "The visible label for the amount."],
       [
         "asset",
         "ReactNode",
-        "Required. Symbol or asset selector beside the field.",
+        "Required",
+        "The symbol or selector beside the amount.",
       ],
-      ["hint", "ReactNode", "Optional description for the input."],
-      ["value", "string", "Current text for a controlled field."],
-      ["defaultValue", "string", "Initial text for an uncontrolled field."],
       [
-        "…props",
-        "input props",
-        "Native input events and ref. The type stays text.",
+        "hint",
+        "ReactNode",
+        "—",
+        "Describes the amount below the field and to assistive technology.",
       ],
+      [
+        "value",
+        "string",
+        "—",
+        "Controls the decimal text. Preserve partial values while the user types.",
+      ],
+      [
+        "defaultValue",
+        "string",
+        "—",
+        "Sets the initial text for an uncontrolled field.",
+      ],
+      ["placeholder", "string", '"0"', "Appears when the field is empty."],
     ],
-    tip: "Keep partial decimals as text. Validate precision and limits before you accept the value.",
+    tip: "The field uses a text input with a decimal keyboard. The example uses cryptocurrency-icons for artwork. Keep partial decimals as text. Validate precision and limits before you accept the value.",
     keywords: "token balance currency quantity number numeric decimal field",
   },
   {
@@ -349,21 +349,34 @@ export const entries = [
     group: "Inputs",
     description: "Choose one option from a small set of related values.",
     code: 'import { useState } from "react"\nimport { SegmentedControl } from "hush-ui"\n\nexport default function Example() {\n  const [range, setRange] = useState("1W")\n  return (\n    <SegmentedControl label="Time range" value={range} onChange={setRange}\n      options={["1D", "1W", "1M", "1Y"].map(value => ({\n        value, label: value\n      }))} />\n  )\n}',
+    element: "div",
     props: [
-      ["label", "string", "Required. Accessible name for the group."],
+      [
+        "label",
+        "string",
+        "Required",
+        "Gives the radio group an accessible name.",
+      ],
       [
         "options",
-        "{ value: string, label: string, disabled?: boolean }[]",
-        "Required. Provide a unique value for each option.",
+        "readonly { value: string; label: string; disabled?: boolean }[]",
+        "Required",
+        "Provide a unique value for each option.",
       ],
-      ["value", "string", "Required. Selected option value."],
+      ["value", "string", "Required", "Selects the option with this value."],
       [
         "onChange",
         "(value: string) => void",
-        "Required. Receives the new value.",
+        "Required",
+        "Receives the selected value.",
       ],
-      ["disabled", "boolean", "Disables every option."],
-      ["name", "string", "Form field name. Defaults to a unique ID."],
+      ["disabled", "boolean", "false", "Disables all options."],
+      [
+        "name",
+        "string",
+        "Generated ID",
+        "Groups the radio inputs and sets the field name.",
+      ],
     ],
     tip: "Use the arrow keys to change the selection after the group receives focus.",
     keywords: "radio group toggle choice switch range",
@@ -374,10 +387,8 @@ export const entries = [
     group: "Display",
     description: "Group related content in a single surface.",
     code: 'import { Card, Badge } from "hush-ui"\n\nexport default function Example() {\n  return (\n    <Card style={{ width: "min(100%, 320px)" }}>\n      <div style={{ display: "flex", alignItems: "center", gap: 12,\n        justifyContent: "space-between", flexWrap: "wrap" }}>\n        <span>Balance</span>\n        <Badge tone="success">Available</Badge>\n      </div>\n      <div style={{ fontSize: 26, marginTop: 16 }}>1.25 ETH</div>\n    </Card>\n  )\n}',
-    props: [
-      ["children", "ReactNode", "Content inside the surface."],
-      ["…props", "div props", "Native attributes, classes and styles."],
-    ],
+    element: "div",
+    props: [],
     tip: "Use a heading inside the card when it starts a new section.",
     keywords: "panel surface container balance",
   },
@@ -387,14 +398,14 @@ export const entries = [
     group: "Display",
     description: "Pair a short status label with a color.",
     code: 'import { Badge } from "hush-ui"\n\nexport default function Example() {\n  return (\n    <div style={{ display: "flex", gap: 8, flexWrap: "wrap",\n      justifyContent: "center" }}>\n      <Badge>Draft</Badge>\n      <Badge tone="warning">Pending</Badge>\n      <Badge tone="success">Confirmed</Badge>\n      <Badge tone="error">Failed</Badge>\n    </div>\n  )\n}',
+    element: "span",
     props: [
       [
         "tone",
         '"neutral" | "success" | "warning" | "error"',
-        "Defaults to neutral.",
+        '"neutral"',
+        "Sets the color of the status label.",
       ],
-      ["children", "ReactNode", "Status label."],
-      ["…props", "span props", "Native attributes, classes and styles."],
     ],
     tip: "Use text that conveys the status without color.",
     keywords: "status chip pill tag success warning error",
@@ -405,19 +416,9 @@ export const entries = [
     group: "Display",
     description: "Reserve space for content while the first result loads.",
     code: 'import { Skeleton } from "hush-ui"\n\nexport default function Example() {\n  return (\n    <div role="status" aria-label="Loading balance"\n      style={{ width: "min(100%, 280px)", display: "grid", gap: 12 }}>\n      <Skeleton style={{ width: "38%", height: 14 }} />\n      <Skeleton style={{ width: "72%", height: 28 }} />\n      <Skeleton style={{ height: 14 }} />\n    </div>\n  )\n}',
-    props: [
-      [
-        "style",
-        "CSSProperties",
-        "Set width and height to match the final content.",
-      ],
-      [
-        "…props",
-        "div props",
-        "The placeholder stays hidden from assistive technology.",
-      ],
-    ],
-    tip: "Announce progress once on a parent element. Keep existing data visible during a refresh.",
+    element: "div",
+    props: [],
+    tip: "The placeholder stays hidden from assistive technology. Announce progress once on a parent element. Keep existing data visible during a refresh.",
     keywords: "loading shimmer placeholder pulse",
   },
   {

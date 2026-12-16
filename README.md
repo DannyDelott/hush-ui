@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install github:DannyDelott/hush-ui#v0.1.0
+npm install github:DannyDelott/hush-ui#v0.2.0
 ```
 
 ```tsx
@@ -32,6 +32,11 @@ export function Quantity({ balance }: { balance: bigint | null }) {
 
 Use the input value as text until your application validates the decimal precision.
 Import `formatUnits` and `shortenAddress` from `hush-ui/format` to use the helpers without a React import.
+
+## Upgrade from 0.1
+
+Replace the previous CSS prefix with `sh-` in custom selectors and properties.
+For example, set `--sh-font` on `.sh-theme` to use your own font.
 
 ## Develop
 

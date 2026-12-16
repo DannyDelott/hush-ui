@@ -19,12 +19,12 @@ export function Theme({
   ...props
 }: Box & { mode?: "light" | "dark" }) {
   return (
-    <div className={`hu-theme ${className}`} data-mode={mode} {...props} />
+    <div className={`sh-theme ${className}`} data-mode={mode} {...props} />
   );
 }
 
 export function Card({ className = "", ...props }: Box) {
-  return <div className={`hu-card ${className}`} {...props} />;
+  return <div className={`sh-card ${className}`} {...props} />;
 }
 
 export const Button = forwardRef<HTMLButtonElement, Action>(function Button(
@@ -42,7 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, Action>(function Button(
       {...props}
       type={type}
       ref={ref}
-      className={`hu-button ${className}`}
+      className={`sh-button ${className}`}
       data-variant={variant}
       data-size={size}
     />
@@ -53,7 +53,7 @@ export const IconButton = forwardRef<
   HTMLButtonElement,
   Action & { "aria-label": string }
 >(function IconButton({ className = "", ...props }, ref) {
-  return <Button {...props} ref={ref} className={`hu-icon ${className}`} />;
+  return <Button {...props} ref={ref} className={`sh-icon ${className}`} />;
 });
 
 export function Badge({
@@ -64,7 +64,7 @@ export function Badge({
   tone?: "neutral" | "success" | "warning" | "error";
 }) {
   return (
-    <span {...props} className={`hu-badge ${className}`} data-tone={tone} />
+    <span {...props} className={`sh-badge ${className}`} data-tone={tone} />
   );
 }
 
@@ -72,7 +72,7 @@ export const Input = forwardRef<HTMLInputElement, Field>(function Input(
   { className = "", ...props },
   ref,
 ) {
-  return <input {...props} ref={ref} className={`hu-input ${className}`} />;
+  return <input {...props} ref={ref} className={`sh-input ${className}`} />;
 });
 
 export const AmountInput = forwardRef<
@@ -91,7 +91,7 @@ export const AmountInput = forwardRef<
   const uid = useId();
   const fieldId = id ?? uid;
   return (
-    <div className="hu-amount">
+    <div className="sh-amount">
       <label htmlFor={fieldId}>{label}</label>
       <div>
         <input
@@ -133,7 +133,7 @@ export function SegmentedControl({
 }) {
   const uid = useId();
   return (
-    <div role="radiogroup" aria-label={label} className="hu-group">
+    <div role="radiogroup" aria-label={label} className="sh-group">
       {options.map((option) => (
         <label key={option.value}>
           <input
@@ -153,15 +153,15 @@ export function SegmentedControl({
 
 export function Skeleton({ className = "", ...props }: Box) {
   return (
-    <div {...props} aria-hidden="true" className={`hu-skeleton ${className}`} />
+    <div {...props} aria-hidden="true" className={`sh-skeleton ${className}`} />
   );
 }
 
 export const AssetButton = forwardRef<
   HTMLButtonElement,
-  ComponentPropsWithoutRef<"button">
+  ComponentPropsWithoutRef<"button"> & { icon?: ReactNode }
 >(function AssetButton(
-  { className = "", type = "button", children, ...props },
+  { className = "", type = "button", icon, children, ...props },
   ref,
 ) {
   return (
@@ -169,8 +169,13 @@ export const AssetButton = forwardRef<
       {...props}
       type={type}
       ref={ref}
-      className={`hu-asset ${className}`}
+      className={`sh-asset ${className}`}
     >
+      {icon != null && (
+        <span className="sh-asset-icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <span>{children}</span>
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <path

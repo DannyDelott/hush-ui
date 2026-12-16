@@ -38,6 +38,8 @@ import {
 } from "../src/index.tsx";
 import "../src/style.css";
 import "./docs.css";
+import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import logo from "./shield-mark.svg";
 import { entries } from "./catalog.jsx";
 
@@ -123,7 +125,7 @@ function Setup() {
       </p>
       <Block
         lang="shell"
-        text="npm install github:DannyDelott/hush-ui#v0.1.0"
+        text="npm install github:DannyDelott/hush-ui#v0.2.0"
       />
       <h2>Set the theme</h2>
       <p>
@@ -137,13 +139,13 @@ function Setup() {
       />
       <h2>Use your typeface</h2>
       <p>
-        Set <code>--hu-font</code> on the parent or theme. Supply your own font
+        Set <code>--sh-font</code> on the parent or theme. Supply your own font
         files. The default stack checks for Innovator Grotesk VF and falls back
         to Arial or sans-serif.
       </p>
       <Block
         lang="css"
-        text={'.hu-theme {\n  --hu-font: "Inter", sans-serif;\n}'}
+        text={'.sh-theme {\n  --sh-font: "Inter", sans-serif;\n}'}
       />
       <p>
         <a href="#components">Browse all components →</a>
@@ -191,11 +193,13 @@ function Demo({ entry }) {
         </div>
       </div>
       {show && <Source text={code} />}
+      {show && entry.pickerCss && <Block lang="css" text={entry.pickerCss} />}
     </div>
   );
 }
 function Detail({ entry }) {
   const index = items.indexOf(entry);
+  const utility = entry.group === "Utilities";
   return (
     <>
       <div className="crumb">
@@ -206,31 +210,64 @@ function Detail({ entry }) {
       <h1>{label(entry.name)}</h1>
       <p className="lead">{entry.description}</p>
       <Demo entry={entry} />
-      <h2>{entry.group === "Utilities" ? "Parameters" : "Props"}</h2>
-      <div className="scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entry.props.map(([name, type, desc]) => (
-              <tr key={name}>
-                <td>
-                  <code>{name}</code>
-                </td>
-                <td>
-                  <code>{type}</code>
-                </td>
-                <td>{desc}</td>
+      <h2>{utility ? "Parameters" : "API Reference"}</h2>
+      {entry.element && (
+        <p className="element">
+          Renders{" "}
+          {entry.name === "SegmentedControl"
+            ? "a group of radio inputs inside "
+            : entry.name === "AmountInput"
+              ? "a labelled "
+              : ""}
+          <code>&lt;{entry.element}&gt;</code>.
+          {entry.props.length === 0 && " This component has no custom props."}
+        </p>
+      )}
+      {entry.props.length > 0 && (
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{utility ? "Name" : "Prop"}</th>
+                <th>Type</th>
+                <th>{utility ? "Description" : "Default"}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {entry.props.map(([name, type, value, description]) => (
+                <tr key={name}>
+                  <td>
+                    {description ? (
+                      <details>
+                        <summary>
+                          <code>{name}</code>
+                          <span aria-hidden="true">ⓘ</span>
+                        </summary>
+                        <div>{description}</div>
+                      </details>
+                    ) : (
+                      <code>{name}</code>
+                    )}
+                  </td>
+                  <td>
+                    <code>{type}</code>
+                  </td>
+                  <td>
+                    {utility ? (
+                      value
+                    ) : (
+                      <>
+                        <span className="mobile-default">Default </span>
+                        <code>{value}</code>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <h2>Usage</h2>
       <p>{entry.tip}</p>
       {entry.group !== "Utilities" && (
@@ -282,7 +319,7 @@ function Sample({ name }) {
         </>
       );
     case "AssetButton":
-      return <AssetButton>USDC</AssetButton>;
+      return <AssetButton icon={<img src={usdc} alt="" />}>USDC</AssetButton>;
     case "Input":
       return (
         <Input readOnly placeholder="Search assets" style={{ maxWidth: 190 }} />
@@ -294,7 +331,12 @@ function Sample({ name }) {
             label="Amount"
             readOnly
             defaultValue="2.50"
-            asset="ETH"
+            asset={
+              <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <img src={eth} alt="" width={26} height={26} />
+                ETH
+              </span>
+            }
             hint="$5,000.00"
           />
         </div>
@@ -344,7 +386,7 @@ function Sample({ name }) {
                 borderRadius: 16,
                 padding: "16px 22px",
                 fontSize: 28,
-                border: "1px solid var(--hu-edge)",
+                border: "1px solid var(--sh-edge)",
               }}
             >
               Aa
@@ -470,7 +512,7 @@ function App() {
           <img width="32" height="32" src={logo} alt="" />
           Hush UI
         </a>
-        <small className="version">v0.1.0</small>
+        <small className="version">v0.2.0</small>
         <div className="right">
           <a href={repo} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight />
