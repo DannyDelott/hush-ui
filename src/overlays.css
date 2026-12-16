@@ -90,6 +90,7 @@
     color: var(--sh-action);
   }
   .sh-tooltip {
+    width: max-content;
     @apply rounded-xl overflow-visible;
     border: 1px solid;
     box-shadow: none;

@@ -7,8 +7,20 @@ const components = readdirSync(new URL("../docs/examples/", import.meta.url))
   .sort();
 
 const variants = {
+  NumericInput: ["custom-percentage", "paired-range-bounds"],
+  Accordion: ["multiple-open", "account-breakdown"],
+  Disclosure: ["amount-details", "advanced-fields", "inset-summary", "receipt"],
   Alert: ["alert-tones"],
-  AmountInput: ["balance-presets", "disabled-amount"],
+  AmountInput: [
+    "asset-selector",
+    "balance-presets",
+    "disabled-amount",
+    "paired-amounts",
+    "fixed-asset",
+    "paired-deposits",
+    "centered-amount",
+    "amount-with-total",
+  ],
   AssetButton: ["with-a-picker", "empty-selection"],
   AssetIcon: ["icon-sizes", "network-badge"],
   Badge: ["price-changes"],
@@ -111,9 +123,27 @@ for (const name of components) {
       else await button.click();
       await capture(basic.locator(":popover-open"), name + "-open");
     }
+    if (name === "AmountInput") {
+      const trade = example("amount-with-total");
+      await trade.getByRole("radio", { name: "Sell" }).check();
+      await capture(trade, "AmountInput-sell");
+    }
+    if (name === "Accordion") {
+      await basic.locator("summary").first().click();
+      await capture(basic, "Accordion-open");
+      await example("confirmation-dialog").getByRole("button").click();
+      const dialog = page.getByRole("dialog");
+      await dialog.locator("summary").first().click();
+      await capture(dialog, "Accordion-receipt");
+    }
     if (name === "Disclosure") {
       await basic.locator("summary").click();
       await capture(basic, "Disclosure-open");
+      for (const id of ["amount-details", "advanced-fields", "receipt"]) {
+        const section = example(id);
+        await section.locator("summary").click();
+        await capture(section, "Disclosure-" + id + "-open");
+      }
     }
     if (name === "Theme" || name === "ThemeSwitch") {
       await basic.getByRole("button").click();

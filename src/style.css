@@ -1,3 +1,6 @@
+@import "./amount-pair.css";
+@import "./amount-fixed.css";
+@import "./amount-trade.css";
 @import "./toast.css";
 @import "./stats.css";
 @import "./card.css";
@@ -335,14 +338,14 @@
     line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
-  .sh-amount > div {
+  .sh-amount > .sh-amount-row {
     @apply flex items-center;
     gap: 14px;
     color: var(--sh-text);
     font-weight: 600;
     font-size: 16px;
   }
-  .sh-amount > div > span {
+  .sh-amount > .sh-amount-row > span {
     flex: none;
     max-width: 60%;
     overflow-wrap: anywhere;
@@ -352,7 +355,7 @@
     min-width: 0;
     padding: 0;
     background: none;
-    font-size: 32px;
+    font-size: var(--sh-amount-size, 32px);
     line-height: 1;
     color: var(--sh-strong);
     font-variant-numeric: tabular-nums;

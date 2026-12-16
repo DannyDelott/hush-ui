@@ -1,7 +1,7 @@
 export * from "./controls.js";
 export * from "./format.js";
 export * from "./table.js";
-export * from "./overlays.js";
+export { Dialog, Tooltip, Popover, Dropdown } from "./overlays.js";
 export * from "./display.js";
 export { RadioGroup as SegmentedControl } from "./controls.js";
 export * from "./navigation.js";
@@ -12,3 +12,6 @@ export * from "./card.js";
 export * from "./stats.js";
 export * from "./value-change.js";
 export * from "./toast.js";
+export { AmountInput } from "./amount.js";
+export { AmountBalance, AmountPair } from "./amount-pair.js";
+export { AmountPresets } from "./amount-trade.js";

@@ -117,10 +117,65 @@ export const entries = [
   {
     name: "AmountInput",
     group: "Inputs",
-    description: "Pair a decimal text field with an asset and optional hint.",
+    description:
+      "Enter amounts with an asset selector, a fixed asset, a centered ticker or a right-aligned total.",
     element: "input",
     props: [
-      ["label", "string", "Required", "The visible label for the amount."],
+      [
+        "variant",
+        '"default" | "output" | "fixed" | "centered" | "total"',
+        '"default"',
+        "Choose the layout. An output stays editable unless you set readOnly.",
+      ],
+      [
+        "label",
+        "string",
+        "Required",
+        "Names the field. The fixed layout shows the asset as its visible label.",
+      ],
+      ["icon", "ReactNode", "—", "Artwork beside a fixed asset or a total."],
+      [
+        "balance",
+        "ReactNode",
+        "—",
+        "Balance or maximum action below the amount or above a fixed field.",
+      ],
+      [
+        "balanceHint",
+        "ReactNode",
+        "—",
+        "Additional text below the balance in the default and output layouts.",
+      ],
+      [
+        "precision",
+        "number",
+        "—",
+        "Restrict entry to a decimal with this many fractional digits. Zero permits integers only.",
+      ],
+      [
+        "groupDigits",
+        "boolean",
+        "false",
+        "Show comma separators between thousands while the field has no focus. The form submits the ungrouped text.",
+      ],
+      [
+        "presets",
+        "ReactNode",
+        "—",
+        "Percentage actions for a centered amount or total.",
+      ],
+      [
+        "active",
+        "boolean",
+        "true",
+        "Reveal the presets. Hidden actions cannot receive focus.",
+      ],
+      [
+        "tone",
+        '"default" | "success" | "error"',
+        '"default"',
+        "Set the value color for a centered amount or total.",
+      ],
       [
         "asset",
         "ReactNode",
@@ -151,10 +206,74 @@ export const entries = [
         "Generated ID",
         "Connects the input to its visible label.",
       ],
-      ["placeholder", "string", '"0"', "Appears when the field is empty."],
+      [
+        "placeholder",
+        "string",
+        '"0" or "0.00"',
+        "Centered amounts and totals use two decimal places.",
+      ],
+    ],
+    parts: [
+      {
+        name: "AmountPair",
+        element: "div",
+        description: "Join two fields with a divider or a reverse action.",
+        props: [
+          [
+            "join",
+            '"reverse" | "plus"',
+            "Required",
+            "Choose a reverse button or a plus sign.",
+          ],
+          ["children", "ReactNode", "Required", "The two amount fields."],
+          [
+            "onReverse",
+            "() => void",
+            "For reverse",
+            "Swap the two values in your own state.",
+          ],
+          [
+            "reverseLabel",
+            "string",
+            '"Reverse amounts"',
+            "Accessible name of the reverse button.",
+          ],
+        ],
+      },
+      {
+        name: "AmountBalance",
+        element: "span or button",
+        description: "Show the balance as text or let the user apply it.",
+        props: [
+          ["icon", "ReactNode", "—", "Optional icon before the balance."],
+          ["tooltip", "ReactNode", "—", "More information on hover or focus."],
+          ["children", "ReactNode", "Required", "The balance to display."],
+          [
+            "onClick",
+            "MouseEventHandler",
+            "—",
+            "Provide a handler to make the balance a button.",
+          ],
+        ],
+      },
+      {
+        name: "AmountPresets",
+        element: "div",
+        description: "Offer four equal percentage buttons.",
+        props: [
+          [
+            "onSelect",
+            "(percent: number) => void",
+            "Required",
+            "Receives 25, 50, 75 or 100.",
+          ],
+          ["disabled", "boolean", "false", "Disable all four buttons."],
+        ],
+      },
     ],
     tip: "The field uses a text input with a decimal keyboard. The example uses cryptocurrency-icons for artwork. Keep partial decimals as text. Validate precision and limits before you accept the value.",
-    keywords: "token balance currency quantity number numeric decimal field",
+    keywords:
+      "token balance currency quantity number numeric decimal field fixed centered total pair swap deposit trade",
   },
   {
     name: "RadioGroup",

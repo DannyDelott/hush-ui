@@ -39,6 +39,14 @@ export function Quantity({ balance }: { balance: bigint | null }) {
 Use the input value as text until your application validates the decimal precision.
 Import `formatUnits` and `shortenAddress` from `hush-ui/format` to use the helpers without a React import.
 
+## Amount fields
+
+Use `AmountInput` with an asset selector for an editable amount. Choose `output` for the second side of a pair.
+Use `fixed` for deposits, `centered` for an amount with its ticker, and `total` for a right-aligned value.
+Set `precision` to limit fractional digits. Set `groupDigits` to group thousands when the input loses focus.
+`AmountPair` joins two fields with a plus sign or a reverse button.
+`AmountBalance` and `AmountPresets` let the application supply values without a wallet dependency.
+
 ## Colors and motion
 
 Use the [color palette](https://dannydelott.github.io/hush-ui/#Colors) to compare 23 roles across both themes.
@@ -48,6 +56,11 @@ The danger button and error alert have low contrast in light mode. Use a primary
 
 [RadioGroup](https://dannydelott.github.io/hush-ui/#RadioGroup/chart-time-range) and [Tabs](https://dannydelott.github.io/hush-ui/#Tabs/underline-tabs) share an animated selection indicator.
 The indicator moves immediately when the operating system requests reduced motion.
+
+Use `Disclosure` for a single section. Wrap related sections in `Accordion` to keep one open at a time.
+Set `multiple` to let each section open independently.
+Browsers that support intrinsic size transitions animate the panel. Other browsers preserve the native toggle.
+The panel and chevron respond immediately when the user requests reduced motion.
 
 ## Typography and layout
 

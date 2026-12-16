@@ -101,15 +101,161 @@
   .sh-disclosure > summary::-webkit-details-marker {
     display: none;
   }
-  .sh-disclosure > summary > svg:last-child {
+  .sh-accordion {
+    @apply w-full min-w-0;
+  }
+  .sh-accordion > .sh-disclosure + .sh-disclosure {
+    border-top: 1px solid var(--sh-edge);
+  }
+  .sh-disclosure > summary > svg,
+  .sh-receipt-arrows {
     flex: none;
+  }
+  .sh-disclosure[data-variant="default"] > summary > svg {
     color: var(--sh-muted);
   }
-  .sh-disclosure[open] > summary > svg:last-child {
-    transform: rotate(180deg);
+  .sh-disclosure[open] > summary > .sh-disclosure-arrow,
+  .sh-disclosure:not([open]) > summary > .sh-receipt-arrows > svg:last-child,
+  .sh-disclosure[open] > summary > .sh-receipt-arrows > svg:first-child {
+    rotate: 180deg;
+  }
+  .sh-disclosure[open] > summary > .sh-when-closed,
+  .sh-disclosure:not([open]) > summary > .sh-when-open {
+    display: none;
   }
   .sh-disclosure > div {
-    @apply pb-3;
+    padding-bottom: calc(0.75 * var(--sh-unit));
+  }
+  .sh-disclosure:is([data-variant="details"], [data-variant="receipt"])
+    > summary {
+    padding: 10px 12px;
+    border-radius: 5px;
+    color: var(--sh-label);
+    font-weight: 400;
+    font-size: calc(0.875 * var(--sh-unit));
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-disclosure[data-variant="receipt"] {
+    container-type: inline-size;
+  }
+  .sh-disclosure[data-variant="receipt"] > summary {
+    font-variant-numeric: normal;
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.35;
+    gap: 12px;
+  }
+  .sh-disclosure-meta {
+    margin-inline-start: auto;
+    color: var(--sh-muted);
+    white-space: nowrap;
+  }
+  @container (max-width:370px) {
+    .sh-disclosure[data-variant="receipt"] .sh-disclosure-meta {
+      display: none;
+    }
+  }
+  .sh-disclosure[data-variant="details"] > summary {
+    width: fit-content;
+    margin-inline-start: auto;
+    gap: 8px;
+  }
+  .sh-disclosure:is([data-variant="details"], [data-variant="receipt"])
+    > summary:hover {
+    background: color-mix(in srgb, var(--sh-text) 4%, transparent);
+    color: var(--sh-strong);
+  }
+  .sh-disclosure:is([data-variant="details"], [data-variant="receipt"]) > div {
+    padding: 10px 12px 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-disclosure[data-variant="question"] > summary {
+    padding-block: var(--sh-unit);
+    gap: var(--sh-unit);
+    color: var(--sh-action);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.55;
+  }
+  .sh-disclosure[data-variant="question"]:is([open], :hover, :focus-within)
+    > summary {
+    color: var(--sh-text);
+  }
+  .sh-disclosure[data-variant="question"] > div {
+    text-wrap: pretty;
+    padding-bottom: var(--sh-unit);
+    color: var(--sh-label);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+  .sh-disclosure:is([data-variant="inset"], [data-variant="inline"]) > summary {
+    font-size: calc(0.75 * var(--sh-unit));
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--sh-muted);
+    min-height: 0;
+  }
+  .sh-disclosure[data-variant="inline"] > summary {
+    width: fit-content;
+    min-height: calc(2 * var(--sh-unit));
+    gap: calc(0.25 * var(--sh-unit));
+  }
+  .sh-disclosure[data-variant="inline"] > summary:hover {
+    color: var(--sh-text);
+  }
+  .sh-disclosure[data-variant="inset"],
+  .sh-disclosure[data-variant="inline"] > div {
+    padding: calc(0.75 * var(--sh-unit));
+    background: var(--sh-fill);
+    border-radius: 20px;
+    border: 1px solid var(--sh-edge);
+  }
+  .sh-disclosure[data-variant="inset"] > div {
+    padding-bottom: 0;
+  }
+  .sh-disclosure:is([data-variant="inset"], [data-variant="inline"]) > div {
+    margin-top: calc(0.5 * var(--sh-unit));
+  }
+  @media (max-width: 799px), (pointer: coarse) {
+    .sh-disclosure:is([data-variant="inset"], [data-variant="inline"])
+      > summary {
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-disclosure > summary {
+      transition:
+        color 150ms ease-out,
+        background-color 150ms ease-out;
+    }
+    .sh-disclosure-arrow {
+      transition: rotate 150ms ease-out;
+    }
+    @supports (interpolate-size: allow-keywords) and
+      selector(details::details-content) {
+      .sh-disclosure::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        height: 0;
+        opacity: 0;
+        transition:
+          height 200ms ease-out,
+          opacity 200ms ease-out,
+          content-visibility 200ms allow-discrete;
+      }
+      .sh-disclosure[data-variant="question"]::details-content {
+        transition:
+          height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 180ms ease-out,
+          content-visibility 240ms allow-discrete;
+      }
+      .sh-disclosure[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
+      .sh-disclosure:not([open])::details-content {
+        interactivity: inert;
+      }
+    }
   }
   .sh-external {
     @apply inline-flex max-w-full items-center underline-offset-4;

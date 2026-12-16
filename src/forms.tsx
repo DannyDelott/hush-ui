@@ -1,3 +1,4 @@
+import { decimalText, validatePrecision } from "./decimal.js";
 import { Moon, Sun, X, Search } from "lucide-react";
 import {
   forwardRef,
@@ -127,12 +128,7 @@ export const NumericInput = forwardRef<
   { value, onValueChange, precision, className = "", ...props },
   ref,
 ) {
-  if (
-    precision !== undefined &&
-    (!Number.isSafeInteger(precision) || precision < 0)
-  ) {
-    throw new RangeError("Precision must be a nonnegative integer.");
-  }
+  validatePrecision(precision);
   return (
     <input
       {...props}
@@ -142,16 +138,8 @@ export const NumericInput = forwardRef<
       inputMode={precision === 0 ? "numeric" : "decimal"}
       value={value}
       onChange={(event) => {
-        const next = event.currentTarget.value.replace(",", ".");
-        if (!/^\d*(?:\.\d*)?$/.test(next)) return;
-        const point = next.indexOf(".");
-        if (
-          point !== -1 &&
-          precision !== undefined &&
-          (precision === 0 || next.length - point - 1 > precision)
-        )
-          return;
-        onValueChange(next);
+        const next = decimalText(event.currentTarget.value, precision);
+        if (next !== undefined) onValueChange(next);
       }}
     />
   );

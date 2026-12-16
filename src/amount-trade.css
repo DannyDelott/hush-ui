@@ -1,0 +1,182 @@
+@layer components {
+  .sh-amount-trade {
+    @apply flex flex-col min-w-0;
+    --sh-trade-gap: var(--sh-unit);
+    gap: var(--sh-trade-gap);
+    padding: var(--sh-trade-gap) var(--sh-unit);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: var(--sh-fill);
+    color: var(--sh-text);
+  }
+  .sh-amount-trade[data-variant="total"] {
+    --sh-trade-gap: calc(0.75 * var(--sh-unit));
+  }
+  .sh-amount-trade:focus-within {
+    outline: 2px solid var(--sh-strong);
+    border-color: var(--sh-field-line);
+    outline-offset: -2px;
+  }
+  .sh-amount-trade input {
+    @apply min-w-0 bg-transparent text-right tabular-nums;
+    border: 0;
+    padding: 0;
+    outline: none;
+    font-family: var(--sh-mono, "ABC Diatype Mono", monospace);
+    font-weight: 500;
+    line-height: 1.5;
+    color: inherit;
+  }
+  .sh-amount-trade input::placeholder {
+    color: var(--sh-muted);
+    opacity: 1;
+  }
+  .sh-amount-trade input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .sh-amount-trade[data-tone="success"] input {
+    color: var(--sh-success);
+  }
+  .sh-amount-trade[data-tone="error"] input,
+  .sh-amount-trade input[aria-invalid="true"] {
+    color: var(--sh-error);
+  }
+  .sh-amount-note {
+    @apply flex items-center tabular-nums;
+    color: var(--sh-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    gap: calc(0.375 * var(--sh-unit));
+  }
+  .sh-centered {
+    @apply flex flex-col items-center;
+    gap: calc(0.5 * var(--sh-unit));
+  }
+  .sh-centered label {
+    color: var(--sh-action);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .sh-centered [data-scale-container] {
+    @apply flex items-baseline justify-center w-full min-w-0;
+    font-size: var(--sh-amount-size, 32px);
+    gap: 0.25em;
+  }
+  .sh-centered input {
+    field-sizing: content;
+    max-width: 100%;
+    font-size: inherit;
+  }
+  .sh-centered [data-scale-container] > span {
+    color: var(--sh-muted);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+    max-width: 70%;
+  }
+  .sh-total {
+    @apply flex items-center;
+    gap: var(--sh-trade-gap);
+    min-height: 40px;
+  }
+  .sh-total > div {
+    @apply flex flex-col min-w-0;
+    overflow-wrap: anywhere;
+  }
+  .sh-total > div > span {
+    font-size: calc(0.875 * var(--sh-unit));
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .sh-total label {
+    color: var(--sh-muted);
+    font-size: calc(0.75 * var(--sh-unit));
+    margin-top: calc(0.125 * var(--sh-unit));
+    line-height: 1.35;
+  }
+  .sh-total input {
+    flex: 1;
+    font-size: var(--sh-amount-size, 20px);
+  }
+  .sh-preset-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0;
+  }
+  .sh-preset-panel[data-open="false"] {
+    margin-top: -16px;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .sh-amount-trade[data-variant="total"] .sh-preset-panel[data-open="false"] {
+    margin-top: -12px;
+  }
+  .sh-preset-panel > div {
+    overflow: hidden;
+  }
+  .sh-amount-presets {
+    display: flex;
+    gap: calc(0.375 * var(--sh-unit));
+  }
+  .sh-amount-presets .sh-chip {
+    @apply min-w-0 flex-1 justify-center rounded-full;
+    height: calc(3 * var(--sh-unit));
+    padding-inline: min(0.75em, 2vw);
+  }
+  .sh-amount-presets .sh-chip:focus-visible {
+    outline-color: var(--sh-text);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .sh-amount-trade:hover {
+      border-color: var(--sh-tint);
+    }
+    .sh-amount-presets .sh-chip:enabled:hover {
+      background: var(--sh-edge);
+      border-color: var(--sh-field-line);
+      color: var(--sh-text);
+    }
+  }
+  @media (max-width: 799px) {
+    .sh-centered [data-scale-container] {
+      font-size: 18px;
+    }
+    .sh-centered input {
+      min-height: 44px;
+    }
+    .sh-total input {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 359px) {
+    .sh-centered [data-scale-container] {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-amount-trade {
+      transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sh-preset-panel {
+      transition:
+        grid-template-rows 400ms ease,
+        opacity 400ms ease,
+        margin-top 400ms ease;
+    }
+    .sh-amount-trade input {
+      transition: color 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .sh-amount-trade label {
+      animation: sh-amount-label 600ms ease;
+    }
+  }
+  @keyframes sh-amount-label {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
