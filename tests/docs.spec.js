@@ -33,9 +33,9 @@ test("mobile navigation links to each example in both modes", async ({
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
-  await expect(page.locator(".grid a")).toHaveCount(12);
+  await expect(page.locator(".catalog-grid a")).toHaveCount(12);
   const links = await page
-    .locator(".grid a")
+    .locator(".catalog-grid a")
     .evaluateAll((nodes) => nodes.map((n) => n.hash));
   for (const mode of ["dark", "light"]) {
     for (const hash of links) {
@@ -143,4 +143,31 @@ test("a variation has a direct link", async ({ page }) => {
   await expect(
     page.getByRole("region", { name: "Button sizes" }),
   ).toBeInViewport();
+});
+
+test("form actions stay below the field and submit and reset its value", async ({
+  page,
+}) => {
+  for (const width of [1344, 360]) {
+    await page.setViewportSize({ width, height: 860 });
+    await page.goto("/#Button/form-actions");
+    const form = page
+      .getByRole("region", { name: "Form actions" })
+      .locator("form");
+    const field = form.getByLabel("Account name");
+    const apply = form.getByRole("button", { name: "Apply" });
+    const reset = form.getByRole("button", { name: "Reset" });
+    await field.fill("Travel");
+    const input = await field.boundingBox();
+    for (const action of [apply, reset]) {
+      const box = await action.boundingBox();
+      expect(box.y).toBeGreaterThan(input.y + input.height);
+      expect(box.height).toBe(44);
+    }
+    await apply.click();
+    await expect(form.locator("output")).toHaveText("Account: Travel");
+    await reset.click();
+    await expect(field).toHaveValue("");
+    await expect(form.locator("output")).toBeEmpty();
+  }
 });

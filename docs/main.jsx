@@ -321,7 +321,7 @@ function Detail({ entry }) {
           setup.
         </p>
       )}
-      <footer>
+      <footer className="page-links">
         {[-1, 1].map((delta) => {
           const other = items[index + delta];
           return other ? (
@@ -458,7 +458,7 @@ function Catalog() {
           </button>
         ))}
       </div>
-      <div className="grid">
+      <div className="catalog-grid">
         {items
           .filter((e) => filter === "All" || e.group === filter)
           .map((e) => (
@@ -597,7 +597,10 @@ function App() {
             onClick={() => toggle(false)}
           />
         )}
-        <nav className={open ? "open" : ""} aria-label="Documentation">
+        <nav
+          className={open ? "sidebar open" : "sidebar"}
+          aria-label="Documentation"
+        >
           <div className="search">
             <Search />
             <input
