@@ -40,6 +40,20 @@
   .sh-theme {
     color-scheme: dark;
     --sh-unit: 14.4px;
+    --sh-default-font: var(
+      --font-innovator,
+      "Innovator Grotesk VF",
+      "Innovator Grotesk",
+      Arial,
+      sans-serif
+    );
+    --sh-default-mono: var(
+      --font-diatype-mono,
+      "ABC Diatype Mono",
+      "ABC Diatype Mono Variable",
+      ui-monospace,
+      monospace
+    );
     --sh-field-line: rgb(255 255 255 / 36%);
     --sh-action: #d0cfcf;
     --sh-label: #b8b6b6;
@@ -67,8 +81,7 @@
     --sh-error: #fe514e;
     background: var(--sh-canvas);
     color: var(--sh-text);
-    font: 400 var(--sh-unit)/1.5
-      var(--sh-font, "Innovator Grotesk VF", Arial, sans-serif);
+    font: 400 var(--sh-unit)/1.5 var(--sh-font, var(--sh-default-font));
   }
   .sh-theme[data-mode="light"] {
     color-scheme: light;

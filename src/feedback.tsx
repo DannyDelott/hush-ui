@@ -7,16 +7,18 @@ type Tone = "neutral" | "success" | "warning" | "error";
 export function Alert({
   children,
   tone = "neutral",
+  className = "",
   title,
   action,
 }: {
   children: ReactNode;
   tone?: Tone;
   title?: string;
+  className?: string;
   action?: ReactNode;
 }) {
   return (
-    <div className="sh-alert" data-tone={tone}>
+    <div className={`sh-alert ${className}`} data-tone={tone}>
       <div role={tone === "error" ? "alert" : "status"}>
         {title && <strong>{title}</strong>}
         {children}

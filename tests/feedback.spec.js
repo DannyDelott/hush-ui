@@ -139,3 +139,36 @@ test("submitted steps keep a steady dot until confirmation", async ({
     "step",
   );
 });
+
+for (const [width, unit] of [
+  [390, 16],
+  [1280, 14.4],
+]) {
+  test(`feedback examples preserve responsive dimensions at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const sample = region(page, "Basic example");
+    await page.goto("/#Alert");
+    const alert = sample.getByRole("alert").locator("..");
+    await expect(alert).toHaveCSS("border-radius", "24px");
+    await expect(alert.locator("p")).toHaveCSS("font-size", unit + "px");
+    await expect(alert.locator("p")).toHaveCSS("font-weight", "300");
+    await page.goto("/#Skeleton");
+    const placeholder = sample.getByRole("status").locator(".sh-skeleton");
+    await expect(placeholder).toBeVisible();
+    const rect = await placeholder.boundingBox();
+    expect(rect.width).toBeCloseTo(unit * 5, 1);
+    expect(rect.height).toBeCloseTo(unit * 0.75, 1);
+    await page.goto("/#Progress");
+    const proof = page.getByRole("progressbar", {
+      name: "Estimated transaction progress",
+    });
+    await expect(proof).toBeVisible();
+    expect((await proof.boundingBox()).width).toBeCloseTo(unit * 6, 1);
+    await page.goto("/#Toast");
+    const toast = sample.locator(".sh-toast");
+    await expect(toast).toBeVisible();
+    expect((await toast.boundingBox()).height).toBeCloseTo(26 + unit * 2, 1);
+  });
+}

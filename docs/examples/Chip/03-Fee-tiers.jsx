@@ -6,11 +6,11 @@ export default function Example() {
   return (
     <fieldset className="w-full max-w-96">
       <legend className="mb-2 px-1 text-[13px] text-sh-muted">Fee tier</legend>
-      <div className="flex gap-2">
+      <div className="flex gap-[calc(var(--sh-unit)*0.5)]">
         {["0.05%", "0.3%", "1%"].map((rate) => (
           <Chip
             key={rate}
-            className="h-11 flex-1"
+            className="h-[calc(var(--sh-unit)*2.75)] flex-1"
             pressed={rate === fee}
             onPressedChange={() => setFee(rate)}
           >

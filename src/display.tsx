@@ -76,13 +76,14 @@ export function AssetPair({
 }
 
 export function AssetLabel({
+  className = "",
   symbol,
   src,
   size = "md",
   network,
-}: Asset & { size?: Size; network?: Asset }) {
+}: Asset & { size?: Size; network?: Asset; className?: string }) {
   return (
-    <span className="sh-asset-label">
+    <span className={`sh-asset-label ${className}`}>
       <span aria-hidden="true">
         <AssetIcon {...{ symbol, src, size, network }} />
       </span>
@@ -165,18 +166,20 @@ export function CopyButton({
 }
 
 export function Address({
+  className = "",
   value,
   head = 6,
   tail = 4,
   copyable = true,
 }: {
+  className?: string;
   value: string;
   head?: number;
   tail?: number;
   copyable?: boolean;
 }) {
   return (
-    <span className="sh-address">
+    <span className={`sh-address ${className}`}>
       <bdi title={value} aria-label={value}>
         {shortenAddress(value, head, tail)}
       </bdi>
@@ -200,7 +203,12 @@ export function FormattedNumber({
 }) {
   if (loading && value == null)
     return (
-      <span role="status" aria-label="Loading value">
+      <span
+        role="status"
+        aria-label="Loading value"
+        aria-busy="true"
+        className="sh-number-pending"
+      >
         <span
           className="sh-skeleton sh-number-placeholder"
           aria-hidden="true"
@@ -247,7 +255,9 @@ function useClock(active: boolean, end = Infinity) {
 export function TimeAgo({
   date,
   locale = "en",
+  format = "long",
 }: {
+  format?: "long" | "narrow";
   date: Instant;
   locale?: string;
 }) {
@@ -276,18 +286,20 @@ export function TimeAgo({
     <time dateTime={iso} title={iso}>
       {now == null
         ? iso
-        : new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(
-            Math.trunc(seconds / scale),
-            unit,
-          )}
+        : new Intl.RelativeTimeFormat(locale, {
+            numeric: "auto",
+            style: format,
+          }).format(Math.trunc(seconds / scale), unit)}
     </time>
   );
 }
 export function Countdown({
   until,
+  format = "clock",
   expired = "Expired",
 }: {
   until: Instant;
+  format?: "clock" | "seconds";
   expired?: ReactNode;
 }) {
   const end = timestamp(until);
@@ -301,24 +313,34 @@ export function Countdown({
       role="timer"
       dateTime={new Date(end).toISOString()}
     >
-      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      {format === "seconds"
+        ? new Intl.NumberFormat("en", {
+            style: "unit",
+            unit: "second",
+            unitDisplay: "long",
+          }).format(seconds)
+        : Math.floor(seconds / 60) +
+          ":" +
+          String(seconds % 60).padStart(2, "0")}
     </time>
   );
 }
 
 export function ListRow({
+  className = "",
   leading,
   children,
   description,
   trailing,
 }: {
+  className?: string;
   leading?: ReactNode;
   children: ReactNode;
   description?: ReactNode;
   trailing?: ReactNode;
 }) {
   return (
-    <div className="sh-row">
+    <div className={`sh-row ${className}`}>
       {leading}
       <div className="sh-row-body">
         {children}

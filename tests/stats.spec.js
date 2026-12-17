@@ -103,3 +103,25 @@ test("summary cells preserve desktop and phone spacing", async ({ page }) => {
     await expect(cell).toHaveCSS("gap", gap);
   }
 });
+
+test("market summary adapts to phone, tablet and desktop", async ({ page }) => {
+  await page.goto("/#Stats/market-summary");
+  const grid = page.locator('dl[aria-label="Market summary"]');
+  for (const [width, height, columns, font] of [
+    [390, 147, 2, 18],
+    [850, 159, 2, 20],
+    [1280, 80, 4, 22],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(grid).toHaveCSS("height", height + "px");
+    expect(
+      await grid.evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+      ),
+    ).toBe(columns);
+    await expect(grid.locator("dd > span").first()).toHaveCSS(
+      "font-size",
+      font + "px",
+    );
+  }
+});

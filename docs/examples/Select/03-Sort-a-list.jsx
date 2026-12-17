@@ -12,8 +12,8 @@ export default function Example() {
   const ranked = [...accounts].sort((a, b) => b[metric] - a[metric]);
   return (
     <div className="grid w-full max-w-80 gap-3">
-      <label className="flex flex-wrap items-center gap-2 text-xs">
-        Rank by
+      <label className="text-[calc(0.75*var(--sh-unit))] leading-[1.35]">
+        Rank by{" "}
         <Select
           value={metric}
           onChange={(event) => setMetric(event.target.value)}

@@ -22,7 +22,7 @@
     border: 0;
     padding: 0;
     outline: none;
-    font-family: var(--sh-mono, "ABC Diatype Mono", monospace);
+    font-family: var(--sh-mono, var(--sh-default-mono));
     font-weight: 500;
     line-height: 1.5;
     color: inherit;

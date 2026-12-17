@@ -75,13 +75,13 @@
     color: var(--sh-text);
     padding: 12px 14px;
     gap: 12px;
-    min-height: 58px;
     font-size: 15px;
     font-weight: 500;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
   .sh-toast[data-tone="neutral"] {
+    min-height: 58px;
     padding-inline-start: 18px;
   }
   .sh-toast > svg {
@@ -96,7 +96,7 @@
     font-weight: 400;
     color: var(--sh-strong);
     gap: calc(0.75 * var(--sh-unit));
-    min-height: 32px;
+    min-height: calc(2 * var(--sh-unit));
   }
   .sh-toast:not([data-tone="neutral"]) .sh-toast-actions {
     gap: calc(0.5 * var(--sh-unit));

@@ -5,7 +5,7 @@ export default function Example() {
   const [percent, setPercent] = useState(65);
   return (
     <div className="flex w-full max-w-80 flex-col items-center text-center">
-      <div className="mb-6 flex h-24 items-center [&>.sh-ring]:w-24 [&>.sh-ring]:text-[18px]">
+      <div className="mb-[calc(1.5*var(--sh-unit))] flex items-center [&>.sh-ring]:w-[calc(6*var(--sh-unit))] [&>.sh-ring]:text-[18px]">
         <Progress
           variant="ring"
           label="Estimated transaction progress"

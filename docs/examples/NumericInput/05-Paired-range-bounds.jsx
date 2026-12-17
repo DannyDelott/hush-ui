@@ -21,7 +21,7 @@ function Bound({ label, initial }) {
         value={value}
         onValueChange={setValue}
         precision={12}
-        className="mt-[calc(.25*var(--sh-unit))] block min-h-[calc(2*var(--sh-unit))] min-w-0 rounded-none border-0 bg-transparent p-0 font-[family-name:var(--sh-mono,monospace)] min-[800px]:text-[18px] font-medium text-sh-text"
+        className="mt-[calc(.25*var(--sh-unit))] block min-h-[calc(2*var(--sh-unit))] min-w-0 rounded-none border-0 bg-transparent p-0 font-[family-name:var(--sh-mono,var(--sh-default-mono))] min-[800px]:text-[18px] font-medium text-sh-text"
       />
     </label>
   );

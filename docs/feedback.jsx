@@ -18,6 +18,7 @@ export const feedbackEntries = [
     element: "div",
     props: [
       ["title", "string", "—", "Adds a heading above the message."],
+      ["className", "string", "—", "Set classes on the alert surface."],
       [
         "children",
         "ReactNode",

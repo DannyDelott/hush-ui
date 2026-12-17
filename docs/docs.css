@@ -1,5 +1,10 @@
+@font-face {
+  font-family: "Innovator Grotesk VF";
+  src: url("./fonts/InnovatorGroteskVF-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
 .docs {
-  --sh-font: "Inter Variable", Arial, sans-serif;
   --bar: 68px;
   min-height: 100vh;
 }
@@ -128,7 +133,7 @@
 }
 .search kbd {
   white-space: nowrap;
-  font: 500 11px "Inter Variable";
+  font: 500 11px var(--sh-font, var(--sh-default-font));
   border: 1px solid var(--sh-tint);
   border-radius: 5px;
   padding: 1px 4px;

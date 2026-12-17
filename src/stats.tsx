@@ -8,7 +8,7 @@ function StatsRoot({
   className = "",
   ...props
 }: ComponentPropsWithoutRef<"dl"> & {
-  variant?: "default" | "asset" | "compact";
+  variant?: "default" | "summary" | "asset" | "compact";
 }) {
   return (
     <dl {...props} data-variant={variant} className={`sh-stats ${className}`} />

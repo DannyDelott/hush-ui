@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import { Dropdown, IconStack } from "../../src/index.tsx";
+
+const sol = "./tokens/sol.png";
 
 const markets = [
   { label: "SOL/USDCx", icon: sol, fee: "0.30%" },

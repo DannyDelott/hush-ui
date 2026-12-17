@@ -2,22 +2,21 @@
   .sh-field {
     @apply grid w-full min-w-0;
     grid-template-columns: minmax(0, 1fr);
-    gap: calc(0.5 * var(--sh-unit));
-    color: var(--sh-text);
+    gap: calc(0.375 * var(--sh-unit));
+    color: var(--sh-action);
     font-size: var(--sh-unit);
     font-weight: 300;
-    line-height: 1.55;
+    line-height: 1.5;
   }
   .sh-field > span {
     color: var(--sh-muted);
-    font-size: 12px;
     overflow-wrap: anywhere;
   }
   .sh-field > [role="alert"] {
     color: var(--sh-error);
   }
   .sh-field-row,
-  .sh-select select,
+  select.sh-select,
   .sh-chip {
     @apply box-border;
     min-height: 44px;
@@ -33,7 +32,7 @@
     border: 1px solid transparent;
   }
   .sh-field-row > input,
-  .sh-select select {
+  select.sh-select {
     border: none;
     width: 100%;
     font: inherit;
@@ -85,14 +84,14 @@
     opacity: 0;
     pointer-events: none;
   }
-  .sh-select {
-    @apply inline-flex w-full min-w-0 items-center;
-  }
-  .sh-select select {
+  select.sh-select {
+    width: auto;
+    max-width: 100%;
     color-scheme: normal;
-    padding-inline: calc(0.75 * var(--sh-unit));
-    font-size: var(--sh-unit);
-    font-weight: 300;
+    padding: calc(0.5 * var(--sh-unit)) calc(0.75 * var(--sh-unit));
+    font-size: inherit;
+    font-kerning: normal;
+    font-weight: inherit;
     line-height: normal;
     border: 1px solid transparent;
     cursor: pointer;
@@ -186,8 +185,7 @@
     border-color: var(--sh-primary);
   }
   @media (hover: hover) {
-    .sh-choice:hover input:enabled + span,
-    .sh-select select:enabled:hover:where(:not([aria-invalid="true"])) {
+    .sh-choice:hover input:enabled + span {
       box-shadow: inset 0 0 0 1px var(--sh-field-line);
     }
     .sh-chip:enabled:hover,
@@ -196,6 +194,7 @@
       border-color: var(--sh-field-line);
       color: var(--sh-text);
     }
+    select.sh-select:enabled:hover,
     .sh-field-row:has(> input:enabled):hover {
       background: var(--sh-hover);
       border-color: var(--sh-tint);
@@ -208,33 +207,40 @@
   .sh-choice:has(input:disabled),
   .sh-chip:disabled,
   .sh-field-row:has(> input:disabled),
-  .sh-select:has(select:disabled) {
+  select.sh-select:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
-  .sh-select select:disabled,
   .sh-field-row > input:disabled {
     cursor: not-allowed;
   }
   .sh-choice input:focus-visible + span,
-  .sh-select select:focus-visible,
-  .sh-chip:focus-visible,
   .sh-search button:focus-visible,
-  .sh-field-row:has(> input:focus-visible) {
+  .sh-search:has(> input:focus-visible) {
     outline: 2px solid var(--sh-ring);
     outline-offset: 2px;
   }
+  .sh-chip:focus-visible {
+    outline: 2px solid var(--sh-text);
+    outline-offset: 3px;
+  }
+  select.sh-select:focus-visible {
+    outline: none;
+  }
+  select.sh-select:focus-visible,
   .sh-field-row:has(> input:focus) {
     border-color: var(--sh-field-line);
   }
   .sh-field-row:has(> input[aria-invalid="true"]),
-  .sh-select select[aria-invalid="true"] {
+  select.sh-select[aria-invalid="true"] {
     box-shadow: inset 0 0 0 1px var(--sh-error);
   }
   @media (max-width: 799px) {
     .sh-chip {
+      min-width: 44px;
       min-height: 44px;
     }
+    select.sh-select,
     .sh-field-row > input {
       font-size: 16px;
     }
@@ -242,7 +248,7 @@
   @media (forced-colors: active) {
     .sh-choice input + span,
     .sh-field-row,
-    .sh-select select {
+    select.sh-select {
       outline: 1px solid ButtonText;
     }
     .sh-choice [role="switch"] + span::before,
@@ -326,6 +332,7 @@
       transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
     }
     .sh-field-row,
+    select.sh-select,
     .sh-chip {
       transition-property: border-color, background-color, color;
       transition-duration: 150ms;

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Chip } from "../../../src/index.tsx";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+
+const sol = "./tokens/sol.png";
 
 const icons = { ETH: eth, SOL: sol, USDC: usdc };
 
@@ -13,15 +14,15 @@ export default function Example() {
       <div
         role="group"
         aria-label="Token shortcuts"
-        className="flex flex-wrap justify-center gap-2"
+        className="flex flex-wrap justify-center gap-[calc(var(--sh-unit)*0.5)]"
       >
         {Object.entries(icons).map(([symbol, src]) => (
-          <Chip
-            key={symbol}
-            className="min-h-11"
-            onClick={() => setSelected(symbol)}
-          >
-            <img src={src} alt="" width={24} height={24} />
+          <Chip key={symbol} onClick={() => setSelected(symbol)}>
+            <img
+              src={src}
+              alt=""
+              className="size-[calc(var(--sh-unit)*1.25)]"
+            />
             {symbol}
           </Chip>
         ))}

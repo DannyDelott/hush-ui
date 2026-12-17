@@ -61,8 +61,13 @@ export const displayEntries = [
     element: "span",
     description: "Show two related assets with overlapping icons.",
     props: [
-      ["first", assetType, "Required", "First asset, in front of the second."],
-      ["second", assetType, "Required", "Second asset, behind the first."],
+      ["first", assetType, "Required", "First asset in the pair."],
+      [
+        "second",
+        assetType,
+        "Required",
+        "Second asset. Its icon overlaps the first.",
+      ],
       size,
     ],
     tip: "Keep the icon order consistent with the pair name.",
@@ -73,7 +78,10 @@ export const displayEntries = [
     group: "Display",
     element: "span",
     description: "Show the full ticker beside an asset icon.",
-    props: assetProps,
+    props: [
+      ...assetProps,
+      ["className", "string", "—", "Set classes on the label."],
+    ],
     tip: "Add visible network names if users must distinguish two assets with the same ticker.",
     keywords: "symbol currency ticker token logo network",
   },
@@ -97,6 +105,7 @@ export const displayEntries = [
     description: "Shorten a long identifier and let users copy the full value.",
     props: [
       ["value", "string", "Required", "Complete address or identifier."],
+      ["className", "string", "—", "Set classes on the address container."],
       [
         "head",
         "number",
@@ -163,6 +172,12 @@ export const displayEntries = [
         "Date or Unix timestamp in milliseconds.",
       ],
       ["locale", "string", '"en"', "Language tag for the relative time."],
+      [
+        "format",
+        '"long" | "narrow"',
+        '"long"',
+        "Use narrow to abbreviate the time unit.",
+      ],
     ],
     tip: "Pass a stable timestamp. The component updates the relative time once per second.",
     keywords: "relative date elapsed timestamp past future locale",
@@ -178,6 +193,12 @@ export const displayEntries = [
         "Date | number",
         "Required",
         "Deadline as a Date or Unix timestamp in milliseconds.",
+      ],
+      [
+        "format",
+        '"clock" | "seconds"',
+        '"clock"',
+        "Show minutes and seconds or the total number of seconds.",
       ],
       [
         "expired",
@@ -197,6 +218,7 @@ export const displayEntries = [
       "Align a title and description with optional content on either side.",
     props: [
       ["children", "ReactNode", "Required", "Main content of the row."],
+      ["className", "string", "—", "Set classes on the row."],
       ["description", "ReactNode", "—", "Secondary text below the title."],
       ["leading", "ReactNode", "—", "Icon or content before the title."],
       [

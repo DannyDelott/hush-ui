@@ -181,7 +181,7 @@
     @apply relative inline-grid shrink-0 place-items-center;
     width: calc(4 * var(--sh-unit));
     aspect-ratio: 1;
-    font: 500 14px/1.5 var(--sh-mono, ui-monospace, monospace);
+    font: 500 14px/1.5 var(--sh-mono, var(--sh-default-mono));
     font-variant-numeric: tabular-nums;
   }
   .sh-ring > svg {

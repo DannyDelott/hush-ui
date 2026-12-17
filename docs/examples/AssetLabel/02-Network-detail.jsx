@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { AssetLabel, Dialog } from "../../../src/index.tsx";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+
+const sol = "./tokens/sol.png";
 
 const networks = [
   { symbol: "Ethereum", src: eth },

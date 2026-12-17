@@ -1,6 +1,7 @@
 import React from "react";
 import { AssetLabel } from "../../../src/index.tsx";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
+
+const sol = "./tokens/sol.png";
 
 export default function Example() {
   return (

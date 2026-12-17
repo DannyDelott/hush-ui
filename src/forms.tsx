@@ -110,11 +110,7 @@ export const Select = forwardRef<
   HTMLSelectElement,
   Omit<ComponentPropsWithoutRef<"select">, "multiple" | "size">
 >(function Select({ className = "", ...props }, ref) {
-  return (
-    <span className="sh-select">
-      <select {...props} className={className} ref={ref} />
-    </span>
-  );
+  return <select {...props} className={`sh-select ${className}`} ref={ref} />;
 });
 
 export const NumericInput = forwardRef<

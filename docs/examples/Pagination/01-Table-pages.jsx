@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import { IconStack, Pagination, Table } from "../../../src/index.tsx";
+
+const sol = "./tokens/sol.png";
 
 const markets = [
   { symbol: "ETH", icon: eth, fee: "0.05%" },

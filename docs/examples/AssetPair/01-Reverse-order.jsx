@@ -12,9 +12,9 @@ export default function Example() {
   ];
   const [first, second] = reverse ? assets.reverse() : assets;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-[calc(.75*var(--sh-unit))]">
       <AssetPair first={first} second={second} size="sm" />
-      <output className="flex items-center gap-2 text-[22px] font-medium">
+      <output className="flex items-center gap-[calc(.5*var(--sh-unit))] text-[22px] leading-[1.2] font-medium tracking-[-.02em] min-[800px]:text-[18px]">
         {first.symbol} <ArrowRight size={18} aria-hidden="true" />{" "}
         {second.symbol}
       </output>

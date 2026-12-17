@@ -37,7 +37,9 @@
     --diameter: 24px;
   }
   .sh-token > .sh-token {
-    @apply absolute -bottom-1 -right-1 box-border;
+    @apply absolute box-border;
+    bottom: calc(-0.25 * var(--sh-unit));
+    right: calc(-0.25 * var(--sh-unit));
     --diameter: 14px;
     font-size: 8px;
     border: 2px solid var(--sh-canvas);
@@ -129,8 +131,14 @@
     @apply tabular-nums;
     overflow-wrap: anywhere;
   }
-  .sh-number-placeholder {
-    @apply inline-block w-20 align-middle;
+  .sh-number-pending {
+    @apply inline-flex items-center align-middle;
+    height: 1lh;
+  }
+  .sh-number-placeholder.sh-skeleton {
+    @apply inline-block max-w-full;
+    width: 6ch;
+    height: 0.85em;
   }
   .sh-row,
   .sh-page-header {
@@ -173,6 +181,7 @@
   }
   .sh-copy > button {
     @apply inline-flex items-center justify-center cursor-pointer;
+    @apply motion-safe:transition;
     padding: calc(0.25 * var(--sh-unit));
     margin: calc(-0.25 * var(--sh-unit));
   }

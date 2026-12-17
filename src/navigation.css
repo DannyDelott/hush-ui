@@ -50,7 +50,9 @@
     --tab-start: 0px;
   }
   .sh-tabs[data-variant="underline"] > [role="tablist"] {
-    padding: 4px 12px;
+    padding: 4px 12px 5px;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px var(--sh-edge);
     background: var(--sh-panel);
   }
   .sh-tabs[data-variant="underline"] > [role="tablist"] > button {
@@ -89,10 +91,25 @@
     padding-top: 8px;
   }
   .sh-tabs > [role="tablist"] > button:focus-visible,
-  .sh-tabs > [role="tabpanel"]:focus-visible,
-  .sh-disclosure > summary:focus-visible {
+  .sh-tabs > [role="tabpanel"]:focus-visible {
     outline: 2px solid var(--sh-ring);
     outline-offset: -2px;
+  }
+  .sh-tabs[data-variant="underline"] > [role="tablist"] > button:focus-visible {
+    outline: 2px solid var(--sh-text);
+    outline-offset: 3px;
+  }
+  .sh-disclosure > summary:focus-visible {
+    outline: 2px solid var(--sh-ring);
+    outline-offset: 2px;
+  }
+  .sh-disclosure:is([data-variant="question"], [data-variant="inline"])
+    > summary:focus-visible {
+    outline-color: var(--sh-primary);
+  }
+  .sh-disclosure[data-variant="inset"] > summary:focus-visible {
+    outline-color: var(--sh-text);
+    outline-offset: 3px;
   }
   .sh-disclosure > summary {
     @apply flex cursor-pointer list-none items-center justify-between gap-3 font-medium;
@@ -161,8 +178,10 @@
   }
   .sh-disclosure:is([data-variant="details"], [data-variant="receipt"])
     > summary:hover {
+    color: var(--sh-text);
+  }
+  .sh-disclosure[data-variant="receipt"] > summary:hover {
     background: color-mix(in srgb, var(--sh-text) 4%, transparent);
-    color: var(--sh-strong);
   }
   .sh-disclosure:is([data-variant="details"], [data-variant="receipt"]) > div {
     padding: 10px 12px 2px;

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { AssetIcon, SearchInput } from "../../../src/index.tsx";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
+
+const sol = "./tokens/sol.png";
 
 const tokens = [
   { symbol: "ETH", name: "Ethereum", src: eth },

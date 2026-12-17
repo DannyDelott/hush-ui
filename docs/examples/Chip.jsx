@@ -7,12 +7,11 @@ export default function Example() {
     <div
       role="group"
       aria-label="Filter by chain"
-      className="flex flex-wrap gap-2"
+      className="flex flex-wrap gap-[calc(var(--sh-unit)*0.5)]"
     >
       {["All", "Ethereum", "Solana"].map((name) => (
         <Chip
           key={name}
-          className="min-h-11"
           pressed={name === chain}
           onPressedChange={() => setChain(name)}
         >

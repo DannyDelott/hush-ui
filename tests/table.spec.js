@@ -182,3 +182,43 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
     },
   );
 }
+
+test("market pairs keep compact headers and reflow metrics on phones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#Table/market-pairs");
+  const market = page.getByRole("table", { name: "Liquidity pools" });
+  const sort = market.getByRole("button", { name: "TVL" });
+  const row = market.locator("tbody tr").first();
+  await expect(sort).toHaveCSS("height", "44px");
+  await expect(sort).toHaveCSS("font-size", "12px");
+  await expect(sort).toHaveCSS("line-height", "18px");
+  await expect(sort.locator("svg")).toHaveCSS("width", "14px");
+  await expect(row.locator("td").first()).toHaveCSS("padding-block", "12px");
+  await expect(row.locator("td > div").first()).toHaveCSS("height", "44px");
+  await sort.click();
+  await expect(row).toContainText("SOL / USDCx");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const boxes = await row
+    .locator("td")
+    .evaluateAll((cells) => cells.map((cell) => cell.getBoundingClientRect()));
+  expect(boxes[0].width).toBeGreaterThan(3 * boxes[2].width);
+  expect(boxes[0].y).toBe(boxes[2].y);
+  expect(boxes[1].y).toBe(boxes[3].y);
+  expect(boxes[1].height).toBeGreaterThanOrEqual(42);
+  const label = await row
+    .locator("td")
+    .nth(1)
+    .evaluate((el) => {
+      const style = getComputedStyle(el, "::before");
+      return { content: style.content, lineHeight: style.lineHeight };
+    });
+  expect(label.content).toContain("TVL");
+  expect(label.lineHeight).toBe("18px");
+  expect(boxes[4].y).toBe(boxes[5].y);
+  await expect(market.getByRole("button", { name: "0.30%" })).toHaveCSS(
+    "line-height",
+    "18px",
+  );
+});

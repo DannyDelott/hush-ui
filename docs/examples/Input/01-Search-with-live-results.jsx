@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { Search } from "lucide-react";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import { Input } from "../../../src/index.tsx";
+
+const sol = "./tokens/sol.png";
 
 const assets = [
   { name: "Bitcoin", symbol: "BTC", src: btc },

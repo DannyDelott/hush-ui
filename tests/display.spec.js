@@ -116,3 +116,51 @@ test("a stack retains accessible names and AssetPair preserves its icon order", 
   );
   expect(left.right).toBeGreaterThan(right.left);
 });
+
+for (const width of [1280, 390]) {
+  test(
+    "asset and receipt layouts use the application scale at " + width,
+    async ({ page, context }) => {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+      await page.setViewportSize({ width, height: 860 });
+      const desktop = width >= 800;
+      const sample = page
+        .getByRole("region", { name: "Basic example" })
+        .locator(".stage");
+      await page.goto("/#AssetLabel");
+      const pill = sample.getByText("USDC", { exact: true });
+      await expect(pill).toHaveCSS("height", "32px");
+      await expect(pill).toHaveCSS("gap", "6px");
+      await expect(pill).toHaveCSS("font-size", "14px");
+      await page.goto("/#AssetPair");
+      const title = sample.getByRole("heading");
+      await expect(title).toHaveCSS("font-size", desktop ? "18px" : "22px");
+      await expect(title).toHaveCSS("gap", desktop ? "7.2px" : "8px");
+      await page.goto("/#ListRow");
+      await expect(sample.getByText("ETH", { exact: true })).toHaveCSS(
+        "font-size",
+        desktop ? "12.6px" : "14px",
+      );
+      await expect(sample.getByText("0x1234…5678", { exact: true })).toHaveCSS(
+        "font-size",
+        desktop ? "10.8px" : "12px",
+      );
+      await page.goto("/#ExternalLink");
+      const link = sample.getByRole("link").first();
+      await expect(link).toHaveCSS("font-size", desktop ? "10.8px" : "12px");
+      await expect(link).toHaveCSS("border-radius", "20px");
+      await page.goto("/#Address");
+      const address = sample.locator("bdi").locator("..");
+      await expect(address).toHaveCSS("height", "44px");
+      await address.click({ position: { x: 20, y: 22 } });
+      await expect(sample.getByRole("status")).toHaveText("Copied");
+      await page.goto("/#FormattedNumber");
+      const loading = page.getByRole("status", { name: "Loading value" });
+      await expect(loading).toHaveAttribute("aria-busy", "true");
+      expect((await loading.locator("span").boundingBox()).height).toBeCloseTo(
+        (desktop ? 14.4 : 16) * 0.85,
+        1,
+      );
+    },
+  );
+}

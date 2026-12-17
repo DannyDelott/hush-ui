@@ -4,7 +4,7 @@
   .sh-data-text {
     margin: 0;
     overflow-wrap: anywhere;
-    font-family: var(--sh-font, "Innovator Grotesk VF", Arial, sans-serif);
+    font-family: var(--sh-font, var(--sh-default-font));
   }
   .sh-heading {
     font-size: calc(1.75 * var(--sh-unit));
@@ -69,7 +69,7 @@
   }
   .sh-data-text[data-variant="metric"],
   .sh-data-text[data-variant="amount"] {
-    font-family: var(--sh-mono, ui-monospace, monospace);
+    font-family: var(--sh-mono, var(--sh-default-mono));
     font-size: calc(1.125 * var(--sh-unit));
     font-weight: 600;
     line-height: 1.4;

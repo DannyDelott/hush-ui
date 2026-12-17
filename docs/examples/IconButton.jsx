@@ -14,7 +14,7 @@ export default function Example() {
       </span>
       <IconButton
         aria-label="Reverse swap direction"
-        className="relative size-10 min-h-10 border-4 border-sh-canvas after:absolute after:-inset-1 active:scale-[0.96]"
+        className="relative size-11 min-h-11 border-4 border-sh-canvas after:absolute after:-inset-1 hover:border-sh-text/24 hover:bg-sh-fill hover:text-sh-text active:transform-[scale(.96)] min-[800px]:pointer-fine:size-10 min-[800px]:pointer-fine:min-h-10"
         variant="secondary"
         onClick={() => setReversed(!reversed)}
       >

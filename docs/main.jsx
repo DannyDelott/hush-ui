@@ -24,7 +24,6 @@ import {
   Star,
 } from "lucide-react";
 const Source = React.lazy(() => import("./source.jsx"));
-import "@fontsource-variable/inter";
 import {
   Theme,
   ThemeSwitch,
@@ -146,7 +145,7 @@ function Setup() {
       <h2>Install the package</h2>
       <p>
         Install the tagged release from GitHub. The package includes TypeScript
-        declarations and a single stylesheet.
+        declarations, component styles and an optional font stylesheet.
       </p>
       <Block
         lang="shell"
@@ -166,18 +165,37 @@ function Setup() {
           'import { Theme, Button } from "hush-ui";\n\nexport default function App() {\n  return (\n    <Theme mode="light">\n      <Button onClick={() => alert("Saved")}>Save</Button>\n    </Theme>\n  );\n}'
         }
       />
-      <h2>Choose fonts</h2>
+      <aside
+        role="note"
+        aria-label="Font setup"
+        className="my-6 flex items-start gap-3 rounded-2xl border border-sh-tint bg-sh-panel p-5"
+      >
+        <Info size={18} aria-hidden className="mt-1 shrink-0" />
+        <div>
+          <strong>Fonts are separate</strong>
+          <p>
+            These docs use Innovator Grotesk VF. Hush UI also supports ABC
+            Diatype Mono for numeric data. The package excludes both fonts. Use
+            your own licensed copies to match the type and spacing.
+          </p>
+        </div>
+      </aside>
+      <h2>Set the fonts</h2>
       <p>
-        Set <code>--sh-font</code> and <code>--sh-mono</code> on your theme to
-        use your own fonts. These docs use Inter. The package includes no font
-        files.
+        Hush UI reads <code>--font-innovator</code> and{" "}
+        <code>--font-diatype-mono</code> from your app. If your app already sets
+        these variables, skip this step.
       </p>
-      <Block
-        lang="css"
-        text={
-          '.sh-theme {\n  --sh-font: "Inter", sans-serif;\n  --sh-mono: ui-monospace, monospace;\n}'
-        }
-      />
+      <p>
+        Otherwise, put <code>InnovatorGroteskVF-VF.ttf</code> and{" "}
+        <code>ABCDiatypeMonoVariable.ttf</code> in <code>public/fonts/</code>.
+        Add this import beside the theme imports.
+      </p>
+      <Block lang="css" text={'@import "hush-ui/fonts.css";'} />
+      <p>
+        To use different fonts, set <code>--sh-font</code> and{" "}
+        <code>--sh-mono</code> on your theme.
+      </p>
       <p>
         See <a href="#Heading">Heading</a>, <a href="#Text">Text</a> and{" "}
         <a href="#DataText">Data Text</a> for the type scale.
@@ -351,6 +369,17 @@ function Detail({ entry }) {
         <p>
           Install the example icons with{" "}
           <code>npm install cryptocurrency-icons</code>.
+        </p>
+      )}
+      {[entry, ...entry.variations].some((v) =>
+        v.code.includes("./tokens/sol.png"),
+      ) && (
+        <p>
+          Save the{" "}
+          <a href="./tokens/sol.png" download>
+            Solana icon
+          </a>{" "}
+          in <code>public/tokens/</code>.
         </p>
       )}
       {[entry, ...entry.variations].some((v) =>

@@ -98,6 +98,9 @@ test("underline tabs mark only the active label and follow the selection", async
       };
     });
   await expect(history).toHaveCSS("font-size", "13px");
+  await history.focus();
+  await expect(history).toHaveCSS("outline", "2px solid rgb(255, 255, 255)");
+  await expect(history).toHaveCSS("outline-offset", "3px");
   expect(await marker(history)).toEqual({ height: "1px", matches: true });
   await mine.click();
   await expect(group.getByRole("tabpanel")).toHaveText("2 trades today");

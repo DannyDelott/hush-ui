@@ -20,12 +20,14 @@ function DialogRoot({
   title,
   variant = "modal",
   transitionKey,
+  divided = false,
   children,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   transitionKey?: string;
+  divided?: boolean;
   variant?: "modal" | "sheet" | "fullscreen";
   children: ReactNode;
 }) {
@@ -71,6 +73,7 @@ function DialogRoot({
       className="sh-dialog"
       ref={ref}
       data-variant={variant}
+      data-divided={divided || undefined}
       aria-labelledby={heading}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -93,7 +96,7 @@ function DialogRoot({
       }}
     >
       <div className="sh-dialog-header">
-        <Heading size="sm" id={heading}>
+        <Heading size={divided ? "title" : "sm"} id={heading}>
           {title}
         </Heading>
         <IconButton
@@ -101,7 +104,7 @@ function DialogRoot({
           aria-label="Close"
           onClick={() => onOpenChange(false)}
         >
-          <X size={18} aria-hidden="true" />
+          <X size={divided ? 14 : 18} aria-hidden="true" />
         </IconButton>
       </div>
       <div className="sh-dialog-content">
@@ -343,9 +346,13 @@ export function Tooltip({
 
 export function Popover({
   trigger: content,
+  className = "",
+  triggerClassName,
   children,
 }: {
   trigger: ReactNode;
+  className?: string;
+  triggerClassName?: string;
   children: ReactNode;
 }) {
   const { id, trigger, panel, expanded } = useFloatingPanel("popover");
@@ -353,6 +360,7 @@ export function Popover({
     <>
       <Button
         ref={trigger}
+        className={triggerClassName}
         variant="secondary"
         aria-controls={id}
         aria-expanded={expanded}
@@ -360,7 +368,7 @@ export function Popover({
         {content}
       </Button>
       <div
-        className="sh-floating sh-popover"
+        className={`sh-floating sh-popover ${className}`}
         id={id}
         ref={panel}
         popover="auto"

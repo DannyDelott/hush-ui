@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.5.1
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.5.2
 ```
 
 Add these imports to the stylesheet that Tailwind processes.
@@ -70,8 +70,12 @@ The panel and chevron respond immediately when the user requests reduced motion.
 
 Use [Heading](https://dannydelott.github.io/hush-ui/#Heading) for the document outline.
 Use [Text](https://dannydelott.github.io/hush-ui/#Text) for prose and [DataText](https://dannydelott.github.io/hush-ui/#DataText) for numbers.
+> **Fonts are separate.** The docs use Innovator Grotesk VF under license. The package does not include a font license or font files.
+
 Set `--sh-font` and `--sh-mono` on your theme to use your own fonts.
-The package includes no font files.
+Hush UI reads `--font-innovator` and `--font-diatype-mono` from the host.
+For self-hosted fonts, put licensed copies of `InnovatorGroteskVF-VF.ttf` and `ABCDiatypeMonoVariable.ttf` in `public/fonts/`.
+Add `@import "hush-ui/fonts.css";` beside the theme import. The package excludes the font files.
 
 Use [Card](https://dannydelott.github.io/hush-ui/#Card) alone or compose its header, title, description, body, actions and footer.
 [Dialog](https://dannydelott.github.io/hush-ui/#Dialog) includes a title and close button. Add a body and footer for longer forms.
@@ -102,6 +106,7 @@ For example, set `--sh-font` on `.sh-theme` to use your own font.
 ## Develop
 
 Run `npm ci`, then `npm run dev` to open the docs. Press Command+K or Control+K to search.
+Run `npm run docs:fonts -- /path/to/fonts` for a private preview with the application fonts. Keep the output in `.private/`.
 Run `npm run docs:build` to build the static site in `site/`.
 Each push to `main` publishes the docs to GitHub Pages. The site install command uses the exact commit that built the examples.
 Open tabs check for updates every five minutes and when you return to the tab. Select **Refresh** to load the update.

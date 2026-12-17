@@ -26,6 +26,12 @@ export const overlayEntries = [
         "Sets the visible heading and accessible name.",
       ],
       [
+        "divided",
+        "boolean",
+        "false",
+        "Add a header divider and let the body use the full width.",
+      ],
+      [
         "transitionKey",
         "string",
         "—",
@@ -88,6 +94,8 @@ export const overlayEntries = [
       "Open a small panel near its trigger without interrupting the page.",
     props: [
       trigger,
+      ["className", "string", "—", "Set classes on the panel."],
+      ["triggerClassName", "string", "—", "Set classes on the trigger button."],
       [
         "children",
         "ReactNode",

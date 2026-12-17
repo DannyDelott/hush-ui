@@ -12,7 +12,9 @@
   }
   .sh-dialog {
     @apply fixed inset-0 m-auto overflow-auto overscroll-contain rounded-3xl;
-    padding: calc(1.25 * var(--sh-unit));
+    &:not([data-divided]) {
+      padding: calc(1.25 * var(--sh-unit));
+    }
     width: min(440px, calc(100% - 2rem));
     border: 0;
     box-shadow: 0 24px 80px rgb(0 0 0 / 64%);
@@ -39,8 +41,23 @@
     display: contents;
   }
   @media (max-width: 799px) {
-    .sh-dialog[data-variant="fullscreen"] > .sh-dialog-content {
+    .sh-dialog[data-variant="fullscreen"]:not([data-divided])
+      > .sh-dialog-content {
       @apply block overflow-auto;
+    }
+  }
+  .sh-dialog[data-divided] {
+    @apply flex-col overflow-hidden px-0;
+    &[open] {
+      display: flex;
+    }
+    > .sh-dialog-header {
+      @apply shrink-0 mb-0 border-b border-sh-edge;
+      min-height: calc(5 * var(--sh-unit));
+      padding-inline: calc(1.25 * var(--sh-unit));
+    }
+    > .sh-dialog-content {
+      @apply flex flex-col min-h-0 flex-1 overflow-auto;
     }
   }
   .sh-dialog-frame > div {

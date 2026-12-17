@@ -7,7 +7,11 @@ export default function Example() {
   const [price, setPrice] = useState("250");
   return (
     <div className="grid w-full max-w-96 gap-3">
-      <Chip className="h-11" pressed={fullRange} onPressedChange={setFullRange}>
+      <Chip
+        className="h-[calc(2.75*var(--sh-unit))]"
+        pressed={fullRange}
+        onPressedChange={setFullRange}
+      >
         Full Range
       </Chip>
       <AmountInput

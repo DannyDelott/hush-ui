@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import sol from "cryptocurrency-icons/svg/color/sol.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import { DataText, Dropdown, IconStack, Text } from "../../../src/index.tsx";
+
+const sol = "./tokens/sol.png";
 
 const pairs = [
   { symbol: "SOL", icon: sol, fee: "0.30%" },

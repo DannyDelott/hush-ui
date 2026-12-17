@@ -8,9 +8,9 @@ export const statsEntries = [
     props: [
       [
         "variant",
-        '"default" | "asset" | "compact"',
+        '"default" | "summary" | "asset" | "compact"',
         '"default"',
-        "Choose a summary strip, an asset breakdown or a borderless detail layout.",
+        "Use summary for a dense grid of metrics, asset for token amounts and compact for borderless details.",
       ],
     ],
     parts: [
