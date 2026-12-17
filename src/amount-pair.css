@@ -58,7 +58,7 @@
       width: calc(0.875 * var(--sh-unit));
     }
   }
-  .sh-amount[data-variant="output"] input {
+  .sh-amount[data-variant="output"] > .sh-amount-row > input {
     color: var(--sh-action);
   }
   .sh-amount > .sh-amount-meta {

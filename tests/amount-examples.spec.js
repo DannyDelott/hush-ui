@@ -4,6 +4,11 @@ for (const width of [360, 1280]) {
     "amount controls keep asset artwork and balances at " + width + "px",
     async ({ page }) => {
       await page.setViewportSize({ width, height: 840 });
+      await page.goto("/#SearchInput");
+      const searchSize = await page
+        .getByRole("searchbox", { name: "Search markets" })
+        .first()
+        .evaluate((input) => getComputedStyle(input).fontSize);
       await page.goto("/#AmountInput");
       const example = (id) =>
         page.locator('section[id="AmountInput/' + id + '"] .stage');
@@ -35,7 +40,9 @@ for (const width of [360, 1280]) {
       await expect(asset.locator("svg")).toBeVisible();
       await asset.press("Enter");
       const dialog = page.getByRole("dialog");
-      await dialog.getByRole("searchbox").fill("Ethereum");
+      const search = dialog.getByRole("searchbox");
+      await expect(search).toHaveCSS("font-size", searchSize);
+      await search.fill("Ethereum");
       await dialog.getByRole("button", { name: /ETH/ }).click();
       await expect(
         to.getByRole("button", { name: "ETH", exact: true }),
