@@ -18,11 +18,7 @@ export default function Example() {
       >
         {Object.entries(icons).map(([symbol, src]) => (
           <Chip key={symbol} onClick={() => setSelected(symbol)}>
-            <img
-              src={src}
-              alt=""
-              className="size-[calc(var(--sh-unit)*1.25)]"
-            />
+            <img src={src} alt="" />
             {symbol}
           </Chip>
         ))}

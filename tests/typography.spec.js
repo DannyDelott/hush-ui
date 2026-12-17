@@ -50,3 +50,27 @@ test("data text keeps precise digits and aligns numeric columns", async ({
     "tabular-nums",
   );
 });
+
+test("text tones follow the selected theme", async ({ page }) => {
+  for (const [mode, label, muted, success] of [
+    ["dark", "rgb(184, 182, 182)", "rgb(160, 158, 158)", "rgb(19, 188, 128)"],
+    ["light", "rgb(91, 89, 89)", "rgb(112, 110, 110)", "rgb(11, 122, 82)"],
+  ]) {
+    await page.goto("/#Text");
+    await page.evaluate((mode) => localStorage.setItem("mode", mode), mode);
+    await page.reload();
+    const basic = page.getByRole("region", { name: "Basic example" });
+    await expect(basic.getByRole("paragraph")).toHaveCSS("color", label);
+    await page.goto("/#DataText");
+    const example = page.getByRole("region", { name: "Metric and time" });
+    await expect(example.getByText("1 ALEO =")).toHaveCSS("color", muted);
+    await expect(example.getByText("USDCx", { exact: true })).toHaveCSS(
+      "color",
+      muted,
+    );
+    await expect(example.getByText("+0.0021 USDCx")).toHaveCSS(
+      "color",
+      success,
+    );
+  }
+});

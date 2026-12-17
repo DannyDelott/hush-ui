@@ -56,3 +56,13 @@
     }
   }
 }
+
+@layer components {
+  .sh-card[data-flush] {
+    overflow: hidden;
+    padding: 0;
+  }
+  .sh-card-actions[role="group"] .sh-button:not(.sh-icon)[data-size="sm"] {
+    padding-inline: 12px;
+  }
+}

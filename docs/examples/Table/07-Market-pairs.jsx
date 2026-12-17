@@ -1,7 +1,13 @@
 import React, { useState } from "react";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
-import { IconStack, SortHeader, Table, Tooltip } from "../../../src/index.tsx";
+import {
+  Button,
+  IconStack,
+  SortHeader,
+  Table,
+  Tooltip,
+} from "../../../src/index.tsx";
 
 const sol = "./tokens/sol.png";
 
@@ -37,9 +43,10 @@ export default function Example() {
     <Table
       label="Liquidity pools"
       mobileLayout="grid"
-      className="text-sm tabular-nums min-[800px]:min-w-[1080px]"
+      variant="metrics"
+      className="min-[800px]:min-w-[1080px]"
     >
-      <thead className="text-xs/4.5 whitespace-nowrap [&_th]:h-11 [&_button]:min-h-11 [&_button]:rounded-none [&_svg]:size-3.5">
+      <thead>
         <tr>
           <th
             scope="col"
@@ -71,7 +78,7 @@ export default function Example() {
           </th>
         </tr>
       </thead>
-      <tbody className="min-[800px]:[&_td]:h-[68px] min-[800px]:[&_td]:py-3 max-[800px]:[&_td]:min-h-[42px] max-[800px]:[&_td]:content-center [&_[data-label]::before]:leading-4.5">
+      <tbody>
         {rows.map(
           ({ symbol, icon, fee, tvl, apr, volume, weekly, fees }, index) => (
             <tr
@@ -95,12 +102,13 @@ export default function Example() {
                       {symbol} / USDCx
                     </span>
                     <Tooltip label="Fee on each swap in this pool">
-                      <button
-                        type="button"
-                        className="cursor-help justify-self-start text-xs/4.5 text-sh-muted"
+                      <Button
+                        variant="help"
+                        size="sm"
+                        className="justify-self-start"
                       >
                         {fee}
-                      </button>
+                      </Button>
                     </Tooltip>
                   </div>
                 </div>

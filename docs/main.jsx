@@ -87,6 +87,8 @@ const matches = (entry, q) =>
     .toLowerCase()
     .includes(q.trim().toLowerCase());
 const route = () => {
+  if (location.hash === "#Input/search-with-live-results")
+    history.replaceState(null, "", "#SearchInput/search-with-live-results");
   const name = location.hash.slice(1).split("/")[0];
   if (name === "Badge") return "Chip";
   if (name === "EmptyState") return "NonIdealState";
@@ -273,7 +275,14 @@ function Reference({ entry, utility = false, part = false }) {
             : entry.name === "AmountInput"
               ? "a labelled "
               : ""}
-          <code>&lt;{entry.element}&gt;</code>.
+          <code>&lt;{entry.element}&gt;</code>
+          {entry.name === "ListRow" && (
+            <>
+              {" "}
+              or <code>&lt;button&gt;</code> with <code>as="button"</code>
+            </>
+          )}
+          .
           {entry.props.length === 0 &&
             !part &&
             " This component has no custom props."}
@@ -298,13 +307,12 @@ function Reference({ entry, utility = false, part = false }) {
                         <code>{name}</code>
                         {value === "Required" && <small>Required</small>}
                         <Tooltip label={description}>
-                          <button
-                            type="button"
-                            className="sh-info"
+                          <IconButton
+                            variant="info"
                             aria-label={"About " + name}
                           >
                             <Info size={11} aria-hidden="true" />
-                          </button>
+                          </IconButton>
                         </Tooltip>
                       </div>
                     ) : (

@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.6.1
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.7.0
 ```
 
 Add these imports to the stylesheet that Tailwind processes.
@@ -79,6 +79,19 @@ Add `@import "hush-ui/fonts.css";` beside the theme import. The package excludes
 
 Use [Card](https://dannydelott.github.io/hush-ui/#Card) alone or compose its header, title, description, body, actions and footer.
 [Dialog](https://dannydelott.github.io/hush-ui/#Dialog) includes a title and close button. Add a body and footer for longer forms.
+
+## Button sizes and layout
+
+Use `size` for padding, height and text. Use `variant` for appearance and `fullWidth` to fill the container.
+Set the maximum width and gaps on the parent. Use `Button.Link` for navigation.
+
+```tsx
+<div className="w-full max-w-md">
+  <Button size="xl" fullWidth onClick={connect}>
+    Connect Wallet
+  </Button>
+</div>
+```
 
 ## Tooltip composition
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "../../src/index.tsx";
+import { Card, DataText } from "../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -9,7 +9,9 @@ export default function Example() {
         <span className="text-sh-success text-xs">Available</span>
         <Card.Description>Personal account</Card.Description>
       </Card.Header>
-      <Card.Body className="text-2xl tabular-nums">1.25 ETH</Card.Body>
+      <Card.Body>
+        <DataText variant="amount">1.25 ETH</DataText>
+      </Card.Body>
       <Card.Footer>Updated at 10:25 UTC</Card.Footer>
     </Card>
   );

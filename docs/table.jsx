@@ -7,6 +7,18 @@ export const tableEntries = [
       "Show rows in a table with a choice of horizontal scroll or a two-column grid on phones.",
     props: [
       [
+        "flush",
+        "boolean",
+        "false",
+        "Remove the outer border and radius inside a card.",
+      ],
+      [
+        "variant",
+        '"default" | "numeric" | "metrics"',
+        '"default"',
+        "Numeric aligns digits. Metrics adds a shorter header and room for two lines per row.",
+      ],
+      [
         "label",
         "string",
         "Required",

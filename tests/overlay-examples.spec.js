@@ -31,6 +31,9 @@ for (const width of [1280, 390]) {
       await expect(dialog.getByRole("button", { name: /Bitcoin/ })).toHaveCount(
         0,
       );
+      const row = dialog.getByRole("button", { name: /Ethereum/ });
+      await expect(row).toHaveAttribute("aria-pressed", "true");
+      await expect(row).toContainText("12.345678");
       await search.clear();
       await shortcut.click();
       await expect(dialog).toBeHidden();
@@ -71,6 +74,10 @@ for (const width of [1280, 390]) {
       await field.fill("2");
       await expect(example.getByRole("alert")).toHaveCount(0);
       await expect(example.getByRole("status")).toHaveText("2.00%");
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await page.keyboard.press("Escape");
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await expect(field).toBeHidden();
     },
   );
 }

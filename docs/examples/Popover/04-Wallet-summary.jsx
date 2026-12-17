@@ -17,21 +17,17 @@ export default function Example() {
         </span>
       }
     >
-      <div className="grid text-sm">
+      <div className="grid gap-1 text-sm">
         <Address value={account} />
         <ExternalLink
-          className="min-h-11"
+          variant="menu"
           href={"https://etherscan.io/address/" + account}
         >
           View on explorer
         </ExternalLink>
-        <button
-          type="button"
-          className="flex min-h-11 cursor-pointer items-center gap-2 text-sh-error"
-          onClick={() => setConnected(false)}
-        >
+        <Button variant="danger" onClick={() => setConnected(false)}>
           <LogOut size={12} aria-hidden="true" /> Disconnect
-        </button>
+        </Button>
       </div>
     </Popover>
   );

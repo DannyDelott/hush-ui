@@ -17,8 +17,9 @@ export default function Example() {
   const [expanded, setExpanded] = useState(true);
   const content = useId();
   return (
-    <div className="grid w-full min-w-0 [&_h1]:text-xl [&_h1]:text-sh-muted [&_header]:items-center [&_header>div:first-child]:basis-auto">
+    <div className="grid w-full min-w-0">
       <PageHeader
+        variant="section"
         title="Assets"
         actions={
           <div className="flex items-center gap-2">

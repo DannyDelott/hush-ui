@@ -6,13 +6,14 @@ export default function Example() {
   const [saved, setSaved] = useState("");
   return (
     <form
-      className="grid w-full max-w-96 gap-3 [&_label]:flex-1"
+      className="grid w-full max-w-96 gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         setSaved(new FormData(event.currentTarget).get("range"));
       }}
     >
       <RadioGroup
+        fullWidth
         label="Price range"
         name="range"
         value={range}

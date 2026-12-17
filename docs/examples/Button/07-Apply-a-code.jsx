@@ -16,7 +16,8 @@ export default function Example() {
         <Input
           aria-label="Referrer code"
           placeholder="Enter referrer code"
-          className="min-w-0 flex-1 basis-36 font-mono text-sm"
+          variant="code"
+          className="min-w-0 flex-1 basis-36"
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
           spellCheck={false}

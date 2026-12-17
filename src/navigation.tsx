@@ -193,11 +193,13 @@ export const Disclosure = forwardRef<HTMLDetailsElement, DisclosureProps>(
 );
 
 export function ExternalLink({
+  variant = "inline",
   href,
   children,
   className = "",
   ...props
 }: Omit<ComponentPropsWithoutRef<"a">, "href" | "rel" | "target"> & {
+  variant?: "inline" | "reference" | "menu" | "address";
   href: string | null;
 }) {
   if (!href) return <span className={className}>{children}</span>;
@@ -205,6 +207,7 @@ export function ExternalLink({
     <a
       {...props}
       className={`sh-external ${className}`}
+      data-variant={variant}
       href={href}
       rel="noopener noreferrer"
       target="_blank"

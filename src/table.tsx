@@ -17,17 +17,28 @@ import { IconButton } from "./controls.js";
 
 type TableProps = ComponentPropsWithoutRef<"table"> & {
   label: string;
+  flush?: boolean;
+  variant?: "default" | "numeric" | "metrics";
   compact?: boolean;
   mobileLayout?: "scroll" | "grid";
 };
 
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
-  { label, compact = false, mobileLayout = "scroll", className = "", ...props },
+  {
+    label,
+    flush = false,
+    variant = "default",
+    compact = false,
+    mobileLayout = "scroll",
+    className = "",
+    ...props
+  },
   ref,
 ) {
   return (
     <div
       className="sh-table-scroll"
+      data-flush={flush || undefined}
       role="region"
       aria-label={label}
       tabIndex={0}
@@ -44,6 +55,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
         ref={ref}
         aria-label={label}
         className={`sh-table ${className}`}
+        data-variant={variant}
         data-compact={compact}
         data-mobile={mobileLayout}
         {...props}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Alert } from "../../../src/index.tsx";
+import { Alert, Button } from "../../../src/index.tsx";
 
 export default function Example() {
   const [loaded, setLoaded] = useState(false);
@@ -9,13 +9,9 @@ export default function Example() {
     <Alert
       tone="error"
       action={
-        <button
-          type="button"
-          className="cursor-pointer text-sh-strong underline underline-offset-4"
-          onClick={() => setLoaded(true)}
-        >
+        <Button variant="ghost" size="sm" onClick={() => setLoaded(true)}>
           Retry
-        </button>
+        </Button>
       }
     >
       <span className="text-sh-label">Your balances could not be read.</span>

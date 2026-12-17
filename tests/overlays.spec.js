@@ -45,6 +45,23 @@ test("popover closes on Escape or outside click", async ({ page }) => {
   await expect(page.getByText("Subtotal", { exact: true })).toBeHidden();
 });
 
+test("a popover accepts a replacement trigger without a remount", async ({
+  page,
+}) => {
+  await page.goto("/tests/fixture.html?popover");
+  const change = page.getByRole("button", { name: "Change trigger" });
+  const panel = page.getByText("Account information");
+  for (const name of ["View details", "Details", "View details"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    await trigger.click();
+    await expect(panel).toBeVisible();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await change.click();
+  }
+});
+
 test("menu wraps with arrow keys and returns focus after selection", async ({
   page,
 }) => {

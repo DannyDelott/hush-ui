@@ -1,6 +1,6 @@
 {
   "name": "hush-ui",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Themeable React controls and exact token formatting",
   "scripts": {
     "dev": "vite",

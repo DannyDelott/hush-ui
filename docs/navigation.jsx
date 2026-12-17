@@ -98,6 +98,12 @@ export const navigationEntries = [
       "Open an external destination in a new tab with a visible arrow.",
     props: [
       [
+        "variant",
+        '"inline" | "reference" | "menu" | "address"',
+        '"inline"',
+        "Use reference for an underlined link in prose, menu for a padded row or address for a monospace identifier.",
+      ],
+      [
         "href",
         "string | null",
         "Required",

@@ -79,6 +79,12 @@ export const displayEntries = [
     element: "span",
     description: "Show the full ticker beside an asset icon.",
     props: [
+      [
+        "variant",
+        '"inline" | "pill"',
+        '"inline"',
+        "Use a pill for a standalone label with a rounded background.",
+      ],
       ...assetProps,
       ["className", "string", "—", "Set classes on the label."],
     ],
@@ -91,8 +97,21 @@ export const displayEntries = [
     element: "button",
     description: "Copy text to the clipboard and announce success or failure.",
     props: [
+      [
+        "variant",
+        '"icon" | "field"',
+        '"icon"',
+        "The field shows the full value beside the copy button.",
+      ],
       ["value", "string", "Required", "Exact text to copy."],
       ["label", "string", '"Copy"', "Accessible name for the button."],
+      [
+        "displayValue",
+        "string",
+        "value",
+        "Show a shorter label in the field and copy the full value.",
+      ],
+      ["onCopyError", "() => void", "—", "Runs if the clipboard write fails."],
       ["onCopy", "() => void", "—", "Runs after the clipboard write succeeds."],
     ],
     tip: "Use HTTPS or localhost for clipboard access. Name the item in the button label.",
@@ -104,6 +123,12 @@ export const displayEntries = [
     element: "span",
     description: "Shorten a long identifier and let users copy the full value.",
     props: [
+      [
+        "variant",
+        '"inline" | "field"',
+        '"inline"',
+        "The field puts the address in a bordered row. When copyable, the entire row copies the full value.",
+      ],
       ["value", "string", "Required", "Complete address or identifier."],
       ["className", "string", "—", "Set classes on the address container."],
       [
@@ -217,6 +242,18 @@ export const displayEntries = [
     description:
       "Align a title and description with optional content on either side.",
     props: [
+      [
+        "as",
+        '"div" | "button"',
+        '"div"',
+        "Use button for a selectable row. Supply only noninteractive content inside the button.",
+      ],
+      [
+        "variant",
+        '"default" | "asset"',
+        '"default"',
+        "Align asset values at the end and highlight the row on hover.",
+      ],
       ["children", "ReactNode", "Required", "Main content of the row."],
       ["className", "string", "—", "Set classes on the row."],
       ["description", "ReactNode", "—", "Secondary text below the title."],
@@ -238,6 +275,12 @@ export const displayEntries = [
     description:
       "Introduce a page with a title, a short description and optional actions.",
     props: [
+      [
+        "variant",
+        '"page" | "compact" | "section"',
+        '"page"',
+        "Compact uses a smaller title. Section aligns a muted title with its controls.",
+      ],
       ["title", "string", "Required", "Page title in a level one heading."],
       ["description", "ReactNode", "—", "Context below the title."],
       [

@@ -12,7 +12,7 @@ export default function Example() {
         Wallet Balance
       </Text>
       <div role="status" aria-label="Loading balance">
-        <Skeleton className="my-[calc(.25*var(--sh-unit))] h-[calc(.75*var(--sh-unit))] w-[calc(5*var(--sh-unit))] rounded-[calc(.25*var(--sh-unit))]" />
+        <Skeleton shape="value" />
       </div>
     </div>
   );

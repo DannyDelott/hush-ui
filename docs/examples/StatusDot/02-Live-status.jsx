@@ -10,7 +10,7 @@ export default function Example() {
           <p className="mb-1 text-xs text-sh-muted">Transaction</p>
           <p className="text-sm text-sh-strong">Transfer</p>
         </div>
-        <output className={confirmed ? "[&>span]:text-sh-success" : ""}>
+        <output>
           <StatusDot
             tone={confirmed ? "success" : "warning"}
             label={confirmed ? "Confirmed" : "Pending"}

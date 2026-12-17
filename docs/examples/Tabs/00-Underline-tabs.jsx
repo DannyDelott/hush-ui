@@ -4,7 +4,7 @@ import { Card, Tabs } from "../../../src/index.tsx";
 export default function Example() {
   const [value, setValue] = useState("history");
   return (
-    <Card className="w-full overflow-hidden p-0">
+    <Card flush className="w-full min-w-0">
       <Tabs
         variant="underline"
         label="Trading activity"

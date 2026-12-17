@@ -47,7 +47,7 @@ test("mobile navigation links to each example in both modes", async ({
       await page.getByRole("button", { name: "Toggle navigation" }).click();
       await page.locator('.sidebar a[href="' + hash + '"]').click();
       await expect(page.locator(".stage").first()).toBeVisible();
-      if (["#Card", "#Skeleton", "#Input", "#Select"].includes(hash)) {
+      if (hash === "#Select") {
         await expect(page.getByText(/no custom props/)).toBeVisible();
       } else {
         await expect(page.locator(".scroll tbody tr").first()).toBeVisible();
@@ -71,7 +71,7 @@ test("button references list the API and defaults on each page", async ({
   page,
 }) => {
   for (const [name, props] of Object.entries({
-    Button: ["variant", "size", "type"],
+    Button: ["variant", "size", "fullWidth", "type"],
     IconButton: ["aria-label", "variant", "size", "type"],
     AssetButton: ["icon", "empty", "showChevron", "type"],
   })) {
@@ -79,12 +79,26 @@ test("button references list the API and defaults on each page", async ({
     await expect(page.locator("main > h1")).toHaveText(
       name.replace(/(.)(Button)/, "$1 $2"),
     );
-    await expect(page.locator("th")).toHaveText(["Prop", "Type", "Default"]);
-    await expect(page.locator(".scroll .prop-name > code")).toHaveText(props);
+    const api = page.locator(".scroll").first();
+    await expect(page.locator(".scroll")).toHaveCount(
+      name === "Button" ? 2 : 1,
+    );
+    if (name === "Button") {
+      const link = page.locator(".scroll").last();
+      await expect(link.locator("th")).toHaveText(["Prop", "Type", "Default"]);
+      await expect(link.locator(".prop-name > code")).toHaveText([
+        "variant",
+        "size",
+        "fullWidth",
+        "href",
+      ]);
+    }
+    await expect(api.locator("th")).toHaveText(["Prop", "Type", "Default"]);
+    await expect(api.locator(".prop-name > code")).toHaveText(props);
     await expect(
-      page.locator("tbody tr").last().locator("td").last().locator("code"),
+      api.locator("tbody tr").last().locator("td").last().locator("code"),
     ).toHaveText('"button"');
-    const info = page.locator(".scroll").getByRole("button");
+    const info = api.getByRole("button");
     await expect(info).toHaveCount(props.length);
     await info.first().click();
     await expect(page.locator(".scroll").getByRole("tooltip")).toBeVisible();

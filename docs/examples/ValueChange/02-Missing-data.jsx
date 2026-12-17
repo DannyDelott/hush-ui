@@ -9,7 +9,7 @@ export default function Example() {
       <output className="flex min-h-10 items-center gap-2 text-[28px] font-medium tabular-nums">
         {price === null ? (
           <span role="status" aria-label="Loading price">
-            <Skeleton className="block h-7 w-28 rounded-sm" />
+            <Skeleton shape="line" className="h-7 w-28" />
           </span>
         ) : (
           <ValueChange value={price}>

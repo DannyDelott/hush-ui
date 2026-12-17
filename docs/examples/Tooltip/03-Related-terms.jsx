@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import React from "react";
-import { Tooltip } from "../../../src/index.tsx";
+import { IconButton, Tooltip } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -21,13 +21,9 @@ export default function Example() {
           <dt className="flex items-center gap-1 text-xs text-sh-muted">
             {name}
             <Tooltip label={help}>
-              <button
-                type="button"
-                className="sh-info"
-                aria-label={"About " + name}
-              >
+              <IconButton variant="info" aria-label={"About " + name}>
                 <Info size={11} aria-hidden="true" />
-              </button>
+              </IconButton>
             </Tooltip>
           </dt>
           <dd className="text-xl font-medium tabular-nums">{amount}</dd>

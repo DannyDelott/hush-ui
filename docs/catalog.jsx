@@ -14,20 +14,23 @@ const buttonType = [
   '"button"',
   "Controls what happens when the user activates the button in a form.",
 ];
-const buttonProps = [
-  [
-    "variant",
-    '"primary" | "secondary" | "ghost" | "accent" | "danger"',
-    '"primary"',
-    "Sets the visual emphasis of the action.",
-  ],
-  [
-    "size",
-    '"sm" | "md" | "lg" | "xl"',
-    '"lg"',
-    "Sets the control size. Small controls expand on touch screens.",
-  ],
-  buttonType,
+const buttonVariant = [
+  "variant",
+  '"primary" | "secondary" | "ghost" | "accent" | "danger" | "inline" | "help"',
+  '"primary"',
+  "Choose inline for a rate or help for a value with more detail. Use sm for compact text.",
+];
+const buttonSize = [
+  "size",
+  '"sm" | "md" | "lg" | "xl"',
+  '"lg"',
+  "Sets the control size. Small controls expand on touch screens.",
+];
+const buttonFullWidth = [
+  "fullWidth",
+  "boolean",
+  "false",
+  "Fill the available width. Set the maximum width on the parent.",
 ];
 const examples = import.meta.glob("./examples/**/*.jsx", {
   eager: true,
@@ -61,8 +64,22 @@ export const entries = [
     group: "Actions",
     description: "Give the main action more emphasis than secondary actions.",
     element: "button",
-    props: buttonProps,
-    tip: 'Set type="submit" explicitly when the button submits a form.',
+    props: [buttonVariant, buttonSize, buttonFullWidth, buttonType],
+    parts: [
+      {
+        name: "Button.Link",
+        element: "a",
+        description:
+          "Use a link for navigation. Supply a destination with href.",
+        props: [
+          buttonVariant,
+          buttonSize,
+          buttonFullWidth,
+          ["href", "string", "Required", "The destination for this link."],
+        ],
+      },
+    ],
+    tip: 'Use size="xl" and fullWidth for the main action in a form. Set type="submit" to submit it.',
     keywords: "primary secondary ghost submit disabled",
   },
   {
@@ -77,7 +94,14 @@ export const entries = [
         "Required",
         "Gives the icon an accessible name.",
       ],
-      ...buttonProps,
+      [
+        "variant",
+        '"primary" | "secondary" | "ghost" | "accent" | "danger" | "reverse" | "settings" | "clear" | "info"',
+        '"primary"',
+        "Use reverse between paired fields, settings for a toolbar, clear inside a field, or info for help. These variants set their own size.",
+      ],
+      buttonSize,
+      buttonType,
     ],
     tip: "Keep the name stable for a toggle. Use aria-pressed to announce the state.",
     keywords: "icon action reverse direction zoom chart toggle",
@@ -117,7 +141,14 @@ export const entries = [
     group: "Inputs",
     description: "Collect text with a standard HTML input.",
     element: "input",
-    props: [],
+    props: [
+      [
+        "variant",
+        '"default" | "compact" | "code"',
+        '"default"',
+        "Use compact beside a filter label or code for a monospaced value.",
+      ],
+    ],
     tip: "Keep the label visible. Set aria-invalid to true to show the error border.",
     keywords: "text field search form invalid",
   },
@@ -310,6 +341,18 @@ export const entries = [
       ],
       ["disabled", "boolean", "false", "Disables all options."],
       [
+        "fullWidth",
+        "boolean",
+        "false",
+        "Divide the available width equally among options.",
+      ],
+      [
+        "variant",
+        '"default" | "subtle"',
+        '"default"',
+        "Use subtle for a lighter selection indicator.",
+      ],
+      [
         "name",
         "string",
         "Generated ID",
@@ -325,7 +368,14 @@ export const entries = [
     group: "Display",
     description: "Reserve space for content while the first result loads.",
     element: "div",
-    props: [],
+    props: [
+      [
+        "shape",
+        '"pill" | "circle" | "line" | "value"',
+        '"pill"',
+        "Use circle for an icon, line for text or value for a balance. Set the width to match the content.",
+      ],
+    ],
     tip: "The placeholder stays hidden from assistive technology. Announce progress once on a parent element. Keep existing data visible during a refresh.",
     keywords: "loading shimmer placeholder pulse",
   },

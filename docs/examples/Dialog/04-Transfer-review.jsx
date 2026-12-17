@@ -67,7 +67,7 @@ export default function Example() {
         </Dialog.Body>
         {!pending && (
           <Dialog.Footer>
-            <Button className="w-full" onClick={() => setPending(true)}>
+            <Button fullWidth onClick={() => setPending(true)}>
               Simulate wallet request
             </Button>
           </Dialog.Footer>

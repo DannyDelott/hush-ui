@@ -15,7 +15,7 @@ export default function Example() {
 
   return (
     <div className="grid w-full max-w-xs gap-3">
-      <div className="grid gap-1.5 text-sm text-sh-muted [&>progress]:h-[3px] [&>progress]:text-sh-muted">
+      <div className="grid gap-1.5 text-sm text-sh-muted">
         <div className="flex justify-between">
           <span className="hidden has-[+time]:inline">Quote Refresh</span>
           <Countdown
@@ -28,7 +28,12 @@ export default function Example() {
           />
         </div>
         {remaining > 0 && (
-          <Progress label="Time until refresh" value={remaining} max={15_000} />
+          <Progress
+            variant="track"
+            label="Time until refresh"
+            value={remaining}
+            max={15_000}
+          />
         )}
       </div>
       <Button

@@ -29,6 +29,7 @@ function TradeRows({ rows, personal = false }) {
     : ["Price", "SOL", "USDCx", "Time"];
   return (
     <Table
+      flush
       label="SOL / USDCx trades"
       className="whitespace-nowrap tabular-nums"
     >
@@ -89,7 +90,7 @@ function TradeRows({ rows, personal = false }) {
 export default function Example() {
   const [tab, setTab] = useState("all");
   return (
-    <Card className="w-full min-w-0 overflow-hidden p-0 [&_[role=tabpanel]]:pt-0 [&_.sh-table-scroll]:rounded-none [&_.sh-table-scroll]:border-0">
+    <Card flush className="w-full min-w-0">
       <Tabs
         label="Market activity"
         variant="underline"

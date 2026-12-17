@@ -4,7 +4,14 @@ export const cardEntries = [
     group: "Display",
     element: "div",
     description: "Group related information and actions in a single surface.",
-    props: [],
+    props: [
+      [
+        "flush",
+        "boolean",
+        "false",
+        "Remove outer padding and clip content at the rounded corners.",
+      ],
+    ],
     parts: [
       {
         name: "Card.Header",

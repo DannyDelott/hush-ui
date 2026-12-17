@@ -1,5 +1,5 @@
 import React from "react";
-import { Card } from "../../../src/index.tsx";
+import { Card, Chip } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -10,15 +10,9 @@ export default function Example() {
       {["Active", "Revoked", "Expired"].map((status, index) => (
         <div key={status} className="flex items-center justify-between gap-3">
           <span>Key {index + 1}</span>
-          <span
-            className={
-              status === "Active"
-                ? "sh-chip border-sh-success/25 bg-sh-success/5 text-sh-success"
-                : "sh-chip border-sh-error/25 bg-sh-error/5 text-sh-error"
-            }
-          >
+          <Chip.Label tone={status === "Active" ? "success" : "error"}>
             {status}
-          </span>
+          </Chip.Label>
         </div>
       ))}
     </Card>

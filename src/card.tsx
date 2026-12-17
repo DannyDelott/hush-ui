@@ -35,7 +35,20 @@ function Description({
   );
 }
 
-export const Card = Object.assign(container(""), {
+const Surface = forwardRef<
+  HTMLDivElement,
+  ComponentPropsWithoutRef<"div"> & { flush?: boolean }
+>(function Surface({ flush = false, className = "", ...props }, ref) {
+  return (
+    <div
+      {...props}
+      ref={ref}
+      data-flush={flush || undefined}
+      className={`sh-card ${className}`}
+    />
+  );
+});
+export const Card = Object.assign(Surface, {
   Header: container("-header"),
   Title,
   Description,

@@ -9,7 +9,7 @@ export default function Example() {
     <label className="grid w-full max-w-96 gap-1.5 text-xs text-sh-action">
       Recipient address
       <Input
-        className="min-h-12 font-mono text-sm"
+        variant="code"
         autoComplete="off"
         spellCheck={false}
         value={address}

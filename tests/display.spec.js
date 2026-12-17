@@ -164,3 +164,83 @@ for (const width of [1280, 390]) {
     },
   );
 }
+
+test("asset rows support keyboard selection and restore the picker", async ({
+  page,
+}) => {
+  await page.goto("/#AssetLabel/network-detail");
+  const sample = page.getByRole("region", { name: "Network detail" });
+  const trigger = sample.getByRole("button", { name: "USDC on Ethereum" });
+  await trigger.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Select asset" });
+  const sol = dialog.getByRole("button", { name: "USDC on Solana" });
+  await sol.press("Space");
+  await expect(dialog).toBeHidden();
+  await expect(
+    sample.getByRole("button", { name: "USDC on Solana" }),
+  ).toBeFocused();
+});
+
+test("copy fields show the same code they put on the clipboard", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/#CopyButton");
+  const sample = page.getByRole("region", { name: "Basic example" });
+  await sample.getByRole("button", { name: "Copy invitation code" }).click();
+  await expect(sample.getByRole("status")).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(
+    await sample.locator(".stage code").innerText(),
+  );
+});
+
+test("static chips retain status colors and avatar placeholders stay circular", async ({
+  page,
+}) => {
+  await page.goto("/#Chip/status-labels");
+  const labels = page.getByRole("region", { name: "Status labels" });
+  const color = (el) =>
+    el.evaluate((node) => [
+      getComputedStyle(node).color,
+      getComputedStyle(node).backgroundColor,
+    ]);
+  const active = labels.getByText("Active", { exact: true });
+  const expired = labels.getByText("Expired", { exact: true });
+  const success = await color(active);
+  const error = await color(expired);
+  expect(success).not.toEqual(error);
+  await active.hover();
+  expect(await color(active)).toEqual(success);
+  await expired.hover();
+  expect(await color(expired)).toEqual(error);
+  await page.goto("/#Skeleton/profile-placeholder");
+  const avatar = page
+    .getByRole("status", { name: "Loading asset details" })
+    .locator('[aria-hidden="true"]')
+    .first();
+  const box = await avatar.boundingBox();
+  expect(box.width).toBe(box.height);
+  expect(
+    await avatar.evaluate((el) =>
+      parseFloat(getComputedStyle(el).borderRadius),
+    ),
+  ).toBeGreaterThanOrEqual(box.width / 2);
+});
+
+test("a shortened address offers the full value when clipboard access fails", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions([]);
+  await page.goto("/#shortenAddress/copy-the-full-address");
+  const sample = page.getByRole("region", { name: "Copy the full address" });
+  await sample.getByRole("button", { name: "Copy wallet address" }).click();
+  const field = sample.getByRole("textbox");
+  await expect(field).toBeFocused();
+  expect(
+    await field.evaluate((input) =>
+      input.value.slice(input.selectionStart, input.selectionEnd),
+    ),
+  ).toBe("0x1234567890abcdef1234567890abcdef12345678");
+});

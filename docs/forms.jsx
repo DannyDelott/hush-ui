@@ -19,6 +19,12 @@ export const formEntries = [
       "Pair a text input with a label, instructions and an error message.",
     props: [
       ["label", "ReactNode", "Required", "Visible label for the input."],
+      [
+        "variant",
+        '"default" | "code"',
+        '"default"',
+        "Use code for a monospaced value, such as an address.",
+      ],
       ["hint", "ReactNode", "—", "Instructions below the input."],
       [
         "error",
@@ -40,6 +46,12 @@ export const formEntries = [
       "Enter a query or clear it with a button that returns focus to the input.",
     props: [
       ...textProps,
+      [
+        "variant",
+        '"default" | "field" | "picker"',
+        '"default"',
+        "Use field for a larger search icon or picker for a dialog without a clear button.",
+      ],
       [
         "clearLabel",
         "string",
@@ -67,6 +79,24 @@ export const formEntries = [
       "Enter an unsigned decimal as text without loss of precision or trailing zeros.",
     props: [
       ...textProps,
+      [
+        "variant",
+        '"default" | "price" | "percent" | "bound"',
+        '"default"',
+        "Use price for a quoted value, percent for a percentage or bound for a range limit.",
+      ],
+      [
+        "leading",
+        "ReactNode",
+        "—",
+        "Show a prefix before the number or a label above a range limit.",
+      ],
+      [
+        "trailing",
+        "ReactNode",
+        "—",
+        "Show a unit after the number. The percent variant supplies %. Include the unit in the accessible name.",
+      ],
       [
         "precision",
         "number",
@@ -138,6 +168,18 @@ export const formEntries = [
     description: "Choose a network, apply a preset or select a fee tier.",
     props: [
       [
+        "variant",
+        '"default" | "compact"',
+        '"default"',
+        "Compact uses a small rounded trigger with an expanded touch target. It overrides size.",
+      ],
+      [
+        "size",
+        '"sm" | "md" | "lg"',
+        '"sm"',
+        "Small fits filters. Medium scales with the theme. Large keeps a 44 px minimum height.",
+      ],
+      [
         "pressed",
         "boolean",
         "—",
@@ -150,7 +192,22 @@ export const formEntries = [
         "Receives the next state when pressed is set.",
       ],
     ],
-    tip: "Use onClick for an action. Use the sh-chip class on a span for a static label.",
+    parts: [
+      {
+        name: "Chip.Label",
+        element: "span",
+        description: "A noninteractive label for metadata or status.",
+        props: [
+          [
+            "tone",
+            '"neutral" | "success" | "error"',
+            '"neutral"',
+            "Set a status color. Include the status in the text.",
+          ],
+        ],
+      },
+    ],
+    tip: "Use onClick for an action. Use Chip.Label for static metadata.",
     keywords: "toggle tag filter pill pressed badge status",
   },
 ];

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Theme } from "../../../src/index.tsx";
+import { Text, Card, Theme } from "../../../src/index.tsx";
 
 export default function Example() {
   const [dark, setDark] = useState(false);
@@ -13,14 +13,13 @@ export default function Example() {
   }, []);
 
   return (
-    <Theme
-      mode={dark ? "dark" : "light"}
-      className="rounded-3xl border border-sh-edge p-6"
-    >
-      <div className="text-sm text-sh-muted">System preference</div>
-      <div className="mt-1 text-2xl font-medium" aria-live="polite">
-        {dark ? "Dark" : "Light"} mode
-      </div>
+    <Theme mode={dark ? "dark" : "light"} className="contents">
+      <Card>
+        <Text muted>System preference</Text>
+        <Card.Title aria-live="polite">
+          {dark ? "Dark" : "Light"} mode
+        </Card.Title>
+      </Card>
     </Theme>
   );
 }

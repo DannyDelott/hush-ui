@@ -1,3 +1,4 @@
+import { IconButton } from "./controls.js";
 import { Info } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Tooltip } from "./overlays.js";
@@ -42,13 +43,9 @@ function Item({
         </Text>
         {info != null && (
           <Tooltip label={info}>
-            <button
-              type="button"
-              className="sh-info"
-              aria-label={label + " information"}
-            >
+            <IconButton variant="info" aria-label={label + " information"}>
               <Info size={11} aria-hidden="true" />
-            </button>
+            </IconButton>
           </Tooltip>
         )}
       </dt>

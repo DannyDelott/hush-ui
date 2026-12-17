@@ -9,19 +9,38 @@ export function Alert({
   tone = "neutral",
   className = "",
   title,
+  variant = "tinted",
+  icon,
   action,
 }: {
   children: ReactNode;
   tone?: Tone;
   title?: string;
+  variant?: "tinted" | "panel";
+  icon?: ReactNode;
   className?: string;
   action?: ReactNode;
 }) {
   return (
-    <div className={`sh-alert ${className}`} data-tone={tone}>
+    <div
+      className={`sh-alert ${className}`}
+      data-tone={tone}
+      data-variant={variant}
+    >
       <div role={tone === "error" ? "alert" : "status"}>
         {title && <strong>{title}</strong>}
-        {children}
+        {icon != null ? (
+          <div className="sh-alert-message">
+            <span aria-hidden="true">{icon}</span>
+            {typeof children === "string" ? (
+              <Text as="p">{children}</Text>
+            ) : (
+              children
+            )}
+          </div>
+        ) : (
+          children
+        )}
       </div>
       {action}
     </div>
@@ -93,19 +112,22 @@ export function Progress({
   value,
   max = 100,
   variant = "bar",
+  size = "md",
 }: {
   label: string;
   value?: number;
   max?: number;
-  variant?: "bar" | "ring";
+  variant?: "bar" | "track" | "ring";
+  size?: "md" | "lg";
 }) {
   const valid =
     Number.isFinite(max) && max > 0 && value != null && Number.isFinite(value);
   const current = valid ? Math.max(0, Math.min(max, value)) : undefined;
-  if (variant === "bar") {
+  if (variant !== "ring") {
     return (
       <progress
         className="sh-progress"
+        data-variant={variant}
         aria-label={label}
         value={current}
         max={valid ? max : undefined}
@@ -117,6 +139,7 @@ export function Progress({
   return (
     <span
       className="sh-ring"
+      data-size={size}
       role="progressbar"
       aria-label={label}
       aria-valuenow={current}

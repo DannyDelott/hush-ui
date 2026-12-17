@@ -166,6 +166,10 @@ for (const [width, unit] of [
     });
     await expect(proof).toBeVisible();
     expect((await proof.boundingBox()).width).toBeCloseTo(unit * 6, 1);
+    await page.goto("/#Countdown");
+    await expect(
+      page.getByRole("progressbar", { name: "Time until refresh" }),
+    ).toHaveCSS("height", "3px");
     await page.goto("/#Toast");
     const toast = sample.locator(".sh-toast");
     await expect(toast).toBeVisible();

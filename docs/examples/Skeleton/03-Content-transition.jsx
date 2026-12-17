@@ -11,13 +11,13 @@ export default function Example() {
         </Text>
         <div role="status" className="flex h-9 items-center">
           {ready ? (
-            <DataText variant="strong" className="text-sh-success">
+            <DataText variant="strong" tone="success">
               $8.67
             </DataText>
           ) : (
             <>
               <span className="sr-only">Loading balance</span>
-              <Skeleton className="h-3 w-20 rounded" />
+              <Skeleton shape="line" className="w-20" />
             </>
           )}
         </div>

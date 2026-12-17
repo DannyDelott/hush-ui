@@ -37,7 +37,13 @@
     font-weight: 300;
     line-height: 1.55;
   }
-  .sh-text[data-muted] {
+  .sh-text[data-tone="label"] {
+    color: var(--sh-label);
+  }
+  .sh-data-text[data-tone="success"] {
+    color: var(--sh-success);
+  }
+  :is(.sh-text, .sh-data-text)[data-tone="muted"] {
     color: var(--sh-muted);
   }
   .sh-text[data-variant="note"] {

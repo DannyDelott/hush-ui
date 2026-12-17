@@ -4,7 +4,7 @@ import { Disclosure } from "../../../src/index.tsx";
 export default function Example() {
   return (
     <Disclosure
-      className="max-w-sm text-sm"
+      className="max-w-sm"
       summary={
         <span className="flex flex-wrap items-center gap-2">
           Original swap details{" "}

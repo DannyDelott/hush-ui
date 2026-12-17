@@ -8,7 +8,8 @@ export default function Example() {
       <Input
         maxLength={128}
         spellCheck={false}
-        className="ms-[calc(0.5*var(--sh-unit))] w-auto max-w-full py-[calc(0.5*var(--sh-unit))] text-base leading-[1.35] min-[800px]:text-[calc(.75*var(--sh-unit))]"
+        variant="compact"
+        className="ms-2"
         autoComplete="off"
       />
     </label>

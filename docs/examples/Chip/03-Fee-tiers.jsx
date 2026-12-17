@@ -10,7 +10,8 @@ export default function Example() {
         {["0.05%", "0.3%", "1%"].map((rate) => (
           <Chip
             key={rate}
-            className="h-[calc(var(--sh-unit)*2.75)] flex-1"
+            size="md"
+            className="flex-1"
             pressed={rate === fee}
             onPressedChange={() => setFee(rate)}
           >

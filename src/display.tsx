@@ -76,14 +76,20 @@ export function AssetPair({
 }
 
 export function AssetLabel({
+  variant = "inline",
   className = "",
   symbol,
   src,
   size = "md",
   network,
-}: Asset & { size?: Size; network?: Asset; className?: string }) {
+}: Asset & {
+  size?: Size;
+  network?: Asset;
+  className?: string;
+  variant?: "inline" | "pill";
+}) {
   return (
-    <span className={`sh-asset-label ${className}`}>
+    <span className={`sh-asset-label ${className}`} data-variant={variant}>
       <span aria-hidden="true">
         <AssetIcon {...{ symbol, src, size, network }} />
       </span>
@@ -94,12 +100,18 @@ export function AssetLabel({
 }
 
 export function CopyButton({
+  variant = "icon",
   value,
   label = "Copy",
+  displayValue,
+  onCopyError,
   onCopy,
 }: {
   value: string;
   label?: string;
+  variant?: "icon" | "field";
+  displayValue?: string;
+  onCopyError?: () => void;
   onCopy?: () => void;
 }) {
   const [result, setResult] = useState<"success" | "error" | null>(null);
@@ -125,7 +137,10 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      if (id === attempt.current) setResult("error");
+      if (id === attempt.current) {
+        setResult("error");
+        onCopyError?.();
+      }
       return;
     }
     if (id === attempt.current) {
@@ -134,7 +149,12 @@ export function CopyButton({
     }
   }
   return (
-    <span className="sh-copy">
+    <span className="sh-copy" data-variant={variant}>
+      {variant === "field" && (
+        <code title={displayValue ? value : undefined}>
+          {displayValue ?? value}
+        </code>
+      )}
       <button
         type="button"
         aria-label={label}
@@ -166,6 +186,7 @@ export function CopyButton({
 }
 
 export function Address({
+  variant = "inline",
   className = "",
   value,
   head = 6,
@@ -174,12 +195,17 @@ export function Address({
 }: {
   className?: string;
   value: string;
+  variant?: "inline" | "field";
   head?: number;
   tail?: number;
   copyable?: boolean;
 }) {
   return (
-    <span className={`sh-address ${className}`}>
+    <span
+      className={`sh-address ${className}`}
+      data-variant={variant}
+      data-copyable={copyable || undefined}
+    >
       <bdi title={value} aria-label={value}>
         {shortenAddress(value, head, tail)}
       </bdi>
@@ -326,41 +352,75 @@ export function Countdown({
   );
 }
 
+type ListRowProps = {
+  className?: string;
+  leading?: ReactNode;
+  children: ReactNode;
+  description?: ReactNode;
+  trailing?: ReactNode;
+  variant?: "default" | "asset";
+} & (
+  | { as?: "div" }
+  | ({ as: "button" } & Omit<ComponentPropsWithoutRef<"button">, "type">)
+);
+
 export function ListRow({
   className = "",
   leading,
   children,
   description,
   trailing,
-}: {
-  className?: string;
-  leading?: ReactNode;
-  children: ReactNode;
-  description?: ReactNode;
-  trailing?: ReactNode;
-}) {
-  return (
-    <div className={`sh-row ${className}`}>
+  variant = "default",
+  ...props
+}: ListRowProps) {
+  const Body = props.as === "button" ? "span" : "div";
+  const content = (
+    <>
       {leading}
-      <div className="sh-row-body">
+      <Body className="sh-row-body">
         {children}
         {description != null && <small>{description}</small>}
-      </div>
-      {trailing}
+      </Body>
+      {variant === "asset" && trailing != null ? (
+        <span className="sh-row-value">{trailing}</span>
+      ) : (
+        trailing
+      )}
+    </>
+  );
+  const classes = `sh-row ${className}`;
+  if (props.as === "button") {
+    const { as, ...button } = props;
+    return (
+      <button
+        {...button}
+        type="button"
+        className={classes}
+        data-variant={variant}
+      >
+        {content}
+      </button>
+    );
+  }
+  return (
+    <div className={classes} data-variant={variant}>
+      {content}
     </div>
   );
 }
 export function PageHeader({
+  variant = "page",
   title,
   description,
   actions,
 }: {
+  variant?: "page" | "compact" | "section";
   title: string;
   description?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
-    <header className="sh-page-header">
+    <header className="sh-page-header" data-variant={variant}>
       <div>
         <Heading level={1} size="lg">
           {title}

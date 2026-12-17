@@ -11,7 +11,7 @@ export default function Example() {
         <Input
           id={id}
           type={visible ? "text" : "password"}
-          className="min-w-0 font-mono"
+          variant="code"
           defaultValue="example-key-1234"
           autoComplete="off"
         />

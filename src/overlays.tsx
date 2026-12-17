@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import {
   cloneElement,
   type ReactElement,
+  type Ref,
   type HTMLAttributes,
   useEffect,
   useId,
@@ -138,8 +139,6 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     const box = panel.current!;
-    if (kind !== "tooltip" && trigger.current instanceof HTMLButtonElement)
-      trigger.current.popoverTargetElement = box;
     function place() {
       const button = trigger.current;
       if (!button) return;
@@ -188,10 +187,20 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
       }
     }
     const observer = new ResizeObserver(place);
+    let menuAnchor: DOMRect | undefined;
     function viewportChanged(event: Event) {
       if (event.target instanceof Node && box.contains(event.target)) return;
-      if (kind === "menu") box.hidePopover();
-      else place();
+      if (kind !== "menu") return place();
+      const rect = trigger.current?.getBoundingClientRect();
+      if (
+        event.type === "scroll" &&
+        menuAnchor &&
+        rect &&
+        rect.x === menuAnchor.x &&
+        rect.y === menuAnchor.y
+      )
+        return;
+      box.hidePopover();
     }
     function stop() {
       observer.disconnect();
@@ -208,6 +217,8 @@ function useFloatingPanel<T extends HTMLElement = HTMLButtonElement>(
         stop();
         return;
       }
+      if (kind === "menu")
+        menuAnchor = trigger.current?.getBoundingClientRect();
       place();
       observer.observe(box);
       if (trigger.current) observer.observe(trigger.current);
@@ -344,30 +355,46 @@ export function Tooltip({
   );
 }
 
+type PopoverControl = {
+  popoverTarget: string;
+  ref: Ref<HTMLButtonElement>;
+  className?: string;
+  "aria-controls": string;
+  "aria-expanded": boolean;
+};
+
 export function Popover({
   trigger: content,
   className = "",
   triggerClassName,
+  size = "md",
   children,
 }: {
-  trigger: ReactNode;
+  trigger: ReactNode | ((props: PopoverControl) => ReactElement);
   className?: string;
   triggerClassName?: string;
+  size?: "md" | "lg";
   children: ReactNode;
 }) {
   const { id, trigger, panel, expanded } = useFloatingPanel("popover");
+  const control = {
+    popoverTarget: id,
+    ref: trigger,
+    className: triggerClassName,
+    "aria-controls": id,
+    "aria-expanded": expanded,
+  };
   return (
     <>
-      <Button
-        ref={trigger}
-        className={triggerClassName}
-        variant="secondary"
-        aria-controls={id}
-        aria-expanded={expanded}
-      >
-        {content}
-      </Button>
+      {typeof content === "function" ? (
+        content(control)
+      ) : (
+        <Button {...control} variant="secondary">
+          {content}
+        </Button>
+      )}
       <div
+        data-size={size}
         className={`sh-floating sh-popover ${className}`}
         id={id}
         ref={panel}
@@ -410,6 +437,7 @@ export function Dropdown({
         id={id + "-trigger"}
         ref={trigger}
         variant="secondary"
+        popoverTarget={id}
         aria-haspopup="menu"
         aria-controls={id}
         aria-expanded={expanded}

@@ -24,7 +24,7 @@ export default function Example() {
   const [active, setActive] = useState(null);
   return (
     <Card
-      className="flex w-full flex-wrap items-center justify-center gap-6 px-5 py-6 tabular-nums"
+      className="flex w-full flex-wrap items-center justify-center gap-6 tabular-nums"
       aria-label="Wallet allocation"
       onMouseLeave={() => setActive(null)}
     >

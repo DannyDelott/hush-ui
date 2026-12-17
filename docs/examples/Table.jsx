@@ -43,7 +43,8 @@ export default function Example() {
   return (
     <Table
       label="Asset balances"
-      className="whitespace-nowrap text-sm tabular-nums"
+      variant="numeric"
+      className="whitespace-nowrap"
     >
       <thead>
         <tr>

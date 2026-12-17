@@ -5,8 +5,9 @@ import { PageHeader, Button, Dialog, Stats } from "../../../src/index.tsx";
 export default function Example() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="grid w-full min-w-0 gap-5 [&_h1]:text-2xl">
+    <div className="grid w-full min-w-0 gap-5">
       <PageHeader
+        variant="compact"
         title="All Pools"
         actions={
           <Button variant="secondary" onClick={() => setOpen(true)}>

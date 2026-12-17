@@ -42,6 +42,18 @@ export const feedbackEntries = [
     element: "div",
     props: [
       ["title", "string", "—", "Adds a heading above the message."],
+      [
+        "variant",
+        '"tinted" | "panel"',
+        '"tinted"',
+        "Choose a tone background or a neutral panel.",
+      ],
+      [
+        "icon",
+        "ReactNode",
+        "—",
+        "Place a decorative icon before a short text message.",
+      ],
       ["className", "string", "—", "Set classes on the alert surface."],
       [
         "children",
@@ -138,9 +150,15 @@ export const feedbackEntries = [
       ],
       [
         "variant",
-        '"bar" | "ring"',
+        '"bar" | "track" | "ring"',
         '"bar"',
-        "Selects a native progress bar or an SVG ring.",
+        "Choose a bar, a slim track for a timer, or an SVG ring.",
+      ],
+      [
+        "size",
+        '"md" | "lg"',
+        '"md"',
+        "Set the ring diameter and label size. Bars ignore this prop.",
       ],
     ],
     tip: "Use the same units for value and max. Show a visible count if users need exact numbers.",

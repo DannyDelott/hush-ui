@@ -27,6 +27,22 @@
   .sh-alert[data-tone="error"] {
     color: var(--sh-error);
   }
+  .sh-alert[data-variant="panel"] {
+    @apply rounded-3xl border-sh-edge bg-sh-panel text-sh-label;
+  }
+  .sh-alert-message {
+    @apply flex items-start;
+    gap: calc(0.75 * var(--sh-unit));
+  }
+  .sh-alert-message > [aria-hidden] {
+    @apply shrink-0;
+    margin-top: calc(0.125 * var(--sh-unit));
+    color: var(--sh-indicator);
+  }
+  .sh-alert-message > [aria-hidden] svg {
+    width: 16px;
+    height: 16px;
+  }
   .sh-alert > div:first-child {
     @apply min-w-0 flex-[1_1_10rem] wrap-anywhere;
   }
@@ -159,6 +175,19 @@
     color: var(--sh-primary);
     background: var(--sh-tint);
   }
+  .sh-progress[data-variant="track"] {
+    height: 3px;
+    color: var(--sh-label);
+    background: color-mix(in srgb, var(--sh-text) 8%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-progress[data-variant="track"]::-webkit-progress-value {
+      transition: width 250ms linear;
+    }
+    .sh-progress[data-variant="track"]::-moz-progress-bar {
+      transition: width 250ms linear;
+    }
+  }
   .sh-progress::-webkit-progress-bar {
     background: transparent;
   }
@@ -183,6 +212,10 @@
     aspect-ratio: 1;
     font: 500 14px/1.5 var(--sh-mono, var(--sh-default-mono));
     font-variant-numeric: tabular-nums;
+  }
+  .sh-ring[data-size="lg"] {
+    width: calc(6 * var(--sh-unit));
+    font-size: 18px;
   }
   .sh-ring > svg {
     @apply absolute inset-0 size-full -rotate-90;

@@ -1,0 +1,42 @@
+@layer components {
+  .sh-button[data-size]:is([data-variant="inline"], [data-variant="help"]):not(
+      .sh-icon
+    ) {
+    @apply min-h-0 min-w-0 justify-start rounded-none border-0 bg-transparent p-0;
+    font: inherit;
+    color: var(--sh-action);
+
+    &:focus-visible {
+      outline: 2px solid var(--sh-ring);
+      outline-offset: 2px;
+    }
+    &:active {
+      transform: none;
+    }
+    @media (hover: hover) {
+      &:is(:enabled, :any-link):hover {
+        color: var(--sh-strong);
+      }
+    }
+    &[data-variant="inline"][data-size="lg"] {
+      @apply min-h-11 text-sm;
+    }
+    &[data-variant="inline"][data-size="sm"] {
+      @apply gap-1.5 rounded text-end text-sh-label;
+      @media (hover: hover) {
+        &:is(:enabled, :any-link):hover {
+          color: var(--sh-action);
+        }
+      }
+    }
+    &[data-variant="help"] {
+      @apply cursor-help text-sh-muted tabular-nums;
+      &[data-size="sm"] {
+        @apply text-xs/4.5;
+        &:hover {
+          color: var(--sh-muted);
+        }
+      }
+    }
+  }
+}

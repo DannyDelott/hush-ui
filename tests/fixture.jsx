@@ -8,11 +8,34 @@ import {
   Card,
   IconButton,
   Input,
+  Popover,
   RadioGroup,
   Skeleton,
   Theme,
 } from "../src/index";
 import "../app.css";
+
+function TriggerFixture() {
+  const [compact, setCompact] = useState(false);
+  return (
+    <Theme>
+      <Button onClick={() => setCompact(!compact)}>Change trigger</Button>
+      <Popover
+        trigger={
+          compact
+            ? (props) => (
+                <IconButton {...props} aria-label="Details" variant="info">
+                  ?
+                </IconButton>
+              )
+            : "View details"
+        }
+      >
+        Account information
+      </Popover>
+    </Theme>
+  );
+}
 
 function Fixture() {
   const [unit, setUnit] = useState("units");
@@ -69,4 +92,6 @@ function Fixture() {
   );
 }
 
-createRoot(document.querySelector("main")).render(<Fixture />);
+createRoot(document.querySelector("main")).render(
+  location.search === "?popover" ? <TriggerFixture /> : <Fixture />,
+);

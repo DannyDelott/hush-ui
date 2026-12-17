@@ -7,23 +7,23 @@ function Bound({ label, initial }) {
   const offset = BigInt(whole + fraction.padEnd(12, "0")) - 100n * 10n ** 12n;
 
   return (
-    <label className="block min-w-0 rounded-[20px] border border-transparent bg-sh-fill px-[calc(.75*var(--sh-unit))] py-[calc(.625*var(--sh-unit))] hover:border-sh-tint hover:bg-sh-hover focus-within:border-sh-field-line">
-      <Text variant="caption" muted className="flex justify-between gap-2">
-        {label}
-        {value && value !== "." && (
-          <span className="truncate tabular-nums" aria-hidden="true">
-            {(offset > 0n ? "+" : "") + formatUnits(offset, 12) + "%"}
-          </span>
-        )}
-      </Text>
-      <NumericInput
-        aria-label={label}
-        value={value}
-        onValueChange={setValue}
-        precision={12}
-        className="mt-[calc(.25*var(--sh-unit))] block min-h-[calc(2*var(--sh-unit))] min-w-0 rounded-none border-0 bg-transparent p-0 font-[family-name:var(--sh-mono,var(--sh-default-mono))] min-[800px]:text-[18px] font-medium text-sh-text"
-      />
-    </label>
+    <NumericInput
+      variant="bound"
+      leading={
+        <Text variant="caption" muted className="flex justify-between gap-2">
+          {label}
+          {value && value !== "." && (
+            <span className="truncate tabular-nums" aria-hidden="true">
+              {(offset > 0n ? "+" : "") + formatUnits(offset, 12) + "%"}
+            </span>
+          )}
+        </Text>
+      }
+      aria-label={label}
+      value={value}
+      onValueChange={setValue}
+      precision={12}
+    />
   );
 }
 

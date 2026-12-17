@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { LoaderCircle } from "lucide-react";
-import { Button } from "../../../src/index.tsx";
+import { Button, Spinner } from "../../../src/index.tsx";
 
 export default function Example() {
   const [busy, setBusy] = useState(false);
@@ -11,20 +10,17 @@ export default function Example() {
   }, [busy]);
 
   return (
-    <Button
-      className="min-h-12 w-full max-w-sm"
-      disabled={busy}
-      aria-busy={busy}
-      onClick={() => setBusy(true)}
-    >
-      {busy && (
-        <LoaderCircle
-          aria-hidden="true"
-          className="motion-safe:animate-spin"
-          size={16}
-        />
-      )}
-      {busy ? "Waiting for wallet" : "Try again"}
-    </Button>
+    <div className="flex w-full max-w-sm">
+      <Button
+        size="xl"
+        fullWidth
+        disabled={busy}
+        aria-busy={busy}
+        onClick={() => setBusy(true)}
+      >
+        {busy && <Spinner size="sm" label="In progress" />}
+        {busy ? "Waiting for wallet" : "Try again"}
+      </Button>
+    </div>
   );
 }

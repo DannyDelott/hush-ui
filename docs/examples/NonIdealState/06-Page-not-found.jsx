@@ -1,5 +1,5 @@
 import React from "react";
-import { NonIdealState } from "../../../src/index.tsx";
+import { Button, NonIdealState } from "../../../src/index.tsx";
 export default function Example() {
   return (
     <NonIdealState
@@ -8,14 +8,9 @@ export default function Example() {
       title="This view does not exist."
       description="Return to the component catalog to find another example."
       action={
-        <a
-          className="sh-button min-h-12"
-          data-variant="primary"
-          data-size="lg"
-          href="#components"
-        >
+        <Button.Link size="xl" href="#components">
           View components
-        </a>
+        </Button.Link>
       }
     />
   );

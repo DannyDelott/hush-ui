@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Theme, ThemeSwitch, Checkbox } from "../../../src/index.tsx";
+import { Card, Theme, ThemeSwitch, Checkbox } from "../../../src/index.tsx";
 
 export default function Example() {
   const [system, setSystem] = useState("light");
@@ -13,17 +13,16 @@ export default function Example() {
   }, []);
   const mode = override ?? system;
   return (
-    <Theme
-      mode={mode}
-      className="grid justify-items-center gap-2 rounded-3xl p-4"
-    >
-      <ThemeSwitch mode={mode} onModeChange={setOverride} />
-      <Checkbox
-        checked={override === null}
-        onChange={(event) => setOverride(event.target.checked ? null : mode)}
-      >
-        Use system theme
-      </Checkbox>
+    <Theme mode={mode} className="contents">
+      <Card className="grid justify-items-center gap-2">
+        <ThemeSwitch mode={mode} onModeChange={setOverride} />
+        <Checkbox
+          checked={override === null}
+          onChange={(event) => setOverride(event.target.checked ? null : mode)}
+        >
+          Use system theme
+        </Checkbox>
+      </Card>
     </Theme>
   );
 }

@@ -1,4 +1,5 @@
 import { ArrowUpDown, Plus } from "lucide-react";
+import { IconButton } from "./controls.js";
 import { Tooltip } from "./overlays.js";
 import {
   Children,
@@ -31,9 +32,13 @@ export function AmountPair({
       {first}
       {join === "reverse" ? (
         <div className="sh-amount-reverse">
-          <button type="button" aria-label={reverseLabel} onClick={onReverse}>
+          <IconButton
+            variant="reverse"
+            aria-label={reverseLabel}
+            onClick={onReverse}
+          >
             <ArrowUpDown size={15} aria-hidden="true" />
-          </button>
+          </IconButton>
         </div>
       ) : (
         <div className="sh-amount-plus" aria-hidden="true">

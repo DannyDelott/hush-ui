@@ -1,6 +1,12 @@
 import React from "react";
-import { Search } from "lucide-react";
-import { AssetButton, Chip, Dialog } from "../src/index.tsx";
+import {
+  AssetButton,
+  AssetIcon,
+  Chip,
+  Dialog,
+  ListRow,
+  SearchInput,
+} from "../src/index.tsx";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import btc from "cryptocurrency-icons/svg/color/btc.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
@@ -73,19 +79,15 @@ export function TokenPicker({ symbol, onSelect }) {
         title="Select Token"
       >
         <div className="shrink-0 px-[calc(1.25*var(--sh-unit))] pt-[calc(1.25*var(--sh-unit))] pb-[var(--sh-unit)]">
-          <label className="flex min-h-11 items-center gap-[calc(.625*var(--sh-unit))] rounded-[20px] border border-transparent bg-sh-fill px-[calc(.875*var(--sh-unit))] text-sh-muted hover:bg-sh-hover focus-within:border-[var(--sh-field-line)]">
-            <Search size={14} aria-hidden="true" />
-            <input
-              type="search"
-              autoComplete="off"
-              ref={field}
-              aria-label="Search tokens"
-              placeholder="Search by Name or Symbol"
-              value={query}
-              onChange={(event) => search(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-base leading-normal text-sh-strong outline-none placeholder:text-sh-muted min-[800px]:text-[calc(.875*var(--sh-unit))] [&::-webkit-search-cancel-button]:appearance-none"
-            />
-          </label>
+          <SearchInput
+            variant="picker"
+            autoComplete="off"
+            ref={field}
+            aria-label="Search tokens"
+            placeholder="Search by Name or Symbol"
+            value={query}
+            onValueChange={search}
+          />
         </div>
         {!query && (
           <div
@@ -95,11 +97,7 @@ export function TokenPicker({ symbol, onSelect }) {
           >
             {pickerAssets.map((item) => (
               <Chip key={item.symbol} onClick={() => choose(item)}>
-                <img
-                  alt=""
-                  src={item.icon}
-                  className="size-[calc(1.25*var(--sh-unit))]"
-                />
+                <img alt="" src={item.icon} />
                 {item.symbol}
               </Chip>
             ))}
@@ -112,31 +110,27 @@ export function TokenPicker({ symbol, onSelect }) {
             </h4>
           )}
           {matches.map((item) => (
-            <button
+            <ListRow
               key={item.symbol}
-              className="group flex min-h-[calc(3.5*var(--sh-unit))] w-full cursor-pointer items-center gap-[calc(.75*var(--sh-unit))] border-b border-sh-text/[.06] px-[calc(1.25*var(--sh-unit))] py-[calc(.875*var(--sh-unit))] text-[calc(.875*var(--sh-unit))] text-left last:border-b-0 hover:bg-sh-text/[0.04] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sh-ring motion-safe:transition-colors motion-safe:duration-400 motion-safe:ease-[ease] motion-safe:hover:transition-none"
-              type="button"
+              as="button"
+              variant="asset"
               aria-pressed={item === asset}
               onClick={() => choose(item)}
+              leading={
+                <span aria-hidden="true">
+                  <AssetIcon symbol={item.symbol} src={item.icon} />
+                </span>
+              }
+              description={item.name}
+              trailing={
+                <>
+                  {item.balance}
+                  <small>{item.value}</small>
+                </>
+              }
             >
-              <img
-                src={item.icon}
-                alt=""
-                className="size-[calc(2*var(--sh-unit))]"
-              />
-              <span className="flex-1 font-semibold">
-                {item.symbol}
-                <small className="mt-[calc(.25*var(--sh-unit))] block text-[calc(.75*var(--sh-unit))] font-normal text-sh-muted">
-                  {item.name}
-                </small>
-              </span>
-              <span className="text-right tabular-nums text-sh-label group-hover:text-sh-text motion-safe:transition-colors motion-safe:duration-400 motion-safe:ease-[ease] motion-safe:group-hover:transition-none">
-                {item.balance}
-                <small className="mt-[calc(.25*var(--sh-unit))] block text-[calc(.75*var(--sh-unit))] text-sh-muted">
-                  {item.value}
-                </small>
-              </span>
-            </button>
+              {item.symbol}
+            </ListRow>
           ))}
           {!matches.length && (
             <p role="status" className="py-12 text-center text-sh-label">

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { Theme, ThemeSwitch, Button } from "../../../src/index.tsx";
+import { Card, Theme, ThemeSwitch, Button } from "../../../src/index.tsx";
 
 export default function Example() {
   const [mode, setMode] = useState("dark");
   return (
-    <Theme mode={mode} className="w-full max-w-96 rounded-3xl px-4">
-      <div className="flex min-h-16 flex-wrap items-center justify-end gap-2">
+    <Theme mode={mode} className="contents">
+      <Card className="flex w-full max-w-96 flex-wrap items-center justify-end gap-2">
         <ThemeSwitch mode={mode} onModeChange={setMode} />
         <Button
           size="md"
@@ -15,7 +15,7 @@ export default function Example() {
         >
           Reset
         </Button>
-      </div>
+      </Card>
     </Theme>
   );
 }

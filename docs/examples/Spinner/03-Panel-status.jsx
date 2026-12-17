@@ -3,7 +3,7 @@ import { Spinner, Card } from "../../../src/index.tsx";
 export default function Example() {
   const message = "Requesting proofs from the network…";
   return (
-    <Card className="w-full max-w-sm overflow-hidden p-0">
+    <Card flush className="w-full max-w-sm">
       <h3 className="border-b border-sh-tint px-4 py-3 text-xs text-sh-muted">
         Results
       </h3>

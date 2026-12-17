@@ -10,7 +10,7 @@ export default function Example() {
         autoComplete="one-time-code"
         spellCheck={false}
         placeholder="Enter referrer code"
-        className="font-mono text-sm"
+        variant="code"
         value={code}
         onChange={(event) => setCode(event.target.value.toUpperCase())}
         hint="Use three capital letters."

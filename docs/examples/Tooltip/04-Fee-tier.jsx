@@ -1,5 +1,5 @@
 import React from "react";
-import { Tooltip } from "../../../src/index.tsx";
+import { Chip, Tooltip } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
@@ -22,12 +22,9 @@ export default function Example() {
           </>
         }
       >
-        <button
-          type="button"
-          className="cursor-help rounded-full border border-sh-tint bg-sh-edge px-2 py-1 text-xs text-sh-action"
-        >
+        <Chip variant="compact" aria-label="0.05% Pool fee breakdown">
           0.05%
-        </button>
+        </Chip>
       </Tooltip>
     </div>
   );

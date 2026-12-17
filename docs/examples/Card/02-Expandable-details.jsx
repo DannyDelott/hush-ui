@@ -1,12 +1,12 @@
 import React from "react";
-import { Card, Disclosure } from "../../../src/index.tsx";
+import { Card, Disclosure, DataText } from "../../../src/index.tsx";
 
 export default function Example() {
   return (
     <Card className="w-full max-w-sm">
       <Card.Body>
         <Card.Description>Total</Card.Description>
-        <strong className="text-2xl">25.04 USDC</strong>
+        <DataText variant="amount">25.04 USDC</DataText>
       </Card.Body>
       <Card.Body>
         <Disclosure summary="Fee details">

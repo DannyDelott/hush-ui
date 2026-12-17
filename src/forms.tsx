@@ -1,6 +1,7 @@
+import { IconButton } from "./controls.js";
 import { focusField } from "./field-focus.js";
 import { decimalText, validatePrecision } from "./decimal.js";
-import { Moon, Sun, X, Search } from "lucide-react";
+import { ChevronDown, Moon, Sun, X, Search } from "lucide-react";
 import {
   forwardRef,
   useId,
@@ -22,6 +23,7 @@ type TextProps = Omit<
 export const Field = forwardRef<
   HTMLInputElement,
   InputProps & {
+    variant?: "default" | "code";
     label: ReactNode;
     hint?: ReactNode;
     error?: ReactNode;
@@ -29,7 +31,17 @@ export const Field = forwardRef<
     trailing?: ReactNode;
   }
 >(function Field(
-  { label, hint, error, leading, trailing, id, className = "", ...props },
+  {
+    label,
+    hint,
+    error,
+    leading,
+    trailing,
+    id,
+    variant = "default",
+    className = "",
+    ...props
+  },
   ref,
 ) {
   const uid = useId();
@@ -49,6 +61,7 @@ export const Field = forwardRef<
         {leading}
         <input
           {...props}
+          data-variant={variant}
           data-sh-field=""
           className={className}
           id={inputId}
@@ -70,16 +83,29 @@ export const Field = forwardRef<
 
 export const SearchInput = forwardRef<
   HTMLInputElement,
-  TextProps & { clearLabel?: string }
+  TextProps & { clearLabel?: string; variant?: "default" | "field" | "picker" }
 >(function SearchInput(
-  { value, onValueChange, clearLabel = "Clear search", ...props },
+  {
+    value,
+    onValueChange,
+    clearLabel = "Clear search",
+    variant = "default",
+    ...props
+  },
   ref,
 ) {
   const input = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => input.current!, []);
   return (
-    <div className="sh-field-row sh-search" onClick={focusField}>
-      <Search size={12} aria-hidden="true" />
+    <div
+      className="sh-field-row sh-search"
+      data-variant={variant}
+      onClick={focusField}
+    >
+      <Search
+        size={variant === "field" ? 18 : variant === "picker" ? 14 : 12}
+        aria-hidden="true"
+      />
       <input
         placeholder="Search"
         {...props}
@@ -89,19 +115,22 @@ export const SearchInput = forwardRef<
         value={value}
         onChange={(event) => onValueChange(event.currentTarget.value)}
       />
-      <button
-        disabled={!value || props.disabled || props.readOnly}
-        aria-hidden={!value || props.disabled || props.readOnly}
-        onMouseDown={(event) => event.preventDefault()}
-        type="button"
-        aria-label={clearLabel}
-        onClick={() => {
-          input.current?.focus();
-          onValueChange("");
-        }}
-      >
-        <X size={12} aria-hidden="true" />
-      </button>
+      {variant !== "picker" && (
+        <IconButton
+          variant="clear"
+          disabled={!value || props.disabled || props.readOnly}
+          aria-hidden={!value || props.disabled || props.readOnly}
+          onMouseDown={(event) => event.preventDefault()}
+          type="button"
+          aria-label={clearLabel}
+          onClick={() => {
+            input.current?.focus();
+            onValueChange("");
+          }}
+        >
+          <X size={12} aria-hidden="true" />
+        </IconButton>
+      )}
     </div>
   );
 });
@@ -110,22 +139,43 @@ export const Select = forwardRef<
   HTMLSelectElement,
   Omit<ComponentPropsWithoutRef<"select">, "multiple" | "size">
 >(function Select({ className = "", ...props }, ref) {
-  return <select {...props} className={`sh-select ${className}`} ref={ref} />;
+  return (
+    <span className="sh-select-field" dir={props.dir}>
+      <select {...props} className={`sh-select ${className}`} ref={ref} />
+      <ChevronDown size={14} aria-hidden="true" />
+    </span>
+  );
 });
 
 export const NumericInput = forwardRef<
   HTMLInputElement,
-  Omit<TextProps, "inputMode"> & { precision?: number }
+  Omit<TextProps, "inputMode"> & {
+    precision?: number;
+    variant?: "default" | "price" | "percent" | "bound";
+    leading?: ReactNode;
+    trailing?: ReactNode;
+  }
 >(function NumericInput(
-  { value, onValueChange, precision, className = "", ...props },
+  {
+    value,
+    onValueChange,
+    precision,
+    variant = "default",
+    leading,
+    trailing = variant === "percent" ? "%" : undefined,
+    className = "",
+    ...props
+  },
   ref,
 ) {
   validatePrecision(precision);
-  return (
+  const standalone =
+    variant === "default" && leading == null && trailing == null;
+  const input = (
     <input
       {...props}
       ref={ref}
-      className={`sh-input sh-numeric ${className}`}
+      className={`${standalone ? "sh-input sh-numeric" : "sh-number-field-value"} ${className}`}
       type="text"
       inputMode={precision === 0 ? "numeric" : "decimal"}
       value={value}
@@ -134,6 +184,14 @@ export const NumericInput = forwardRef<
         if (next !== undefined) onValueChange(next);
       }}
     />
+  );
+  if (standalone) return input;
+  return (
+    <label className="sh-number-field" data-variant={variant}>
+      {leading != null && <span>{leading}</span>}
+      {input}
+      {trailing != null && <span aria-hidden="true">{trailing}</span>}
+    </label>
   );
 });
 
@@ -164,14 +222,24 @@ export const Switch = forwardRef<HTMLInputElement, ChoiceProps>(function Switch(
   );
 });
 
-export const Chip = forwardRef<
+const ChipButton = forwardRef<
   HTMLButtonElement,
   Omit<ComponentPropsWithoutRef<"button">, "type" | "aria-pressed"> & {
+    size?: "sm" | "md" | "lg";
+    variant?: "default" | "compact";
     pressed?: boolean;
     onPressedChange?: (pressed: boolean) => void;
   }
 >(function Chip(
-  { pressed, onPressedChange, className = "", onClick, ...props },
+  {
+    variant = "default",
+    size = "sm",
+    pressed,
+    onPressedChange,
+    className = "",
+    onClick,
+    ...props
+  },
   ref,
 ) {
   return (
@@ -180,6 +248,8 @@ export const Chip = forwardRef<
       ref={ref}
       className={`sh-chip ${className}`}
       type="button"
+      data-size={size}
+      data-variant={variant}
       aria-pressed={pressed}
       onClick={(event) => {
         onClick?.(event);
@@ -189,6 +259,19 @@ export const Chip = forwardRef<
     />
   );
 });
+
+function ChipLabel({
+  tone = "neutral",
+  className = "",
+  ...props
+}: ComponentPropsWithoutRef<"span"> & {
+  tone?: "neutral" | "success" | "error";
+}) {
+  return (
+    <span {...props} data-tone={tone} className={`sh-chip ${className}`} />
+  );
+}
+export const Chip = Object.assign(ChipButton, { Label: ChipLabel });
 
 type ThemeMode = "light" | "dark";
 

@@ -111,6 +111,10 @@
     outline-color: var(--sh-text);
     outline-offset: 3px;
   }
+  .sh-disclosure[data-variant="default"] {
+    @apply text-sm;
+    color: var(--sh-action);
+  }
   .sh-disclosure > summary {
     @apply flex cursor-pointer list-none items-center justify-between gap-3 font-medium;
     min-height: 44px;
@@ -299,5 +303,30 @@
   }
   .sh-new-tab {
     @apply sr-only;
+  }
+}
+
+@layer components {
+  .sh-external[data-variant="menu"] {
+    @apply justify-between rounded-[20px] font-normal text-sh-action transition-none hover:bg-sh-edge hover:no-underline;
+    min-height: calc(2.75 * var(--sh-unit));
+    padding-inline: calc(0.75 * var(--sh-unit));
+    font-size: calc(0.75 * var(--sh-unit));
+    line-height: 1.2;
+  }
+  .sh-external[data-variant="address"] {
+    @apply gap-1.5 font-mono;
+  }
+  .sh-external:is([data-variant="menu"], [data-variant="address"]) > svg {
+    @apply size-3.5;
+  }
+}
+
+@layer components {
+  .sh-external[data-variant="reference"] {
+    @apply items-baseline gap-1 text-sm underline underline-offset-2;
+  }
+  .sh-external[data-variant="reference"] > svg {
+    @apply size-3;
   }
 }

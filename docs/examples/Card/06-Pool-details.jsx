@@ -20,7 +20,6 @@ export default function Example() {
             <Button
               key={label}
               size="sm"
-              className="px-3"
               variant={period === label ? "secondary" : "ghost"}
               aria-pressed={period === label}
               onClick={() => setPeriod(label)}

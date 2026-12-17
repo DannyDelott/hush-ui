@@ -1,5 +1,5 @@
 import React from "react";
-import { Search } from "lucide-react";
+import { Search, Settings, Info, X } from "lucide-react";
 import { IconButton } from "../../../src/index.tsx";
 
 export default function Example() {
@@ -14,6 +14,15 @@ export default function Example() {
           <Search aria-hidden="true" size={16} />
         </IconButton>
       ))}
+      <IconButton variant="settings" aria-label="Settings">
+        <Settings size={15} aria-hidden />
+      </IconButton>
+      <IconButton variant="info" aria-label="More information">
+        <Info size={11} aria-hidden />
+      </IconButton>
+      <IconButton variant="clear" aria-label="Clear">
+        <X size={12} aria-hidden />
+      </IconButton>
     </div>
   );
 }

@@ -12,7 +12,8 @@ export default function Example() {
         {[25, 50, 75, 100].map((value) => (
           <Chip
             key={value}
-            className="h-[calc(var(--sh-unit)*2.75)] flex-1"
+            size="md"
+            className="flex-1"
             pressed={value === share}
             onPressedChange={() => setShare(value)}
           >

@@ -8,10 +8,13 @@ import { useSelectionIndicator } from "./selection.js";
 
 type Box = ComponentPropsWithoutRef<"div">;
 type Field = ComponentPropsWithoutRef<"input">;
-type Action = ComponentPropsWithoutRef<"button"> & {
-  variant?: "primary" | "secondary" | "ghost" | "accent" | "danger";
+type ActionVariant = "primary" | "secondary" | "ghost" | "accent" | "danger";
+type ButtonStyle = {
+  variant?: ActionVariant | "inline" | "help";
   size?: "sm" | "md" | "lg" | "xl";
+  fullWidth?: boolean;
 };
+type Action = ComponentPropsWithoutRef<"button"> & ButtonStyle;
 
 export function Theme({
   mode = "dark",
@@ -23,8 +26,22 @@ export function Theme({
   );
 }
 
-export const Button = forwardRef<HTMLButtonElement, Action>(function Button(
+type IconVariant = "reverse" | "settings" | "clear" | "info";
+type IconAction = Omit<Action, "variant" | "fullWidth"> & {
+  "aria-label": string;
+  variant?: ActionVariant | IconVariant;
+};
+
+const ActionControl = forwardRef<
+  HTMLButtonElement,
+  Omit<Action, "variant"> & {
+    iconOnly?: boolean;
+    variant?: Action["variant"] | IconVariant;
+  }
+>(function ActionControl(
   {
+    iconOnly,
+    fullWidth,
     variant = "primary",
     size = "lg",
     className = "",
@@ -33,24 +50,57 @@ export const Button = forwardRef<HTMLButtonElement, Action>(function Button(
   },
   ref,
 ) {
+  const style =
+    variant === "info"
+      ? "sh-info"
+      : iconOnly
+        ? "sh-button sh-icon"
+        : "sh-button";
   return (
     <button
       {...props}
       type={type}
       ref={ref}
-      className={`sh-button ${className}`}
+      className={`${style} ${className}`}
+      data-full-width={fullWidth || undefined}
       data-variant={variant}
       data-size={size}
     />
   );
 });
 
-export const IconButton = forwardRef<
-  HTMLButtonElement,
-  Action & { "aria-label": string }
->(function IconButton({ className = "", ...props }, ref) {
-  return <Button {...props} ref={ref} className={`sh-icon ${className}`} />;
+const ButtonRoot = forwardRef<HTMLButtonElement, Action>(
+  function Button(props, ref) {
+    return <ActionControl {...props} ref={ref} />;
+  },
+);
+
+const ButtonLink = forwardRef<
+  HTMLAnchorElement,
+  ComponentPropsWithoutRef<"a"> & ButtonStyle & { href: string }
+>(function ButtonLink(
+  { variant = "primary", size = "lg", fullWidth, className = "", ...props },
+  ref,
+) {
+  return (
+    <a
+      {...props}
+      ref={ref}
+      className={`sh-button ${className}`}
+      data-full-width={fullWidth || undefined}
+      data-variant={variant}
+      data-size={size}
+    />
+  );
 });
+
+export const Button = Object.assign(ButtonRoot, { Link: ButtonLink });
+
+export const IconButton = forwardRef<HTMLButtonElement, IconAction>(
+  function IconButton(props, ref) {
+    return <ActionControl {...props} iconOnly ref={ref} />;
+  },
+);
 
 export function Badge({
   tone = "neutral",
@@ -64,11 +114,18 @@ export function Badge({
   );
 }
 
-export const Input = forwardRef<HTMLInputElement, Field>(function Input(
-  { className = "", ...props },
-  ref,
-) {
-  return <input {...props} ref={ref} className={`sh-input ${className}`} />;
+export const Input = forwardRef<
+  HTMLInputElement,
+  Field & { variant?: "default" | "compact" | "code" }
+>(function Input({ className = "", variant = "default", ...props }, ref) {
+  return (
+    <input
+      data-variant={variant}
+      {...props}
+      ref={ref}
+      className={`sh-input ${className}`}
+    />
+  );
 });
 
 export function RadioGroup({
@@ -77,6 +134,8 @@ export function RadioGroup({
   value,
   onChange,
   disabled = false,
+  fullWidth = false,
+  variant = "default",
   name,
 }: {
   label: string;
@@ -84,12 +143,21 @@ export function RadioGroup({
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
+  fullWidth?: boolean;
+  variant?: "default" | "subtle";
   name?: string;
 }) {
   const uid = useId();
   const group = useSelectionIndicator(value, "input:checked + span > i");
   return (
-    <div ref={group} role="radiogroup" aria-label={label} className="sh-group">
+    <div
+      ref={group}
+      data-full-width={fullWidth || undefined}
+      data-variant={variant}
+      role="radiogroup"
+      aria-label={label}
+      className="sh-group"
+    >
       {options.map((option) => (
         <label key={option.value}>
           <input
@@ -110,9 +178,18 @@ export function RadioGroup({
   );
 }
 
-export function Skeleton({ className = "", ...props }: Box) {
+export function Skeleton({
+  className = "",
+  shape = "pill",
+  ...props
+}: Box & { shape?: "pill" | "circle" | "line" | "value" }) {
   return (
-    <div {...props} aria-hidden="true" className={`sh-skeleton ${className}`} />
+    <div
+      {...props}
+      aria-hidden="true"
+      data-shape={shape}
+      className={`sh-skeleton ${className}`}
+    />
   );
 }
 

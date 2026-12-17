@@ -10,7 +10,7 @@ export default function Example() {
       <Field
         label="Recipient Address"
         hint="This address owns the new position record."
-        className="font-mono"
+        variant="code"
         value={address}
         onChange={(event) => setAddress(event.target.value)}
         trailing={

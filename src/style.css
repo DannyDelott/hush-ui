@@ -1,3 +1,4 @@
+@import "./inline-actions.css";
 @import "./announcement.css";
 @import "./amount-pair.css";
 @import "./amount-fixed.css";
@@ -200,17 +201,72 @@
     font-size: 12px;
   }
   .sh-button:not(.sh-icon)[data-size="xl"] {
-    padding-inline: var(--sh-unit);
+    padding: 13px 18px;
+    --sh-press: 0.99;
   }
-  .sh-button[data-variant="primary"][data-size="xl"]:disabled {
-    font-weight: 600;
+  .sh-button[data-full-width] {
+    width: 100%;
   }
   .sh-button[data-variant="primary"] {
+    font-weight: 600;
+  }
+  .sh-button[data-variant="primary"][data-size="xl"]:disabled {
     font-weight: 600;
   }
   .sh-icon {
     width: var(--sh-height);
     padding: 0;
+  }
+  .sh-icon[data-variant="reverse"] {
+    @apply relative grid cursor-pointer place-items-center rounded-full;
+    --sh-height: 40px;
+    --sh-press: 0.96;
+    border: 4px solid var(--sh-canvas);
+    background: var(--sh-fill);
+    color: var(--sh-action);
+  }
+  .sh-icon[data-variant="reverse"]::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+  .sh-icon[data-variant="reverse"]:enabled:hover {
+    background: var(--sh-fill);
+    color: var(--sh-text);
+    border-color: color-mix(in srgb, var(--sh-text) 24%, transparent);
+  }
+  @media (max-width: 799px), (pointer: coarse) {
+    .sh-icon[data-variant="reverse"] {
+      --sh-height: 44px;
+    }
+  }
+  .sh-icon[data-variant="settings"] {
+    position: relative;
+    background: color-mix(in srgb, var(--sh-text) 2%, transparent);
+    color: var(--sh-muted);
+    --sh-height: 44px;
+  }
+  @media (min-width: 800px) and (pointer: fine) {
+    .sh-icon[data-variant="settings"] {
+      --sh-height: 36px;
+    }
+  }
+  .sh-icon[data-variant="settings"]::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+  .sh-icon[data-variant="clear"] {
+    background: transparent;
+    color: var(--sh-muted);
+    --sh-height: 44px;
+  }
+  .sh-icon[data-variant="clear"]:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sh-icon[data-variant="clear"]:active:enabled {
+    transform: none;
   }
   .sh-button[data-variant="secondary"] {
     background: var(--sh-fill);
@@ -231,13 +287,23 @@
     color: var(--sh-action);
   }
   @media (hover: hover) {
-    .sh-button:enabled:hover,
+    .sh-button:is(:enabled, :any-link):hover,
     .sh-input:enabled:hover {
       background: var(--sh-hover);
       border-color: var(--sh-tint);
       color: var(--sh-strong);
     }
-    .sh-button[data-variant="primary"]:enabled:hover {
+    .sh-icon[data-variant="settings"]:enabled:hover {
+      background: color-mix(in srgb, var(--sh-text) 4%, transparent);
+      color: var(--sh-action);
+      border-color: transparent;
+    }
+    .sh-icon[data-variant="clear"]:enabled:hover {
+      background: transparent;
+      color: var(--sh-strong);
+      border-color: transparent;
+    }
+    .sh-button[data-variant="primary"]:is(:enabled, :any-link):hover {
       background: var(--sh-primary-hover);
       border-color: var(--sh-ring);
       color: var(--sh-on-primary);
@@ -261,6 +327,19 @@
       transition-property:
         background-color, border-color, color, transform, opacity;
     }
+    .sh-button[data-variant="ghost"]
+      > :is(.lucide-arrow-left, .lucide-arrow-right) {
+      @apply transition-transform;
+    }
+    .sh-button[data-variant="ghost"]:is(:enabled, :any-link):hover
+      > .lucide-arrow-left {
+      translate: -2px 0;
+    }
+    .sh-button[data-variant="ghost"]:is(:enabled, :any-link):hover
+      > .lucide-arrow-right {
+      translate: 2px 0;
+    }
+    .sh-icon[data-variant="reverse"],
     .sh-asset {
       transition-timing-function: ease-out;
     }
@@ -278,8 +357,8 @@
       opacity: 0.5;
     }
   }
-  .sh-button:active:enabled {
-    transform: scale(0.98);
+  .sh-button:active:is(:enabled, :any-link) {
+    transform: scale(var(--sh-press, 0.98));
   }
   .sh-button:disabled {
     opacity: 0.5;
@@ -522,7 +601,7 @@
     background: var(--sh-edge);
     border-color: var(--sh-field-line);
   }
-  .sh-button[data-variant="primary"]:enabled:focus-visible {
+  .sh-button[data-variant="primary"]:is(:enabled, :any-link):focus-visible {
     outline: 2px solid var(--sh-ring);
     outline-offset: -3px;
     background: var(--sh-primary-hover);
@@ -541,7 +620,7 @@
     font-kerning: normal;
     min-height: 44px;
   }
-  .sh-button[data-variant="primary"]:enabled {
+  .sh-button[data-variant="primary"]:is(:enabled, :any-link) {
     clip-path: inset(0 round 999px);
   }
   .sh-theme ::selection {

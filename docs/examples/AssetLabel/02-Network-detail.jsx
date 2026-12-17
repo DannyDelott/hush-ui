@@ -1,6 +1,10 @@
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { AssetLabel, Dialog } from "../../../src/index.tsx";
+import {
+  AssetButton,
+  AssetLabel,
+  Dialog,
+  ListRow,
+} from "../../../src/index.tsx";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 
@@ -16,32 +20,31 @@ export default function Example() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button
-        type="button"
+      <AssetButton
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-sh-edge bg-sh-edge px-[11px] text-sm text-sh-strong hover:border-sh-field-line"
       >
         <AssetLabel symbol="USDC" src={usdc} network={network} size="sm" />
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
+      </AssetButton>
       <Dialog title="Select asset" open={open} onOpenChange={setOpen}>
         {networks.map((item) => (
-          <button
+          <ListRow
+            as="button"
+            variant="asset"
             key={item.symbol}
-            type="button"
-            className="grid min-h-14 w-full cursor-pointer justify-items-start border-b border-sh-edge px-5 py-3.5 text-sm last:border-0 hover:bg-sh-hover"
+            description={
+              <span aria-hidden="true" className="pl-8">
+                {item.symbol}
+              </span>
+            }
             onClick={() => {
               setNetwork(item);
               setOpen(false);
             }}
           >
             <AssetLabel symbol="USDC" src={usdc} network={item} size="sm" />
-            <span aria-hidden="true" className="pl-8 text-xs text-sh-muted">
-              {item.symbol}
-            </span>
-          </button>
+          </ListRow>
         ))}
       </Dialog>
     </>

@@ -18,7 +18,7 @@ export default function Example() {
         {[0.1, 0.5, 1].map((percent) => (
           <Chip
             key={percent}
-            className="min-h-11 min-w-0 justify-center"
+            size="lg"
             pressed={Number(value) === percent}
             onPressedChange={() => setValue(String(percent))}
           >
@@ -26,18 +26,15 @@ export default function Example() {
           </Chip>
         ))}
       </div>
-      <label className="flex min-h-12 items-center gap-2 rounded-[5px] border border-sh-tint bg-sh-edge px-3.5 text-sh-action focus-within:border-sh-ring has-[[aria-invalid=true]]:border-sh-error">
-        <NumericInput
-          aria-label="Slippage tolerance"
-          precision={2}
-          value={value}
-          onValueChange={setValue}
-          aria-invalid={invalid}
-          aria-describedby={help}
-          className="min-h-0 min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 font-mono text-base tabular-nums"
-        />
-        <span aria-hidden="true">%</span>
-      </label>
+      <NumericInput
+        variant="percent"
+        aria-label="Slippage tolerance"
+        precision={2}
+        value={value}
+        onValueChange={setValue}
+        aria-invalid={invalid}
+        aria-describedby={help}
+      />
       <p
         id={help}
         role={invalid ? "alert" : undefined}

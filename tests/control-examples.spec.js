@@ -52,3 +52,42 @@ for (const width of [390, 1280]) {
     await expect(input).toHaveValue("");
   });
 }
+
+test("the XL size owns the same padding and press motion at either width", async ({
+  page,
+}) => {
+  await page.goto("/#Button");
+  const regular = page.getByRole("button", {
+    name: "Extra large",
+    exact: true,
+  });
+  const wide = page.getByRole("button", {
+    name: "Connect Wallet",
+    exact: true,
+  });
+  for (const button of [regular, wide]) {
+    await expect(button).toHaveCSS("padding", "13px 18px");
+    await expect(button).toHaveCSS("font-size", "15px");
+    await expect(button).toHaveCSS("height", "48px");
+    await button.hover();
+    await page.mouse.down();
+    await expect(button).toHaveCSS(
+      "transform",
+      "matrix(0.99, 0, 0, 0.99, 0, 0)",
+    );
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+  expect((await regular.boundingBox()).width).toBeLessThan(
+    (await wide.boundingBox()).width,
+  );
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    const parent = await wide.locator("..").boundingBox();
+    expect((await wide.boundingBox()).width).toBe(parent.width);
+  }
+  await page.goto("/#IconButton");
+  const icon = page.getByRole("button", { name: "Add (xl)" });
+  await expect(icon).toHaveCSS("width", "48px");
+  await expect(icon).toHaveCSS("padding", "0px");
+});

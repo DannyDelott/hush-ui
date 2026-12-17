@@ -93,7 +93,18 @@ export const overlayEntries = [
     description:
       "Open a small panel near its trigger without interrupting the page.",
     props: [
-      trigger,
+      [
+        "trigger",
+        'ReactNode | ((props: ComponentPropsWithRef<"button">) => ReactElement)',
+        "Required",
+        "Use text or a function that spreads all supplied props onto a button, including ref and popoverTarget.",
+      ],
+      [
+        "size",
+        '"md" | "lg"',
+        '"md"',
+        "Use lg for a wider panel with room for form controls.",
+      ],
       ["className", "string", "—", "Set classes on the panel."],
       ["triggerClassName", "string", "—", "Set classes on the trigger button."],
       [
@@ -103,7 +114,7 @@ export const overlayEntries = [
         "The content of the panel. It can include links and controls.",
       ],
     ],
-    tip: "Press Escape or click outside the panel to close it. Pass the trigger content without a nested button.",
+    tip: "Press Escape or click outside the panel to close it. Use a function for a custom trigger so the page never nests buttons.",
     keywords: "floating panel details dropdown disclosure",
   },
   {

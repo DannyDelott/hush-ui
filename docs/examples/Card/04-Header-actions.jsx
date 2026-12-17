@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Card } from "../../../src/index.tsx";
+import { Button, Card, DataText } from "../../../src/index.tsx";
 
 export default function Example() {
   const [hidden, setHidden] = useState(false);
@@ -17,8 +17,12 @@ export default function Example() {
           </Button>
         </Card.Actions>
       </Card.Header>
-      <Card.Body className="text-2xl tabular-nums">
-        <output>{hidden ? "Hidden" : "825.00 USD"}</output>
+      <Card.Body>
+        <output>
+          <DataText variant="amount">
+            {hidden ? "Hidden" : "825.00 USD"}
+          </DataText>
+        </output>
       </Card.Body>
     </Card>
   );

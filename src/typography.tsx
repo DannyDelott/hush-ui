@@ -21,12 +21,14 @@ type TextProps = ComponentPropsWithoutRef<"span"> & {
   as?: "span" | "p" | "small";
   variant?: "body" | "note" | "caption" | "control" | "label";
   muted?: boolean;
+  tone?: "label" | "muted";
 };
 
 export function Text({
   as: Tag = "span",
   variant = "body",
   muted = false,
+  tone = muted ? "muted" : undefined,
   className = "",
   ...props
 }: TextProps) {
@@ -35,17 +37,19 @@ export function Text({
       {...props}
       className={`sh-text ${className}`}
       data-variant={variant}
-      data-muted={muted || undefined}
+      data-tone={tone}
     />
   );
 }
 
 type DataTextProps = ComponentPropsWithoutRef<"span"> & {
+  tone?: "muted" | "success";
   variant?: "value" | "compact" | "strong" | "metric" | "amount";
 };
 
 export function DataText({
   variant = "value",
+  tone,
   className = "",
   ...props
 }: DataTextProps) {
@@ -53,6 +57,7 @@ export function DataText({
     <span
       {...props}
       className={`sh-data-text ${className}`}
+      data-tone={tone}
       data-variant={variant}
     />
   );
