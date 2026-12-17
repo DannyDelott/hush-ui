@@ -74,3 +74,35 @@ for (const width of [1280, 390]) {
     },
   );
 }
+
+for (const width of [390, 1280]) {
+  test(
+    "empty asset picker centers its prompt and keeps its width at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/#AssetButton/empty-selection");
+      const region = page.getByRole("region", { name: "Empty selection" });
+      const picker = region.getByRole("button", { name: "Select token" });
+      await expect(picker).toHaveText("Select");
+      await page.evaluate(() => document.fonts.ready);
+      const box = await picker.boundingBox();
+      const label = await picker
+        .getByText("Select", { exact: true })
+        .boundingBox();
+      const arrow = await picker.locator("svg").boundingBox();
+      expect(arrow.x - label.x - label.width).toBeCloseTo(8);
+      expect(label.x - box.x).toBeCloseTo(
+        box.x + box.width - arrow.x - arrow.width,
+        1,
+      );
+      await picker.click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "ETH", exact: true })
+        .click();
+      const selected = region.getByRole("button", { name: "ETH", exact: true });
+      await expect(selected).toBeFocused();
+      expect((await selected.boundingBox()).width).toBe(box.width);
+    },
+  );
+}

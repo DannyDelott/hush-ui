@@ -120,6 +120,7 @@ export const AssetButton = forwardRef<
   HTMLButtonElement,
   ComponentPropsWithoutRef<"button"> & {
     icon?: ReactNode;
+    empty?: boolean;
     showChevron?: boolean;
   }
 >(function AssetButton(
@@ -127,6 +128,7 @@ export const AssetButton = forwardRef<
     className = "",
     type = "button",
     icon,
+    empty = false,
     showChevron = true,
     children,
     ...props
@@ -144,6 +146,7 @@ export const AssetButton = forwardRef<
         props.onClick?.(event);
       }}
       className={`sh-asset ${className}`}
+      data-empty={empty || undefined}
       data-chevron={showChevron}
     >
       {icon != null && (

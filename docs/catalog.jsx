@@ -93,7 +93,13 @@ export const entries = [
         "icon",
         "ReactNode",
         "—",
-        "Displays artwork before the symbol and applies the selected style. Omit it for the empty state.",
+        "Displays artwork before the symbol and applies the selected style.",
+      ],
+      [
+        "empty",
+        "boolean",
+        "false",
+        "Center the prompt and arrow until the user selects an asset.",
       ],
       [
         "showChevron",

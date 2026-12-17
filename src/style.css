@@ -426,6 +426,14 @@
     text-align: left;
     overflow-wrap: anywhere;
   }
+  .sh-asset[data-empty="true"] {
+    justify-content: center;
+    padding-inline: 11px;
+    gap: 8px;
+  }
+  .sh-asset[data-empty="true"] > span:not(.sh-asset-icon) {
+    flex: 0 1 auto;
+  }
   .sh-asset svg {
     flex: none;
   }

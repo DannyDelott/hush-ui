@@ -58,10 +58,12 @@ export function TokenPicker({ symbol, onSelect }) {
     <>
       <AssetButton
         icon={asset && <img alt="" src={asset.icon} />}
+        empty={!asset}
+        aria-label={asset ? undefined : "Select token"}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        {asset?.symbol ?? "Select asset"}
+        {asset?.symbol ?? "Select"}
       </AssetButton>
       <Dialog
         divided

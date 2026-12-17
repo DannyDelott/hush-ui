@@ -73,7 +73,7 @@ test("button references list the API and defaults on each page", async ({
   for (const [name, props] of Object.entries({
     Button: ["variant", "size", "type"],
     IconButton: ["aria-label", "variant", "size", "type"],
-    AssetButton: ["icon", "showChevron", "type"],
+    AssetButton: ["icon", "empty", "showChevron", "type"],
   })) {
     await page.goto("/#" + name);
     await expect(page.locator("main > h1")).toHaveText(

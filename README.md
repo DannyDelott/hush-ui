@@ -10,7 +10,7 @@ The CSS applies to the theme and its controls. The host supplies the font, asset
 Install the Git tag with Node 22.13 or later. Allow the package to run its build script.
 
 ```sh
-npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.6.0
+npm install tailwindcss@^4 github:DannyDelott/hush-ui#v0.6.1
 ```
 
 Add these imports to the stylesheet that Tailwind processes.
