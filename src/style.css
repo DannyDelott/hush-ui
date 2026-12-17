@@ -221,7 +221,7 @@
     @apply relative grid cursor-pointer place-items-center rounded-full;
     --sh-height: 40px;
     --sh-press: 0.96;
-    border: 4px solid var(--sh-canvas);
+    border: 4px solid var(--sh-primary);
     background: var(--sh-fill);
     color: var(--sh-action);
   }
