@@ -11,6 +11,7 @@ import {
   Check,
   BookOpen,
   Palette,
+  Shapes,
   LayoutGrid,
   ChevronRight,
   ArrowLeft,
@@ -47,6 +48,7 @@ import "./docs.css";
 import usdc from "cryptocurrency-icons/svg/color/usdc.svg";
 import eth from "cryptocurrency-icons/svg/color/eth.svg";
 import logo from "./shield-mark.svg";
+import { Icons } from "./icons.jsx";
 import { Colors } from "./colors.jsx";
 import { entries } from "./catalog.jsx";
 
@@ -151,6 +153,12 @@ function Setup() {
         lang="shell"
         text={`npm install tailwindcss@^4 github:DannyDelott/hush-ui#${revision ?? "v" + version}`}
       />
+      <h2>Icons</h2>
+      <p>
+        Examples use Lucide for interface icons and cryptocurrency-icons for
+        token artwork. See <a href="#Icons">Icons</a> for install commands and
+        asset files.
+      </p>
       <h2>Set the theme</h2>
       <p>
         Add both imports to the CSS file that Tailwind processes. Wrap your
@@ -363,32 +371,6 @@ function Detail({ entry }) {
         {entry.name === "AssetButton" && <h2>Without a picker</h2>}
         <Demo entry={entry} />
       </section>
-      {[entry, ...entry.variations].some((v) =>
-        v.code.includes("cryptocurrency-icons/"),
-      ) && (
-        <p>
-          Install the example icons with{" "}
-          <code>npm install cryptocurrency-icons</code>.
-        </p>
-      )}
-      {[entry, ...entry.variations].some((v) =>
-        v.code.includes("./tokens/sol.png"),
-      ) && (
-        <p>
-          Save the{" "}
-          <a href="./tokens/sol.png" download>
-            Solana icon
-          </a>{" "}
-          in <code>public/tokens/</code>.
-        </p>
-      )}
-      {[entry, ...entry.variations].some((v) =>
-        v.code.includes("lucide-react"),
-      ) && (
-        <p>
-          Install the example icons with <code>npm install lucide-react</code>.
-        </p>
-      )}
       <h2 id={entry.name + "/api-reference"}>
         {utility ? "Parameters" : "API Reference"}
       </h2>
@@ -600,7 +582,8 @@ function Catalog() {
       <h1>Components</h1>
       <p className="lead">
         Explore the controls and utilities. Select one to try it and copy the
-        code.
+        code. See <a href="#Icons">Icons</a> for the icon packages used in
+        examples.
       </p>
       <div className="filters">
         {["All", ...groups].map((g) => (
@@ -697,8 +680,8 @@ function App() {
         ? label(entry.name)
         : page === "install"
           ? "Installation"
-          : page === "Colors"
-            ? "Colors"
+          : page === "Colors" || page === "Icons"
+            ? page
             : "Components") + " · Hush UI";
     try {
       localStorage.setItem("mode", mode);
@@ -712,7 +695,12 @@ function App() {
     keywords: "palette swatches color tokens colours themes",
     variations: [],
   };
-  const results = [colors, ...items].filter((e) => matches(e, query));
+  const icons = {
+    name: "Icons",
+    keywords: "lucide-react cryptocurrency-icons artwork token solana svg",
+    variations: [],
+  };
+  const results = [colors, icons, ...items].filter((e) => matches(e, query));
   const term = query.trim().toLowerCase().replaceAll(" ", "");
   const best =
     results.find((item) => item.name.toLowerCase() === term) ??
@@ -797,6 +785,7 @@ function App() {
             </>
           )}
           {results.includes(colors) && link("Colors", "Colors", <Palette />)}
+          {results.includes(icons) && link("Icons", "Icons", <Shapes />)}
           {groups.map(
             (g) =>
               results.some((e) => e !== colors && e.group === g) && (
@@ -815,6 +804,8 @@ function App() {
             <Detail entry={entry} />
           ) : page === "Colors" ? (
             <Colors />
+          ) : page === "Icons" ? (
+            <Icons Block={Block} />
           ) : page === "install" ? (
             <Setup />
           ) : (

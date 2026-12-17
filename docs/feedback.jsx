@@ -12,6 +12,30 @@ const action = [
 ];
 export const feedbackEntries = [
   {
+    name: "AnnouncementBanner",
+    group: "Feedback",
+    description: "Show a short update above the header with an optional link.",
+    element: "div",
+    props: [
+      [
+        "children",
+        "string",
+        "Required",
+        "The message repeats visually. Screen readers read it once.",
+      ],
+      [
+        "action",
+        "{ label: string; href: string }",
+        "—",
+        "Adds a fixed link after the message.",
+      ],
+      ["dismissible", "boolean", "true", "Show the close button."],
+      ["onDismiss", "() => void", "—", "Runs when the user closes the banner."],
+    ],
+    tip: "Hover or focus a control to pause the message. With reduced motion, the message stays still and wraps on phones. Use the example reset button to restore a closed banner.",
+    keywords: "ticker marquee promotion notice header",
+  },
+  {
     name: "Alert",
     group: "Feedback",
     description: "Explain a result or a problem where the user can act on it.",
@@ -61,7 +85,7 @@ export const feedbackEntries = [
         "Use alert to announce an urgent error immediately.",
       ],
     ],
-    tip: "Distinguish an empty result from a failed request. Offer a retry action when the request fails. The icon examples use lucide-react.",
+    tip: "Distinguish an empty result from a failed request. Offer a retry action when the request fails.",
     keywords:
       "empty state no matches search results unavailable retry permission access error no data",
   },

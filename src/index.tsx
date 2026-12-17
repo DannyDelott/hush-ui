@@ -15,3 +15,4 @@ export * from "./toast.js";
 export { AmountInput } from "./amount.js";
 export { AmountBalance, AmountPair } from "./amount-pair.js";
 export { AmountPresets } from "./amount-trade.js";
+export { AnnouncementBanner } from "./announcement.js";

@@ -203,3 +203,33 @@ test("search finds component parts and prioritizes exact names over keywords", a
     await expect(page).toHaveURL(new RegExp("#" + name + "$"));
   }
 });
+
+test("icon setup is available from navigation, installation and search", async ({
+  page,
+}) => {
+  await page.goto("/#Tabs");
+  await expect(page.locator("main")).not.toContainText(
+    "Install the example icons",
+  );
+  await page
+    .locator("nav")
+    .getByRole("link", { name: "Icons", exact: true })
+    .click();
+  await expect(page.locator("main h1")).toHaveText("Icons");
+  await expect(page.locator("main")).toContainText("npm install lucide-react");
+  await expect(page.locator("main")).toContainText(
+    "npm install cryptocurrency-icons",
+  );
+  await expect(page.locator("main img")).toHaveCount(3);
+  await page.goto("/#install");
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Icons", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#Icons$/);
+  await page.goto("/#components");
+  const search = page.getByRole("searchbox");
+  await search.fill("lucide");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/#Icons$/);
+});

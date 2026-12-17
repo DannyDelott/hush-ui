@@ -272,7 +272,7 @@ export const entries = [
         ],
       },
     ],
-    tip: "The field uses a text input with a decimal keyboard. The example uses cryptocurrency-icons for artwork. Keep partial decimals as text. Validate precision and limits before you accept the value.",
+    tip: "The field uses a text input with a decimal keyboard. Keep partial decimals as text. Validate precision and limits before you accept the value.",
     keywords:
       "token balance currency quantity number numeric decimal field fixed centered total pair swap deposit trade",
   },
