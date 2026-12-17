@@ -7,6 +7,7 @@ export default function Example() {
   return (
     <div className="grid">
       <Checkbox
+        align="center"
         checked={selected.length === assets.length}
         onChange={(event) => setSelected(event.target.checked ? assets : [])}
       >
@@ -15,6 +16,7 @@ export default function Example() {
       <div className="grid pl-5">
         {assets.map((asset) => (
           <Checkbox
+            align="center"
             key={asset}
             checked={selected.includes(asset)}
             onChange={(event) =>

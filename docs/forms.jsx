@@ -82,7 +82,15 @@ export const formEntries = [
     group: "Inputs",
     element: "input",
     description: "Let users select independent options in a form.",
-    props: choiceProps,
+    props: [
+      ...choiceProps,
+      [
+        "align",
+        '"top" | "center"',
+        '"top"',
+        "Align the checkbox with the top or vertical center of its label.",
+      ],
+    ],
     tip: "Use a fieldset and legend to group related choices.",
     keywords: "check mark choice multiple consent",
   },

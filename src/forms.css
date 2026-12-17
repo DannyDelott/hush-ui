@@ -107,6 +107,9 @@
     font-size: var(--sh-unit);
     cursor: pointer;
   }
+  .sh-checkbox[data-align="center"] {
+    align-items: center;
+  }
   .sh-checkbox input {
     color-scheme: normal;
     flex: none;

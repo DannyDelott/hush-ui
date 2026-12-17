@@ -69,6 +69,43 @@ test("numeric edits preserve zeros and reject invalid precision without rounding
   await expect(count).toHaveValue("3");
 });
 
+for (const width of [360, 1280]) {
+  test(
+    "checkbox alignment follows the label at " + width + "px",
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 840 });
+      await page.goto("/#Checkbox");
+      const top = page
+        .getByRole("region", { name: "Basic example" })
+        .getByRole("checkbox");
+      const center = page.getByRole("checkbox", { name: "Claim reminders" });
+      await expect(top).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      for (const control of [top, center]) {
+        const { offset, space, lines } = await control.evaluate((input) => {
+          const label = input.labels[0];
+          const box = input.getBoundingClientRect();
+          const row = label.getBoundingClientRect();
+          return {
+            offset: box.top - row.top,
+            space: row.height - box.height,
+            lines: Math.round(
+              row.height / parseFloat(getComputedStyle(label).lineHeight),
+            ),
+          };
+        });
+        if (control === top) {
+          expect(lines).toBeGreaterThan(1);
+          expect(offset).toBe(0);
+        } else {
+          expect(lines).toBe(1);
+          expect(Math.abs(offset - space / 2)).toBeLessThan(1);
+        }
+      }
+    },
+  );
+}
+
 for (const [component, role, initial] of [
   ["Checkbox", "checkbox", false],
   ["Switch", "switch", true],

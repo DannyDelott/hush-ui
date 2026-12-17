@@ -143,16 +143,17 @@ export const NumericInput = forwardRef<
 
 type ChoiceProps = Omit<InputProps, "type" | "role"> & { children: ReactNode };
 
-export const Checkbox = forwardRef<HTMLInputElement, ChoiceProps>(
-  function Checkbox({ children, ...props }, ref) {
-    return (
-      <label className="sh-checkbox">
-        <input {...props} ref={ref} type="checkbox" />
-        {children}
-      </label>
-    );
-  },
-);
+export const Checkbox = forwardRef<
+  HTMLInputElement,
+  ChoiceProps & { align?: "top" | "center" }
+>(function Checkbox({ align = "top", children, ...props }, ref) {
+  return (
+    <label className="sh-checkbox" data-align={align}>
+      <input {...props} ref={ref} type="checkbox" />
+      {children}
+    </label>
+  );
+});
 
 export const Switch = forwardRef<HTMLInputElement, ChoiceProps>(function Switch(
   { children, ...props },

@@ -3,8 +3,10 @@ import { Checkbox } from "../../src/index.tsx";
 
 export default function Example() {
   return (
-    <Checkbox name="withdrawal">
-      I understand that withdrawals go to this address
-    </Checkbox>
+    <div className="max-w-64">
+      <Checkbox name="withdrawal" align="top">
+        I understand that withdrawals go to this address
+      </Checkbox>
+    </div>
   );
 }
